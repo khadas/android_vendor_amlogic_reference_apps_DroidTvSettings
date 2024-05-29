@@ -126,4 +126,8 @@ public class SettingsConstant {
         return "1".equals(sm.getProperty("vendor.extended.mode.enable"));
     }
 
+    public static boolean isSoundbarFeature() {
+        SystemControlManager sm = SystemControlManager.getInstance();
+        return  sm.getPropertyBoolean("ro.vendor.platform.support.soundbar", false);
+    }
 }
