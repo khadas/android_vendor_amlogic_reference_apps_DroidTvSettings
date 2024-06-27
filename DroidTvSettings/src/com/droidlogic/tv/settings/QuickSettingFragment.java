@@ -59,6 +59,7 @@ public class QuickSettingFragment extends SettingsPreferenceFragment implements 
     private static final String KEY_MORE_SETTINGS = "key_quick_setting_more_settings";
     private static final String KEY_AI_PQ = "key_quick_setting_ai_pq";
     public static final String KEY_ENABLE_OSD_SHARPNESS = "pq_osd_sharpness_enabled";
+    private static final String PICTURE_MODE_ACTIVITY = "com.droidlogic.tv.settings.pqsettings.PictureModeActivity";
 
     private SystemControlManager mSystemControlManager;
     private AudioEffectManager mAudioEffectManager;
@@ -90,9 +91,9 @@ public class QuickSettingFragment extends SettingsPreferenceFragment implements 
 
         boolean isTv = SettingsConstant.needDroidlogicTvFeature(getActivity());
 
-        aipqPref.setVisible(false);
+        aipqPref.setVisible(false); //This menu belongs to picture and cannot be displayed sep.
+        tvPicturePref.setVisible(true);
         if (!isTv) {
-            tvPicturePref.setVisible(false);
             moreSettingsPref.setVisible(false);
         }
         TwoStatePreference enableOsdSharpnessPref = (TwoStatePreference) findPreference(KEY_ENABLE_OSD_SHARPNESS);
@@ -111,8 +112,7 @@ public class QuickSettingFragment extends SettingsPreferenceFragment implements 
     public boolean onPreferenceTreeClick(Preference preference) {
         super.onPreferenceTreeClick(preference);
         if (TextUtils.equals(preference.getKey(), KEY_TV_PICTURE)) {
-            startExportedActivity(SettingsConstant.PACKAGE_NAME_TV_EXTRAS,
-                    SettingsConstant.ACTIVITY_NAME_PICTURE);
+            startExportedActivity(SettingsConstant.PACKAGE, PICTURE_MODE_ACTIVITY);
         } else if (TextUtils.equals(preference.getKey(), KEY_MORE_SETTINGS)) {
             startExportedActivity(SettingsConstant.PACKAGE_NAME_TV_EXTRAS,
                     SettingsConstant.ACTIVITY_NAME_TV_OPTION);

@@ -2915,4 +2915,21 @@
     <string name="find_my_remote_integration_title" translatable="false">@string/settings_find_my_remote_title</string>
     <string name="find_my_remote_integration_hint">When Find my remote is enabled, you can play a sound to locate your Google TV remote if it\'s misplaced.</string>
     <string name="find_my_remote_play_sound">Play sound</string>
+
+    <string name="display_allreset_title">Display reset</string>
+    <string name="display_allreset_confirm_title">Reset</string>
+    <string name="display_allreset_confirm_description">Erase all your display settings in picture mode on this input source? You can\'t reverse this action!</string>
+
+    <string name="display_settings_all">Apply to all</string>
+    <string name="display_settings_all_confirm_title">Apply</string>
+    <string name="display_settings_all_confirm_description">This will apply the picture quality preferences for the current input source to all input source channels? You can\'t reverse      this action!</string>
+
+    <string name="sound_allreset_title">Audio reset</string>
+    <string name="sound_allreset_confirm_title">Reset</string>
+    <string name="sound_allreset_confirm_description">Erase all your personal audio settings on this device? You can\'t reverse this action!</string>
+
+    <string name="sound_settings_all_title">Apply to all</string>
+    <string name="sound_settings_all_confirm_title">Apply</string>
+    <string name="sound_settings_all_confirm_description_title">This will apply the audio quality preferences for the current input source to all input source channels? You can\'t reverse this action!</string>
+
 </resources>
