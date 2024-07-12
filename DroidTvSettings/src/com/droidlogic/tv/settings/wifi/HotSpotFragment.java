@@ -26,6 +26,9 @@ import android.net.wifi.SoftApConfiguration;
 import android.net.wifi.WifiManager;
 import android.os.Bundle;
 import android.os.UserManager;
+import android.os.Handler;
+import android.app.ProgressDialog;
+import android.view.WindowManager;
 import androidx.annotation.VisibleForTesting;
 import android.util.Log;
 import androidx.preference.ListPreference;
@@ -50,6 +53,8 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
 
     private static final String KEY_WIFI_ENABLE_HOTSPOT = "hotspot_settings_enable";
     private static final String KEY_WIFI_TETHER_AUTO_OFF = "wifi_tether_auto_turn_off";
+    private static final int DIALOG_AWAIT_START_MILLIS = 3500;
+    private ProgressDialog mProgress;
     private WifiTetherEnablePreferenceController mSwitchBarController;
     private WifiTetherSSIDPreferenceController mSSIDPreferenceController;
     private WifiTetherPasswordPreferenceController mPasswordPreferenceController;
@@ -146,9 +151,33 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
             mRestartWifiApAfterConfigChange = true;
             mSwitchBarController.stopTether();
         }
-        mWifiManager.setSoftApConfiguration(config);
+        showWaitDialogOnSoftApChange();
+        new Handler().post(new Runnable() {
+            public void run() {
+                mWifiManager.setSoftApConfiguration(config);
+            }
+        });
 
     }
+
+    private void showWaitDialogOnSoftApChange() {
+        mProgress = new ProgressDialog(getActivity());
+        mProgress.setMessage(getActivity().getString(R.string.soft_ap_status_update));
+        mProgress.setIndeterminate(false);
+        mProgress.getWindow().setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY);
+        if (mProgress != null && !mProgress.isShowing()) {
+            mProgress.show();
+        }
+
+        new Handler().postDelayed(new Runnable() {
+            public void run() {
+                if (mProgress != null && mProgress.isShowing()) {
+                    mProgress.dismiss();
+                }
+            }
+        }, DIALOG_AWAIT_START_MILLIS);
+    }
+
     @Override
     public void onActivityCreated(Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
