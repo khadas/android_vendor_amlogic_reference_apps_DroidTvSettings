@@ -467,11 +467,12 @@ public class DisplayCapabilityManager {
         // TODO: check. Does mOutputModeManager.getHdmiColorSupportList() returns the same list when in
         // SDR/HDR/DV mode?
         String strColorList = mOutputModeManager.getHdmiColorSupportList();
+        ArrayList<String> displayIds = mOutputModeManager.getDisplayIds();
         if (strColorList != null && strColorList.length() != 0 && !strColorList.contains("null")) {
             for (String hdmiColor : HDMI_COLOR_LIST) {
                 if (strColorList.contains(hdmiColor)) {
                     hdmiColorAttrList.add(hdmiColor);
-                    if (HDMI_DEEP_COLOR_LIST.contains(hdmiColor)) {
+                    if (HDMI_DEEP_COLOR_LIST.contains(hdmiColor) || displayIds.size() > 1) {
                         hdmiDeepColorAttrList.add(hdmiColor);
                     }
                 }
