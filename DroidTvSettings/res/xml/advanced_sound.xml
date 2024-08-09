@@ -18,19 +18,37 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
                   android:title="@string/advanced_sound_settings_title">
 
-    <!-- DroidLogic start -->
-    <SwitchPreference
-        android:key="key_spdif_output_switch"
-        android:persistent="false"
-        android:title="@string/title_sound_spdif_output"/>
-
     <ListPreference
+        android:entries="@array/tv_sound_output_device_entries"
+        android:entryValues="@array/tv_sound_output_device_entry_values"
+        android:key="key_tv_sound_output_device"
+        android:persistent="false"
+        android:summary="%s"
+        android:title="@string/title_audio_settings_audio_output_dev" />
+    <SwitchPreference
+        android:key="key_coexist_spdif_other"
+        android:persistent="false"
+        android:title="@string/title_coexist_spdif_other" />
+    <Preference
+        android:persistent="false"
+        android:key="tv_sound_audio_only"
+        android:title="@string/title_tv_sound_audio_only" />
+    <Preference
+        android:key="key_audio_latency"
+        android:fragment="com.droidlogic.tv.settings.soundeffect.AudioLatencyFragment"
+        android:title="@string/title_key_audio_latency" />
+      <ListPreference
         android:entries="@array/key_ac4_enhancer_switch_entries"
         android:entryValues="@array/key_ac4_enhancer_switch_entry_values"
         android:key="key_ac4_output_switch"
         android:persistent="true"
         android:summary="Increase the quality and clarity of the dialogue"
         android:title="@string/title_sound_ac4_output"/>
+    <!-- DroidLogic start -->
+    <SwitchPreference
+        android:key="key_spdif_output_switch"
+        android:persistent="false"
+        android:title="@string/title_sound_spdif_output"/>
     <!-- DroidLogic end -->
 
  <!-- TODO(b/172050661) - add sidebar text -->
@@ -43,4 +61,35 @@
         android:summary="%s"
         android:title="@string/surround_sound_select_formats"/>
 
+    <ListPreference
+        android:key="key_dolby_drc_mode"
+        android:persistent="false"
+        android:entries="@array/dolby_sounds_entries"
+        android:entryValues="@array/dolby_sounds_entry_values"
+        android:title="@string/device_sound_dolby"
+        android:summary="%s" />
+    <ListPreference
+        android:key="dtshd_drc_mode"
+        android:persistent="false"
+        android:entries="@array/dts_sounds_entries"
+        android:entryValues="@array/dts_sounds_entry_values"
+        android:title="@string/device_sound_dts_sound"
+        android:dialogTitle="@string/device_sound_dts_drcscale"
+        android:summary="%s" />
+    <ListPreference
+        android:key="dtsx_drc_mode"
+        android:persistent="false"
+        android:entries="@array/dtsx_drc_mode_entries"
+        android:entryValues="@array/dtsx_sounds_entry_values"
+        android:title="@string/device_sound_dts_sound"
+        android:dialogTitle="@string/device_sound_dts_sound"
+        android:summary="%s" />
+    <ListPreference
+        android:key="dtsdrc_custom_mode"
+        android:persistent="false"
+        android:entries="@array/dts_custom_sounds_entries"
+        android:entryValues="@array/dts_custom_sounds_entry_values"
+        android:title="@string/device_sound_dts_sound"
+        android:dialogTitle="@string/device_sound_dts_drcscale"
+        android:summary="%s" />
 </PreferenceScreen>

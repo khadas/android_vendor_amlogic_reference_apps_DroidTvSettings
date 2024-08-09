@@ -56,7 +56,7 @@ public class DebugAudioUIFragment extends SettingsPreferenceFragment implements 
     private TwoStatePreference mVirtualSDebug;
     private TwoStatePreference mDpeDebug;
     private TwoStatePreference mVirtualXDebug;
-    private TwoStatePreference mDap2Debug;
+    private ListPreference mDap2Debug;
     private TwoStatePreference mDolbyDrcDebug;
     private TwoStatePreference mDtsDrcDebug;
     private TwoStatePreference mForceDDPDebug;
@@ -116,12 +116,6 @@ public class DebugAudioUIFragment extends SettingsPreferenceFragment implements 
         mDpeDebug = (TwoStatePreference) findPreference(KEY_DPE_DEBUG);
         mDpeDebug.setOnPreferenceChangeListener(this);
 
-        mVirtualXDebug = (TwoStatePreference) findPreference(KEY_VIRTUAL_X_DEBUG);
-        mVirtualXDebug.setOnPreferenceChangeListener(this);
-
-        mDap2Debug = (TwoStatePreference) findPreference(KEY_DAP_2_DEBUG);
-        mDap2Debug.setOnPreferenceChangeListener(this);
-
         mDolbyDrcDebug = (TwoStatePreference) findPreference(KEY_DOLBY_DRC_DEBUG);
         mDolbyDrcDebug.setOnPreferenceChangeListener(this);
 
@@ -134,6 +128,17 @@ public class DebugAudioUIFragment extends SettingsPreferenceFragment implements 
         mAudioLatencyDebug = (TwoStatePreference) findPreference(KEY_AUDIO_LATENCY_DEBUG);
         mAudioLatencyDebug.setOnPreferenceChangeListener(this);
 
+        //TBD: remove DAP, Virtual:X from debug UI
+        //Temp solution: hide UI
+        mVirtualXDebug = (TwoStatePreference) findPreference(KEY_VIRTUAL_X_DEBUG);
+        mVirtualXDebug.setOnPreferenceChangeListener(this);
+        mVirtualXDebug.setVisible(false);
+
+        mDap2Debug = (ListPreference) findPreference(KEY_DAP_2_DEBUG);
+        mDap2Debug.setOnPreferenceChangeListener(this);
+        mDap2Debug.setVisible(false);
+        //TBD: End
+
         if (!DroidLogicUtils.isTv()) {
             mAudioLatencyDebug.setVisible(false);
         }
@@ -141,6 +146,10 @@ public class DebugAudioUIFragment extends SettingsPreferenceFragment implements 
 
     private String getShowString(int resid) {
         return getActivity().getResources().getString(resid);
+    }
+
+    private String[] getArrayString(int resid) {
+        return getActivity().getResources().getStringArray(resid);
     }
 
     private void updateDetail() {
@@ -169,9 +178,6 @@ public class DebugAudioUIFragment extends SettingsPreferenceFragment implements 
         enable = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_VIRTUAL_X_UI);
         mVirtualXDebug.setChecked(enable);
 
-        enable = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_DAP_2_UI);
-        mDap2Debug.setChecked(enable);
-
         enable = mSoundParameterSettingManager.isDebugAudioOn(SoundParameterSettingManager.DEBUG_DOLBY_DRC_UI);
         mDolbyDrcDebug.setChecked(enable);
 
@@ -184,6 +190,26 @@ public class DebugAudioUIFragment extends SettingsPreferenceFragment implements 
         enable = mSoundParameterSettingManager.isDebugAudioOn(SoundParameterSettingManager.DEBUG_AUDIO_LATENCY_UI);
         mAudioLatencyDebug.setChecked(enable);
 
+        updateDap2Status();
+    }
+
+    private void updateDap2Status() {
+        String[] entry = getArrayString(R.array.tv_offon_entries);
+        boolean isDapOn = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_DAP_2_UI);
+        int dolbyConfig = mAudioEffectManager.getDolbyMS12AudioConfig();
+        int state = (isDapOn ? 1 : 0);
+
+        String summary = entry[state];
+        if (dolbyConfig == AudioEffectManager.DOLBY_MS12_AUDIO_CONFIG_Z) {
+            summary += " (DolbyConfig: Z)";
+        } else if (dolbyConfig == AudioEffectManager.DOLBY_MS12_AUDIO_CONFIG_X) {
+            summary += " (DolbyConfig: X)";
+        } else {
+            summary += " (DolbyConfig: Y)";
+        }
+        mDap2Debug.setValue(state + "");
+        mDap2Debug.setSummary(summary);
+        mDap2Debug.setEnabled(true);
     }
 
     @Override
@@ -211,14 +237,20 @@ public class DebugAudioUIFragment extends SettingsPreferenceFragment implements 
                 isChecked = mDpeDebug.isChecked();
                 mAudioEffectManager.setAudioEffectOn(AudioEffectManager.DEBUG_DPE_UI, isChecked);
                 break;
+            /*//TBD: remove on/off logic by DB
             case KEY_VIRTUAL_X_DEBUG:
                 isChecked = mVirtualXDebug.isChecked();
                 mAudioEffectManager.setAudioEffectOn(AudioEffectManager.DEBUG_VIRTUAL_X_UI, isChecked);
                 break;
             case KEY_DAP_2_DEBUG:
-                isChecked = mDap2Debug.isChecked();
-                mAudioEffectManager.setAudioEffectOn(AudioEffectManager.DEBUG_DAP_2_UI, isChecked);
+                int curSelectionInt = Integer.parseInt(mDap2Debug.getValue());
+                if (curSelectionInt == 0) {
+                    mAudioEffectManager.setAudioEffectOn(AudioEffectManager.DEBUG_DAP_2_UI, false);
+                } else {
+                    mAudioEffectManager.setAudioEffectOn(AudioEffectManager.DEBUG_DAP_2_UI, true);
+                }
                 break;
+            //TBD END */
             case KEY_DOLBY_DRC_DEBUG:
                 isChecked = mDolbyDrcDebug.isChecked();
                 mSoundParameterSettingManager.setDebugAudioOn(SoundParameterSettingManager.DEBUG_DOLBY_DRC_UI, isChecked);
@@ -245,6 +277,17 @@ public class DebugAudioUIFragment extends SettingsPreferenceFragment implements 
             case KEY_HPEQ_BAND_NUM_DEBUG:
                 final int selection = Integer.parseInt((String)newValue);
                 mAudioEffectManager.setHpeqBandNum(AudioEffectManager.DEBUG_HPEQ_BAND_NUM_UI, selection);
+                break;
+            case KEY_DAP_2_DEBUG:
+                int curSelectionInt = Integer.parseInt((String)newValue);
+                Log.d(TAG, "+onPreferenceChange() selection:" + curSelectionInt);
+                if (curSelectionInt == 0) {
+                    mAudioEffectManager.setAudioEffectOn(AudioEffectManager.DEBUG_DAP_2_UI, false);
+                } else {
+                    mAudioEffectManager.setAudioEffectOn(AudioEffectManager.DEBUG_DAP_2_UI, true);
+                }
+                updateDap2Status();
+                Log.d(TAG, "-onPreferenceChange() selection:" + curSelectionInt);
                 break;
         }
         return true;

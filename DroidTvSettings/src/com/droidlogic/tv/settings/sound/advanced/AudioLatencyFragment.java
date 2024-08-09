@@ -87,9 +87,9 @@ public class AudioLatencyFragment extends SettingsPreferenceFragment
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
         mDroidAudioManager = DroidAudioManager.getInstance(getActivity());
         mSystemControlManager = SystemControlManager.getInstance();
+        super.onCreate(savedInstanceState);
     }
 
     @Override

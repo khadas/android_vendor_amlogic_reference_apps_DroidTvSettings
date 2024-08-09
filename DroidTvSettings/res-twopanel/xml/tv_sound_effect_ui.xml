@@ -5,6 +5,16 @@
     android:background="@color/settings_background"
     android:orientation="vertical" >
 
+    <TextView
+        android:layout_height="wrap_content"
+        android:layout_width="wrap_content"
+        android:text="@string/tv_audio_eq_band"
+        android:focusable="false"
+        android:textSize="@dimen/pq_seekbar_title"
+        android:layout_marginTop="@dimen/pq_seekbar_title_marginTop"
+        android:layout_marginBottom="@dimen/pq_seekbar_item_marginBottom"
+        android:layout_marginLeft="@dimen/pq_seekbar_item_marginLeft"
+    />
 
     <TextView
         android:id="@+id/text_tv_audio_effect_band1"
