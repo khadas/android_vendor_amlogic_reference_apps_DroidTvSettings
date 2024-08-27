@@ -27,13 +27,10 @@
 
     <string-array name="energy_mode_low_baseExemptPackages" translatable="false" >
         <item>com.netflix.ninja</item>
-        <item>com.droidlogic.android.tv</item>
         <item>com.android.cts.verifier</item>
         <item>com.google.android.apps.mediashell</item>
         <item>com.google.android.tv.remote.service</item>
     </string-array>
-
-    <integer name="energy_mode_low_baseAllowedReasons">2</integer>
 
     <string-array name="energy_mode_low_baseAllowedFeatures" translatable="false">
         <item>com.google.android.tv.NON_NETWORKED_STANDBY_FEATURES</item>
