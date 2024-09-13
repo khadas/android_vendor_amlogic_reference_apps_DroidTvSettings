@@ -409,10 +409,6 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
 
     @Override
     protected List<AbstractPreferenceController> onCreatePreferenceControllers(Context context) {
-        // DroidLogic start, add passthrough feature and remove manual feature.
-        Log.d(TAG,"mDroidAudioManager onCreatePreferenceControllers");
-        mDroidAudioManager = DroidAudioManager.getInstance(context);
-        // DroidLogic end, add passthrough feature and remove manual feature.
         mPreferenceControllers = new ArrayList<>(mFormats.size());
         for (Map.Entry<Integer, Boolean> format : mFormats.entrySet()) {
             mPreferenceControllers.add(new SoundFormatPreferenceController(context,
@@ -879,6 +875,7 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             format = VAL_SURROUND_SOUND_ALWAYS;
             break;
         default:
+            Log.w(TAG, "getDigitalAudioMode invalid digital mode:" + value);
             format = VAL_SURROUND_SOUND_AUTO;
         }
         return format;
@@ -905,6 +902,8 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
                 return TvSettingsEnums.DISPLAY_SOUND_ADVANCED_SOUNDS_AAC;
             case AudioFormat.ENCODING_DOLBY_TRUEHD:
                 return TvSettingsEnums.DISPLAY_SOUND_ADVANCED_SOUNDS_DTHD;
+            case AudioFormat.ENCODING_DRA:
+                return TvSettingsEnums.DISPLAY_SOUND_ADVANCED_SOUNDS_DRA;
             default:
                 return -1;
         }

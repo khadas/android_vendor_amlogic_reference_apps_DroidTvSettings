@@ -2746,7 +2746,8 @@
     <string name="wifi_ap_choose_5G">5.0 GHz Band</string>
     <string translatable="false" name="config_mobile_hotspot_provision_response"></string>
     <string name="memc">MEMC</string>
-    <string name="surround_sound_passthrough_summary">Passthough: According to the compatibility of sink device ,keep the original format output</string>
+    <string name="surround_sound_passthrough_summary">Passthrough: According to the compatibility of sink device ,keep the original format output</string>
+    <string name="surround_sound_always_summary">Always: All formats supported</string>
     <!-- S/PDIF output switch control -->
     <string name="title_sound_spdif_output">S/PDIF output</string>
     <!-- Name of the AC4 surround sound format output switch control -->

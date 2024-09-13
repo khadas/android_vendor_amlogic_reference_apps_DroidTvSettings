@@ -237,6 +237,7 @@
         <item>@string/surround_sound_auto_summary</item>
         <item>@string/surround_sound_none_summary</item>
         <item>@string/surround_sound_passthrough_summary</item>
+        <item>@string/surround_sound_always_summary</item>
     </string-array>
 
     <!-- DroidLogic modify, add passthrough feature and remove manual feature.-->
@@ -245,6 +246,7 @@
         <item>auto</item>
         <item>never</item>
         <item>passthrough</item>
+        <item>always</item>
     </string-array>
 
     <!-- Blacklist packages which should be seen as system apps in "All apps" page -->
@@ -421,7 +423,8 @@
         <item>PCM</item>
         <item>AUTO</item>
         <item>Manual</item>
-        <item>Passthough</item>
+        <item>Passthrough</item>
+        <item>Always</item>
     </string-array>
 
     <string-array name="digital_sounds_box_entry_values" translatable="false">
@@ -429,18 +432,21 @@
         <item>auto</item>
         <item>manual</item>
         <item>passthrough</item>
+        <item>always</item>
     </string-array>
 
     <string-array name="digital_sounds_tv_entries">
         <item>PCM</item>
         <item>AUTO</item>
-        <item>Passthough</item>
+        <item>Passthrough</item>
+        <item>always</item>
     </string-array>
-
 
     <string-array name="digital_sounds_tv_entry_values" translatable="false">
         <item>pcm</item>
         <item>auto</item>
+        <item>passthrough</item>
+        <item>always</item>
     </string-array>
 
     <string-array name="dts_sounds_entries">

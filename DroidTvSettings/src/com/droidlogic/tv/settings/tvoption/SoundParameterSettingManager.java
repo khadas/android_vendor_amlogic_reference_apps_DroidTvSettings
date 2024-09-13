@@ -20,6 +20,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.text.TextUtils;
+import android.util.Log;
 import android.os.SystemProperties;
 import android.media.AudioManager;
 import android.app.ActivityManager;
@@ -52,6 +53,8 @@ public class SoundParameterSettingManager {
     public static final String DIGITAL_SOUND_AUTO               = "auto";
     public static final String DIGITAL_SOUND_MANUAL             = "manual";
     public static final String DIGITAL_SOUND_PASSTHROUGH        = "passthrough";
+    public static final String DIGITAL_SOUND_ALWAYS             = "always";
+
     public static final String TV_KEY_AD_SWITCH                 = "ad_switch";
 
     public static final int DEBUG_DOLBY_DRC_UI                  = DroidAudioEffect.EFFECT_CONFIG_DOLBY_DRC;
@@ -116,9 +119,9 @@ public class SoundParameterSettingManager {
         return value;
     }
 
-    public void setDigitalAudioFormat (String mode) {
-        logDebug(TAG, false, "setDigitalAudioFormat = " + mode);
-        switch (mode) {
+    public void setDigitalAudioFormat (String audioMode) {
+        logDebug(TAG, false, "setDigitalAudioFormat audioMode:" + audioMode);
+        switch (audioMode) {
             case DIGITAL_SOUND_PCM:
                 mDroidAudioManager.setDigitalAudioMode(DroidAudioManager.DIGITAL_AUDIO_MODE_PCM);
                 break;
@@ -130,9 +133,14 @@ public class SoundParameterSettingManager {
                 mDroidAudioManager.setDigitalAudioMode(DroidAudioManager.DIGITAL_AUDIO_MODE_PASSTHROUGH);
                 break;
             case DIGITAL_SOUND_AUTO:
-            default:
                 mDroidAudioManager.setDigitalAudioMode(DroidAudioManager.DIGITAL_AUDIO_MODE_AUTO);
                 break;
+            case DIGITAL_SOUND_ALWAYS:
+                mDroidAudioManager.setDigitalAudioMode(DroidAudioManager.DIGITAL_AUDIO_MODE_ALWAYS);
+                break;
+            default:
+                Log.w(TAG, "setDigitalAudioFormat invalid audioMode:" + audioMode);
+                return;
         }
     }
 
@@ -152,6 +160,9 @@ public class SoundParameterSettingManager {
             break;
         case DroidAudioManager.DIGITAL_AUDIO_MODE_PASSTHROUGH:
             format = DIGITAL_SOUND_PASSTHROUGH;
+            break;
+        case DroidAudioManager.DIGITAL_AUDIO_MODE_ALWAYS:
+            format = DIGITAL_SOUND_ALWAYS;
             break;
         default:
             format = DIGITAL_SOUND_AUTO;
