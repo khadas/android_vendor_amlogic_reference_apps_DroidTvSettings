@@ -282,8 +282,6 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
         } else if (TextUtils.equals(key, KEY_TV_SOUND_AUDIO_DEVICE)) {
             refreshPref();
         } else if (TextUtils.equals(key, KEY_VAD_SWITCH)) {
-            mDroidAudioManager.reset();
-
             mDroidAudioManager.setVadOn(mVadSwitchPref.isChecked());
         } else if (TextUtils.equals(key, KEY_COEXIST_SPDIF_OTHER)) {
             mDroidAudioManager.setCoexistSpdifOther(mCoexistSpdifSwitchPref.isChecked());
