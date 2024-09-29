@@ -90,7 +90,7 @@ public class QuickSettingFragment extends SettingsPreferenceFragment implements 
 
         boolean isTv = SettingsConstant.needDroidlogicTvFeature(getActivity());
 
-        aipqPref.setVisible(mSystemControlManager.hasAipqFunc());
+        aipqPref.setVisible(false);
         if (!isTv) {
             tvPicturePref.setVisible(false);
             moreSettingsPref.setVisible(false);
