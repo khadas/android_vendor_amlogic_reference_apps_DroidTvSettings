@@ -31,7 +31,8 @@
         android:id="@+id/seekbar_tv_audio_effect_band1"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:max="100"
+        android:max="10"
+        android:min="-10"
         android:layout_marginTop="5dp"
         android:layout_marginBottom="5dp"
         />
@@ -50,7 +51,8 @@
         android:id="@+id/seekbar_tv_audio_effect_band2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:max="100"
+        android:max="10"
+        android:min="-10"
         android:layout_marginTop="5dp"
         android:layout_marginBottom="5dp"
         />
@@ -69,7 +71,8 @@
         android:id="@+id/seekbar_tv_audio_effect_band3"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:max="100"
+        android:max="10"
+        android:min="-10"
         android:layout_marginTop="5dp"
         android:layout_marginBottom="5dp"
         />
@@ -88,7 +91,8 @@
         android:id="@+id/seekbar_tv_audio_effect_band4"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:max="100"
+        android:max="10"
+        android:min="-10"
         android:layout_marginTop="5dp"
         android:layout_marginBottom="5dp"
         />
@@ -107,7 +111,8 @@
         android:id="@+id/seekbar_tv_audio_effect_band5"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:max="100"
+        android:max="10"
+        android:min="-10"
         android:layout_marginTop="5dp"
         android:layout_marginBottom="5dp"
         />
@@ -126,7 +131,8 @@
         android:id="@+id/seekbar_tv_audio_effect_band6"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:max="100"
+        android:max="10"
+        android:min="-10"
         android:layout_marginTop="5dp"
         android:layout_marginBottom="5dp"
         />
@@ -145,7 +151,8 @@
         android:id="@+id/seekbar_tv_audio_effect_band7"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:max="100"
+        android:max="10"
+        android:min="-10"
         android:layout_marginTop="5dp"
         android:layout_marginBottom="5dp"
         />
@@ -164,7 +171,8 @@
         android:id="@+id/seekbar_tv_audio_effect_band8"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:max="100"
+        android:max="10"
+        android:min="-10"
         android:layout_marginTop="5dp"
         android:layout_marginBottom="5dp"
         />
@@ -183,7 +191,8 @@
         android:id="@+id/seekbar_tv_audio_effect_band9"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:max="100"
+        android:max="10"
+        android:min="-10"
         android:layout_marginTop="5dp"
         android:layout_marginBottom="5dp"
         />

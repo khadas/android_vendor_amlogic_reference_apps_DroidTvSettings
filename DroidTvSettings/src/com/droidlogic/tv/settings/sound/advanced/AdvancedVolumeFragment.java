@@ -35,6 +35,7 @@ import androidx.preference.PreferenceViewHolder;
 import androidx.preference.SwitchPreference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.TwoStatePreference;
+import androidx.preference.SeekBarPreference;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -92,11 +93,11 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
 
     private static final String AUDIO_ONLY                                  = "tv_sound_audio_only";
     private static final String KEY_AUDIO_LATENCY                           = "key_audio_latency";
-    private static final String KEY_TV_SOUND_AUDIO_DEVICE                   = "key_tv_sound_output_device";
-    private static final String KEY_COEXIST_SPDIF_OTHER                     = "key_coexist_spdif_other";
     // DroidLogic start
     static final String KEY_SPDIF_OUTPUT_SWITCH                             = "key_spdif_output_switch";
     static final String KEY_AC4_OUTPUT_SWITCH                               = "key_ac4_output_switch";
+    static final String KEY_DOLBY_DOWN_MIX_SWITCH                           = "key_dolby_down_mix";
+    static final String KEY_DOLBY_DRC_LINE_LEVEL                            = "key_drc_line_mode";
     // DroidLogic end
     static final String KEY_SUPPORTED_SURROUND_SOUND                        = "supported_formats";
     static final String KEY_UNSUPPORTED_SURROUND_SOUND                      = "unsupported_formats";
@@ -136,17 +137,6 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             AudioFormat.ENCODING_DRA
     };
 
-    /* index value, refer to array_audio_settings_output_dev_entries in xml*/
-    public static final int UI_INDEX_DEVICE_OUT_AUTO                        = 0;
-    public static final int UI_INDEX_DEVICE_OUT_SPEAKER                     = 1;
-    public static final int UI_INDEX_DEVICE_OUT_SPDIF                       = 2;
-    public static final int UI_INDEX_DEVICE_OUT_HDMI_ARC                    = 3;
-    public static final int UI_INDEX_DEVICE_OUT_HDMI_OUT                    = 4;
-    public static final int UI_INDEX_DEVICE_OUT_HEADPHONE                   = 5;
-    public static final int UI_INDEX_DEVICE_OUT_USB                         = 6;
-    public static final int UI_INDEX_DEVICE_OUT_BLUETOOTH                   = 7;
-    public static final int UI_INDEX_DEVICE_OUT_MAX                         = 8;
-
     private static final int AUDIO_ONLY_INT                                 = 0;
 
     private Map<Integer, Boolean> mFormats;
@@ -166,16 +156,13 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
     private SoundParameterSettingManager mSoundParameterSettingManager;
     private AudioManager mAudioManager;
 
-    private ListPreference mAudioOutputDevPref;;
-    private TwoStatePreference mCoexistSpdifSwitchPref;
-    private int mAudioDeviceOutputStrategy = DroidAudioManager.OUTPUT_STRATEGY_AUTO;
-    private HashSet<AudioDeviceInfo> mAudioOutputDevices = new HashSet<AudioDeviceInfo>();
-
     //dolby dialog enhancer pref if Dolby ms12 config with Y
+    private ListPreference mDownMixModePref;
     private ListPreference mAc4DialogEnhancerPref;
 
     //Dolby/DTS DRC
     private ListPreference mDolbyDrcModePref;
+    private SeekBarPreference mDolbyDrcLineLevelPref;
     private ListPreference mDtsHDDrcModePref;
     private ListPreference mDtsDrcCustomModePref;
     private ListPreference mDtsXDrcModePref;
@@ -204,13 +191,11 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
     public void onCreate(Bundle savedInstanceState) {
         mAudioEffectManager = AudioEffectManager.getInstance(getActivity());
         mAudioManager = (AudioManager) getActivity().getSystemService(Context.AUDIO_SERVICE);
-        mAudioManager.registerAudioDeviceCallback(mAudioDeviceCallback, null);
         super.onCreate(savedInstanceState);
     }
 
     @Override
     public void onDestroy() {
-        mAudioManager.unregisterAudioDeviceCallback(mAudioDeviceCallback);
         super.onDestroy();
     }
 
@@ -221,13 +206,25 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             audio_latency.setVisible(mSoundParameterSettingManager.isDebugAudioOn(SoundParameterSettingManager.DEBUG_AUDIO_LATENCY_UI));
         }
 
-        refreshDevicesPref();
+        int dolbyDrcMode = mDroidAudioManager.getDolbyDrcMode();
+        if (dolbyDrcMode == DroidAudioManager.IS_DRC_LINE) {
+            int level = mDroidAudioManager.getDolbyDrcLineLevel();
+            mDolbyDrcLineLevelPref.setVisible(true);
+            mDolbyDrcLineLevelPref.setValue(level);
+            mDolbyDrcLineLevelPref.setAdjustable(true);
+            Log.d(TAG, "drc level=" + level);
+        }
+        Log.d(TAG, "onResume drcMode" + dolbyDrcMode);
         super.onResume();
     }
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.advanced_sound, null /* key */);
+
+        //Dolby & DTS DRC preference
+        initDRCModePref();
+
         // DroidLogic start
         isFromMainSettings = getActivity().toString().contains(MainSettings) ;
         PreferenceScreen advancedSoundScreenPref = getPreferenceScreen();
@@ -271,18 +268,7 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         audio_only.setVisible(false); //the function is not finish, temporarily hidden
 
         final Preference audio_latency = (Preference) findPreference(KEY_AUDIO_LATENCY);
-        audio_latency.setVisible(mSoundParameterSettingManager.isDebugAudioOn(SoundParameterSettingManager.DEBUG_AUDIO_LATENCY_UI));
-
-        mAudioOutputDevPref = (ListPreference) findPreference(KEY_TV_SOUND_AUDIO_DEVICE);
-        mAudioOutputDevPref.setOnPreferenceChangeListener(this);
-        mAudioDeviceOutputStrategy = mSystemControlManager.getPropertyInt(DroidAudioManager.PROP_AUDIO_OUTPUT_STRATEGY, DroidAudioManager.OUTPUT_STRATEGY_AUTO);
-        if (mAudioDeviceOutputStrategy < DroidAudioManager.OUTPUT_STRATEGY_AUTO || mAudioDeviceOutputStrategy > DroidAudioManager.OUTPUT_STRATEGY_MANUAL) {
-            logDebug(TAG, true, "refreshDevicesPref strategy invalid:" + mAudioDeviceOutputStrategy);
-            mAudioDeviceOutputStrategy = DroidAudioManager.OUTPUT_STRATEGY_AUTO;
-        }
-
-        mCoexistSpdifSwitchPref = (TwoStatePreference) findPreference(KEY_COEXIST_SPDIF_OTHER);
-        mCoexistSpdifSwitchPref.setChecked(mSystemControlManager.getPropertyBoolean(DroidAudioManager.PROP_AUDIO_OUTPUT_SPDIF_COEXIST, true));
+        audio_latency.setVisible(mSoundParameterSettingManager.isDebugAudioOn(AudioEffectManager.AUDIO_LATENCY_UI_ID));
 
         mSpdifSwitchPref = (SwitchPreference) findPreference(KEY_SPDIF_OUTPUT_SWITCH);
         mSpdifSwitchPref.setChecked(mDroidAudioManager.getSoundSpdifEnable());
@@ -291,19 +277,21 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             mSpdifSwitchPref.setVisible(false);
         }
 
-        //dolby ac4 enhancer ui for OTT
-        int curDialogLevel = getAc4EnhancerValueSetting(getContext());
-        int uiIndex = (curDialogLevel >= 4 ? curDialogLevel/4 : curDialogLevel);
+        int downMixMode = mDroidAudioManager.getDolbyDownMixMode();
+        mDownMixModePref = findPreference(KEY_DOLBY_DOWN_MIX_SWITCH);
+        mDownMixModePref.setValueIndex(downMixMode);
+        mDownMixModePref.setOnPreferenceChangeListener(this);
+
+        //dolby ac4 dialog enhancer and down mix ui for OTT when config with Y
+        int uiIndex = mDroidAudioManager.getAc4DialogEnhancer();
         mAc4DialogEnhancerPref = findPreference(KEY_AC4_OUTPUT_SWITCH);
         mAc4DialogEnhancerPref.setValueIndex(uiIndex);
         mAc4DialogEnhancerPref.setOnPreferenceChangeListener(this);
         // if not support ms12 or TV project, hide the mAc4DialogEnhancerPref
         if (mAudioEffectManager.getDolbyMS12AudioConfig() != AudioEffectManager.DOLBY_MS12_AUDIO_CONFIG_Y) {
             advancedSoundScreenPref.removePreference(mAc4DialogEnhancerPref);
+            advancedSoundScreenPref.removePreference(mDownMixModePref);
         }
-
-        //Dolby & DTS DRC preference
-        initDRCModePref();
     }
 
     @Override
@@ -391,18 +379,25 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             int drcMode = 0;
             switch (selection) {
                 case DRC_OFF:
+                    mDolbyDrcLineLevelPref.setVisible(false);
                     drcMode = DroidAudioManager.IS_DRC_OFF;
                     break;
                 case DRC_LINE:
+                    mDolbyDrcLineLevelPref.setVisible(true);
                     drcMode = DroidAudioManager.IS_DRC_LINE;
                     break;
                 case DRC_RF:
+                    mDolbyDrcLineLevelPref.setVisible(false);
                     drcMode = DroidAudioManager.IS_DRC_RF;
                     break;
                 default:
                     throw new IllegalArgumentException("Unknown drc mode pref value");
             }
             mDroidAudioManager.setDolbyDrcMode(drcMode);
+        } else if (TextUtils.equals(preference.getKey(), KEY_DOLBY_DRC_LINE_LEVEL)) {
+            int value = (int) newValue;
+            mDroidAudioManager.setDolbyDrcLineLevel(value);
+            Log.d(TAG, "setDolbyDrcMode Line = " + value);
         } else if (TextUtils.equals(preference.getKey(), KEY_DTSHD_DRCMODE_PASSTHROUGH)) {
             final String selection = (String) newValue;
             mOutputModeManager.setDtsDrcScale(selection);
@@ -410,14 +405,8 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             final String selection = (String) newValue;
             int modeInt = Integer.parseInt(selection);
             mDroidAudioManager.setDtsXDrcMode(modeInt);
-        } else if (TextUtils.equals(preference.getKey(), KEY_TV_SOUND_AUDIO_DEVICE)) {
-            final int selection = Integer.parseInt((String)newValue);
-            int[] devices = new int[] {indexToAudioDev(selection)};
-            mDroidAudioManager.setOutputDevices(devices);
-            refreshDevicesPref();
-        }  if (TextUtils.equals(preference.getKey(), KEY_AC4_OUTPUT_SWITCH)) {
+        }  else if (TextUtils.equals(preference.getKey(), KEY_AC4_OUTPUT_SWITCH)) {
             final int selection = Integer.parseInt(newValue.toString());
-            Log.d(TAG,"KEY_AC4_OUTPUT_SWITCH:" + selection);
             switch (selection) {
                 case DroidAudioManager.DIALOGUE_ENHANCEMENT_OFF:
                     if (mDroidAudioManager.isAudioSupportMs12System()) {
@@ -445,6 +434,11 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             }
             updateFormatPreferencesStates();
             return true;
+       } else if (TextUtils.equals(preference.getKey(), KEY_DOLBY_DOWN_MIX_SWITCH)) {
+            final int selection = Integer.parseInt(newValue.toString());
+            if (mDroidAudioManager.isAudioSupportMs12System()) {
+                mDroidAudioManager.setDolbyDownMixMode(selection);
+            }
        }
 
         return true;
@@ -456,13 +450,9 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         String key = preference.getKey();
         if (TextUtils.equals(key, AUDIO_ONLY)) {
             createUiDialog(AUDIO_ONLY_INT);
-        } else if (TextUtils.equals(key, KEY_TV_SOUND_AUDIO_DEVICE)) {
-            refreshDevicesPref();
         } else if (key.equals(KEY_SPDIF_OUTPUT_SWITCH)) {
             mDroidAudioManager.setSoundSpdifEnable(mSpdifSwitchPref.isChecked());
             return true;
-        } else if (TextUtils.equals(key, KEY_COEXIST_SPDIF_OTHER)) {
-            mDroidAudioManager.setCoexistSpdifOther(mCoexistSpdifSwitchPref.isChecked());
         }
         return super.onPreferenceTreeClick(preference);
     }
@@ -493,8 +483,10 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
 
     private void initDRCModePref() {
         mDolbyDrcModePref = (ListPreference) findPreference(KEY_DOLBY_DRCMODE_PASSTHROUGH);
+        mDolbyDrcLineLevelPref = (SeekBarPreference) findPreference(KEY_DOLBY_DRC_LINE_LEVEL);
         String drcModeStr = "";
-        switch (mDroidAudioManager.getDolbyDrcMode()) {
+        int dolbyDrcMode = mDroidAudioManager.getDolbyDrcMode();
+        switch (dolbyDrcMode) {
             case DroidAudioManager.IS_DRC_OFF:
                 drcModeStr = DRC_OFF;
                 break;
@@ -507,10 +499,23 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         }
         mDolbyDrcModePref.setValue(drcModeStr);
         mDolbyDrcModePref.setOnPreferenceChangeListener(this);
+        mDolbyDrcLineLevelPref.setOnPreferenceChangeListener(this);
         if (!mSystemControlManager.getPropertyBoolean("ro.vendor.platform.support.dolby", false) ||
-            !mSoundParameterSettingManager.isDebugAudioOn(SoundParameterSettingManager.DEBUG_DOLBY_DRC_UI)) {
+            !mSoundParameterSettingManager.isDebugAudioOn(AudioEffectManager.DOLBY_DRC_UI_ID) ||
+            mAudioEffectManager.getDolbyMS12AudioConfig() == AudioEffectManager.DOLBY_MS12_AUDIO_CONFIG_N) {
             mDolbyDrcModePref.setVisible(false);
+            mDolbyDrcLineLevelPref.setVisible(false);
             Log.d(TAG, "platform doesn't support dolby");
+        }
+
+        if (dolbyDrcMode == DroidAudioManager.IS_DRC_LINE) {
+            int level = mDroidAudioManager.getDolbyDrcLineLevel();
+            mDolbyDrcLineLevelPref.setVisible(true);
+            mDolbyDrcLineLevelPref.setValue(level);
+            mDolbyDrcLineLevelPref.setAdjustable(true);
+            Log.d(TAG, "drc level=" + level);
+        } else {
+            mDolbyDrcLineLevelPref.setVisible(false);
         }
 
         mDtsHDDrcModePref = (ListPreference) findPreference(KEY_DTSHD_DRCMODE_PASSTHROUGH);
@@ -523,7 +528,7 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         mDtsDrcCustomModePref = (ListPreference) findPreference(KEY_DTSDRCCUSTOMMODE_PASSTHROUGH);
         mDtsDrcCustomModePref.setVisible(false);
 
-        if (!mSoundParameterSettingManager.isDebugAudioOn(SoundParameterSettingManager.DEBUG_DTS_DRC_UI)) {
+        if (!mSoundParameterSettingManager.isDebugAudioOn(AudioEffectManager.DTS_DRC_UI_ID)) {
             mDtsHDDrcModePref.setVisible(false);
             mDtsXDrcModePref.setVisible(false);
         } else {
@@ -721,24 +726,6 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         }
         return format;
     }
-
-    static int getAc4EnhancerValueSetting(Context context) {
-        final int value = Settings.Global.getInt(context.getContentResolver(),
-                DroidAudioManager.DIALOGUE_ENHANCEMENT_SWITCH,
-                DroidAudioManager.DIALOGUE_ENHANCEMENT_OFF);
-        Log.d(TAG,"[getAc4EnhancerValueSetting]:" + value);
-        switch (value) {
-            case DroidAudioManager.DIALOGUE_ENHANCEMENT_OFF:
-            default:
-                 return 0;
-            case DroidAudioManager.DIALOGUE_ENHANCEMENT_LOW:
-                 return 4;
-            case DroidAudioManager.DIALOGUE_ENHANCEMENT_MEDIUM:
-                 return 8;
-            case DroidAudioManager.DIALOGUE_ENHANCEMENT_HIGH:
-                 return 12;
-        }
-    }
     // DroidLogic end
 
     private int getEntryId(int formatId) {
@@ -762,32 +749,6 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             default:
                 return -1;
         }
-    }
-
-    private void refreshDevicesPref() {
-        String[] entry = getArrayString(R.array.tv_sound_output_device_entries);
-        String[] entryValue = getArrayString(R.array.tv_sound_output_device_entry_values);
-        List<String> entryList = new ArrayList<String>(Arrays.asList(entry));
-        List<String> entryValueList = new ArrayList<String>(Arrays.asList(entryValue));
-
-        for (int i = 0; i < UI_INDEX_DEVICE_OUT_MAX; i++ ) {
-            if (!isConnectedDev(i)) {
-                entryList.remove(getActivity().getResources().getString(indexToStringIndex(i)));
-                entryValueList.remove(i + "");
-            }
-        }
-        mAudioOutputDevPref.setEntries(entryList.toArray(new String[]{}));
-        mAudioOutputDevPref.setEntryValues(entryValueList.toArray(new String[]{}));
-
-        mAudioDeviceOutputStrategy = mSystemControlManager.getPropertyInt(DroidAudioManager.PROP_AUDIO_OUTPUT_STRATEGY, DroidAudioManager.OUTPUT_STRATEGY_AUTO);
-        int uiIndex = convertDevicesToUiDisplay(mDroidAudioManager.getOutputDevices());
-        mAudioOutputDevPref.setValue(uiIndex + "");
-        mAudioOutputDevPref.setSummary(getActivity().getResources().getString(indexToStringIndex(uiIndex)));
-        boolean isAllowSetOutputDevice = true;
-        if (mAudioDeviceOutputStrategy == DroidAudioManager.OUTPUT_STRATEGY_SEMI_AUTO && !isSemiAutoAllowSetDevice()) {
-            isAllowSetOutputDevice = false;
-        }
-        mAudioOutputDevPref.setEnabled(isAllowSetOutputDevice);
     }
 
     private void createUiDialog (int type) {
@@ -827,177 +788,4 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         });
     }
 
-    private AudioDeviceCallback mAudioDeviceCallback = new AudioDeviceCallback() {
-        @Override
-        public void onAudioDevicesAdded(AudioDeviceInfo[] addedDevices) {
-            refreshDevicesPref();
-        }
-
-        @Override
-        public void onAudioDevicesRemoved(AudioDeviceInfo[] devices) {
-            refreshDevicesPref();
-        }
-
-    };
-
-    private int convertDevicesToUiDisplay(int[] devices) {
-        if (devices == null || devices.length == 0) {
-            logDebug(TAG, false, "convertDevicesToUiDisplay devices is null");
-            return UI_INDEX_DEVICE_OUT_SPEAKER;
-        }
-        if (devices.length == 1) {
-            return audioDevToIndex(devices[0]);
-        } else if (devices.length == 2) {
-            logDebug(TAG, false, "convertDevicesToUiDisplay not supported dev0:" + devices[0] + ", dev1:" + devices[1]);
-            if (devices[0] == DroidAudioManager.DROID_AUDIO_FORCE_USE_SPDIF) {
-                return audioDevToIndex(devices[1]);
-            } else {
-                return audioDevToIndex(devices[0]);
-            }
-        }
-        logDebug(TAG, false, "convertDevicesToUiDisplay not supported device length:" + devices.length);
-        return UI_INDEX_DEVICE_OUT_SPEAKER;
-    }
-
-    private int indexToStringIndex(int index) {
-        switch (index) {
-            case UI_INDEX_DEVICE_OUT_AUTO:
-                return R.string.title_tv_sound_output_device_auto;
-            case UI_INDEX_DEVICE_OUT_SPEAKER:
-                return R.string.title_tv_sound_output_device_speaker;
-            case UI_INDEX_DEVICE_OUT_SPDIF:
-                return R.string.title_tv_sound_output_device_spdif;
-            case UI_INDEX_DEVICE_OUT_HDMI_OUT:
-                return R.string.title_tv_sound_output_device_hdmi_out;
-            case UI_INDEX_DEVICE_OUT_HEADPHONE:
-                return R.string.title_tv_sound_output_device_headphone;
-            case UI_INDEX_DEVICE_OUT_HDMI_ARC:
-                return R.string.title_tv_sound_output_device_hdmi_arc;
-            case UI_INDEX_DEVICE_OUT_USB:
-                return R.string.title_tv_sound_output_device_usb;
-            case UI_INDEX_DEVICE_OUT_BLUETOOTH:
-                return R.string.title_tv_sound_output_device_bluetooth;
-            default:
-                logDebug(TAG, false, "indexToStringIndex not supported device:" + index);
-                return 0;
-        }
-    }
-
-    private int audioDevToIndex(int device) {
-        switch (device) {
-            case DroidAudioManager.DROID_AUDIO_FORCE_USE_SPEAKER:
-                return UI_INDEX_DEVICE_OUT_SPEAKER;
-            case DroidAudioManager.DROID_AUDIO_FORCE_USE_HEADPHONES:
-                return UI_INDEX_DEVICE_OUT_HEADPHONE;
-            case DroidAudioManager.DROID_AUDIO_FORCE_USE_SPDIF:
-                return UI_INDEX_DEVICE_OUT_SPDIF;
-            case DroidAudioManager.DROID_AUDIO_FORCE_USE_HDMI:
-                if (DroidLogicUtils.isTv()) {
-                    return UI_INDEX_DEVICE_OUT_HDMI_ARC;
-                } else {
-                    return UI_INDEX_DEVICE_OUT_HDMI_OUT;
-                }
-            case DroidAudioManager.DROID_AUDIO_FORCE_USE_USB:
-                return UI_INDEX_DEVICE_OUT_USB;
-            case DroidAudioManager.DROID_AUDIO_FORCE_USE_BT_A2DP:
-                return UI_INDEX_DEVICE_OUT_BLUETOOTH;
-            default:
-                logDebug(TAG, false, "audioDevToIndex not supported AudioDeviceInfo device:" + device);
-                return UI_INDEX_DEVICE_OUT_SPEAKER;
-        }
-    }
-
-    private int indexToAudioDev(int index) {
-        switch (index) {
-            case UI_INDEX_DEVICE_OUT_AUTO:
-                return DroidAudioManager.DROID_AUDIO_FORCE_USE_NONE;
-            case UI_INDEX_DEVICE_OUT_SPEAKER:
-                return DroidAudioManager.DROID_AUDIO_FORCE_USE_SPEAKER;
-            case UI_INDEX_DEVICE_OUT_SPDIF:
-                return DroidAudioManager.DROID_AUDIO_FORCE_USE_SPDIF;
-            case UI_INDEX_DEVICE_OUT_HEADPHONE:
-                return DroidAudioManager.DROID_AUDIO_FORCE_USE_HEADPHONES;
-            case UI_INDEX_DEVICE_OUT_HDMI_ARC:
-            case UI_INDEX_DEVICE_OUT_HDMI_OUT:
-                return DroidAudioManager.DROID_AUDIO_FORCE_USE_HDMI;
-            case UI_INDEX_DEVICE_OUT_USB:
-                return DroidAudioManager.DROID_AUDIO_FORCE_USE_USB;
-            case UI_INDEX_DEVICE_OUT_BLUETOOTH:
-                return DroidAudioManager.DROID_AUDIO_FORCE_USE_BT_A2DP;
-            default:
-                logDebug(TAG, false, "indexToAudioDev not supported ui index:" + index);
-                return 0;
-        }
-    }
-
-    private HashSet<Integer> indexToAudioTypes(int index) {
-        HashSet<Integer> sinkDevices = new HashSet<>();
-        switch (index) {
-            case UI_INDEX_DEVICE_OUT_SPEAKER:
-                sinkDevices.add(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER);
-                break;
-            case UI_INDEX_DEVICE_OUT_SPDIF:
-                sinkDevices.add(AudioDeviceInfo.TYPE_LINE_DIGITAL);
-                break;
-            case UI_INDEX_DEVICE_OUT_HDMI_OUT:
-                sinkDevices.add(AudioDeviceInfo.TYPE_HDMI);
-                break;
-            case UI_INDEX_DEVICE_OUT_HEADPHONE:
-                sinkDevices.add(AudioDeviceInfo.TYPE_WIRED_HEADPHONES);
-                sinkDevices.add(AudioDeviceInfo.TYPE_WIRED_HEADSET);
-                break;
-            case UI_INDEX_DEVICE_OUT_HDMI_ARC:
-                sinkDevices.add(AudioDeviceInfo.TYPE_HDMI_ARC);
-                sinkDevices.add(AudioDeviceInfo.TYPE_HDMI_EARC);
-                break;
-            case UI_INDEX_DEVICE_OUT_USB:
-                sinkDevices.add(AudioDeviceInfo.TYPE_USB_ACCESSORY);
-                sinkDevices.add(AudioDeviceInfo.TYPE_USB_DEVICE);
-                sinkDevices.add(AudioDeviceInfo.TYPE_USB_HEADSET);
-                break;
-            case UI_INDEX_DEVICE_OUT_BLUETOOTH:
-                sinkDevices.add(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP);
-                break;
-            default:
-                // logDebug(TAG, false, "indexToAudioTypes not supported ui index:" + index);
-                break;
-        }
-        return sinkDevices;
-    }
-
-    private boolean isSemiAutoAllowSetDevice() {
-        AudioDeviceInfo[] outputDevices = mAudioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS);
-        for (AudioDeviceInfo info : outputDevices) {
-            if (info.getType() == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP ||
-                    info.getType() == AudioDeviceInfo.TYPE_BLUETOOTH_SCO ||
-                    info.getType() == AudioDeviceInfo.TYPE_WIRED_HEADPHONES ||
-                    info.getType() == AudioDeviceInfo.TYPE_WIRED_HEADSET ||
-                    info.getType() == AudioDeviceInfo.TYPE_USB_ACCESSORY ||
-                    info.getType() == AudioDeviceInfo.TYPE_USB_DEVICE ||
-                    info.getType() == AudioDeviceInfo.TYPE_USB_HEADSET) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    private boolean isConnectedDev(int index) {
-        if (mAudioDeviceOutputStrategy == DroidAudioManager.OUTPUT_STRATEGY_AUTO) {
-            HashSet<Integer> audioTypelist = indexToAudioTypes(index);
-            if (audioTypelist.size() == 0) {
-                return false;
-            }
-            AudioDeviceInfo[] outputDevices = mAudioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS);
-            for (AudioDeviceInfo info : outputDevices) {
-                if (info.isSink()) {
-                    if (audioTypelist.contains(info.getType())) {
-                        return true;
-                    }
-                }
-            }
-            return false;
-        } else {
-            return true;
-        }
-    }
 }

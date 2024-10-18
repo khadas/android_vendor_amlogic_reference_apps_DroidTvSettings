@@ -95,7 +95,7 @@ public class SoundFragment extends SettingsPreferenceFragment implements Prefere
         final TwoStatePreference forcedDpPref = (TwoStatePreference) findPreference(KEY_FORCE_DDP);
         forcedDpPref.setVisible(mSoundParameterSettingManager.isDebugAudioOn(SoundParameterSettingManager.DEBUG_FORCE_DDP_UI));
         dolbyDrcModePref.setVisible(mSoundParameterSettingManager.isDebugAudioOn(SoundParameterSettingManager.DEBUG_DOLBY_DRC_UI));
-        dtsDrcModePref.setVisible(mSoundParameterSettingManager.isDebugAudioOn(SoundParameterSettingManager.DEBUG_DTS_DRC_UI));
+        dtsDrcModePref.setVisible(mSoundParameterSettingManager.isDebugAudioOn(SoundParameterSettingManager.DEBUG_DTS_DRC_UI_ID));
         super.onResume();
     }
 
@@ -173,7 +173,7 @@ public class SoundFragment extends SettingsPreferenceFragment implements Prefere
         dolbyDrcModePref.setValue(drcModeStr);
         dolbyDrcModePref.setOnPreferenceChangeListener(this);
 
-        dtsDrcModePref.setVisible(mSoundParameterSettingManager.isDebugAudioOn(SoundParameterSettingManager.DEBUG_DTS_DRC_UI));
+        dtsDrcModePref.setVisible(mSoundParameterSettingManager.isDebugAudioOn(SoundParameterSettingManager.DEBUG_DTS_DRC_UI_ID));
 
         dtsDrcModePref.setValue(mSystemControlManager.getPropertyString("persist.vendor.sys.dtsdrcscale", OutputModeManager.DEFAULT_DRC_SCALE));
         dtsDrcModePref.setOnPreferenceChangeListener(this);

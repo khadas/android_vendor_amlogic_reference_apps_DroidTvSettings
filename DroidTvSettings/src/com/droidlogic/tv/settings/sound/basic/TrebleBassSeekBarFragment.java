@@ -164,6 +164,6 @@ public class TrebleBassSeekBarFragment extends SettingsPreferenceFragment implem
     }
 
     private String getShowString(int resid, int value) {
-        return getActivity().getResources().getString(resid) + ": " + value + "%";
+        return getActivity().getResources().getString(resid) + ":  " + value;
     }
 }

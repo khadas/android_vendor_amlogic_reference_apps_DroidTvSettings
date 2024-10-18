@@ -65,6 +65,7 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
     private int mDolbyMS12AudioConfig;
     private int mSoundMode;
     private boolean mIsTv;
+    private boolean mNeedFreshUI = false;
 
     public static Dap_2_4_Fragment newInstance() {
         return new Dap_2_4_Fragment();
@@ -89,7 +90,10 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
     @Override
     public void onResume() {
         super.onResume();
-        update_preference_all(false);
+        if (mNeedFreshUI) {
+            update_preference_all(false);
+        }
+        mNeedFreshUI = true;
     }
 
     @Override
@@ -101,6 +105,7 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
         mSoundMode = mAudioEffectManager.getDapParam(AudioEffectManager.CMD_DAP_2_4_PROFILE);
 
         init();
+        mNeedFreshUI = false;
     }
 
     private String getShowString(int resid) {
@@ -116,7 +121,7 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
 
     private void init_preference_z() {
         int progress = 0;
-        int progressSuv = 0;
+        int suvMode = 0;
         int progressLe = 0;
 
         mSuvPref = (ListPreference) findPreference(KEY_DAP_2_4_SURROUND_VIRTUALIZER_MODE);
@@ -125,32 +130,37 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
         mSdePref.setOnPreferenceChangeListener(this);
 
         if (mDolbyMS12AudioConfig == AudioEffectManager.DOLBY_MS12_AUDIO_CONFIG_Z) {
-            progressSuv = mAudioEffectManager.getDapParam(AudioEffectManager.CMD_DAP_2_4_SURROUND_VIRTUALIZER);
-            if (progressSuv == 0) {
+            suvMode = mAudioEffectManager.getDapParam(AudioEffectManager.CMD_DAP_2_4_SURROUND_VIRTUALIZER);
+            if (suvMode == 0) {
                 mSuvPref.setSummary("OFF");
-            } else if (progressSuv == 1) {
+            } else if (suvMode == 1) {
                 mSuvPref.setSummary("ON");
-            } else if (progressSuv == 2) {
+            } else if (suvMode == 2) {
                 mSuvPref.setSummary("AUTO");
             }
-            int progress_suv = 0;
+            mSuvPref.setOnPreferenceChangeListener(this);
+            mSuvPref.setValueIndex(suvMode);
+            mSuvPref.setVisible(true);
+
             int val = mAudioEffectManager.getDapParam(AudioEffectManager.SUBCMD_DAP_2_4_SURROUND_VIRTUALIZER_BOOST);
             mSuvBoostPref.setValue(val);
             mSuvBoostPref.setAdjustable(true);
-            mSuvPref.setValueIndex(progressSuv);
-            mSuvPref.setOnPreferenceChangeListener(this);
             mSuvBoostPref.setMin(0);
             mSuvBoostPref.setMax(96);
             mSuvBoostPref.setOnPreferenceChangeListener(this);
             mSuvBoostPref.setSeekBarIncrement(1);
-            mSuvPref.setVisible(true);
-            mSuvBoostPref.setVisible(true);
+            if (suvMode == 0) {
+                mSuvBoostPref.setVisible(false);
+            } else {
+                mSuvBoostPref.setVisible(true);
+            }
             mSdePref.setVisible(false);
         } else {
             mSuvPref.setVisible(false);
             mSuvBoostPref.setVisible(false);
             mSdePref.setVisible(false);
         }
+
     }
 
     private void init_preference_x() {
@@ -186,20 +196,15 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
         mAc4DialogEnhancerPref = findPreference(KEY_AC4_OUTPUT_SWITCH);
 
         if (mDolbyMS12AudioConfig == AudioEffectManager.DOLBY_MS12_AUDIO_CONFIG_Y) {  //Y: No DAP instance
-            uiIndex = getAc4EnhancerValueSetting(getContext());
+            uiIndex = mDroidAudioManager.getAc4DialogEnhancer();
         } else { //X, Z with DAP
-            enable = (mAudioEffectManager.getDapParam(AudioEffectManager.CMD_DAP_2_4_DIALOGUE_ENHANCER) != AudioEffectManager.DAP_OFF);
-            val = mAudioEffectManager.getDapParam(AudioEffectManager.SUBCMD_DAP_2_4_DIALOGUE_ENHANCER_AMOUNT);
-            if (!enable) {
+            val = mAudioEffectManager.getDapParam(AudioEffectManager.CMD_DAP_2_4_DIALOGUE_ENHANCER);
+            if (val == 0) {
                 uiIndex = 0;
             } else {
                 uiIndex = val;
             }
         }
-        if (uiIndex >= 4) {
-            uiIndex = uiIndex / 4;
-        }
-
         mAc4DialogEnhancerPref.setValueIndex(uiIndex);
         mAc4DialogEnhancerPref.setOnPreferenceChangeListener(this);
     }
@@ -226,14 +231,14 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
     // "refresh = true" means when switch sound mode from others to "custom"
     // then force apply stored values to low layer
     private void update_preference_z(int soundMode, boolean doSetting) {
-        int progress_suv = 0;
+        int suvMode = 0;
         int val = 0;
-        progress_suv = mAudioEffectManager.getDapParam(AudioEffectManager.CMD_DAP_2_4_SURROUND_VIRTUALIZER);
+        suvMode = mAudioEffectManager.getDapParam(AudioEffectManager.CMD_DAP_2_4_SURROUND_VIRTUALIZER);
         val = mAudioEffectManager.getDapParam(AudioEffectManager.SUBCMD_DAP_2_4_SURROUND_VIRTUALIZER_BOOST);
         mSuvBoostPref.setValue(val);
         mSuvBoostPref.setAdjustable(true);
         mSuvPref.setVisible(true);
-        if (progress_suv != AudioEffectManager.SOUND_EFFECT_DAP_2_4_SURROUND_VIRTUALIZER_OFF) {
+        if (suvMode != AudioEffectManager.SOUND_EFFECT_DAP_2_4_SURROUND_VIRTUALIZER_OFF) {
             mSuvBoostPref.setVisible(true);
             if (doSetting) {
                 mAudioEffectManager.setDapParam(AudioEffectManager.SUBCMD_DAP_2_4_SURROUND_VIRTUALIZER_BOOST, (int)val);
@@ -269,19 +274,15 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
         int val = 0;
         boolean enable;
         if (mDolbyMS12AudioConfig == AudioEffectManager.DOLBY_MS12_AUDIO_CONFIG_Y) {
-            uiIndex = getAc4EnhancerValueSetting(getContext()) / 4;
+            uiIndex = mDroidAudioManager.getAc4DialogEnhancer();
             enable = (uiIndex == 0 ? false : true);
         } else {
-            enable = (mAudioEffectManager.getDapParam(AudioEffectManager.CMD_DAP_2_4_DIALOGUE_ENHANCER) != AudioEffectManager.DAP_OFF);
-            val = mAudioEffectManager.getDapParam(AudioEffectManager.SUBCMD_DAP_2_4_DIALOGUE_ENHANCER_AMOUNT);
-            if (!enable) {
+            val = mAudioEffectManager.getDapParam(AudioEffectManager.CMD_DAP_2_4_DIALOGUE_ENHANCER);
+            if (val == 0) {
                 uiIndex = 0;
             } else {
                 uiIndex = val;
             }
-        }
-        if (uiIndex >= 4) {
-            uiIndex = uiIndex / 4;
         }
 
         mAc4DialogEnhancerPref.setValueIndex(uiIndex);
@@ -290,24 +291,6 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
             setDialogEnhancer(uiIndex);
         }
         //Log.d(TAG, "update_preference_y() enable:" + enable + ", val:" + val +", uiIndex: " + uiIndex);
-    }
-
-    static int getAc4EnhancerValueSetting(Context context) {
-        final int value = Settings.Global.getInt(context.getContentResolver(),
-                DroidAudioManager.DIALOGUE_ENHANCEMENT_SWITCH,
-                DroidAudioManager.DIALOGUE_ENHANCEMENT_OFF);
-        Log.d(TAG,"[getAc4EnhancerValueSetting]:" + value);
-        switch (value) {
-            case DroidAudioManager.DIALOGUE_ENHANCEMENT_OFF:
-            default:
-                 return 0;
-            case DroidAudioManager.DIALOGUE_ENHANCEMENT_LOW:
-                 return 1;
-            case DroidAudioManager.DIALOGUE_ENHANCEMENT_MEDIUM:
-                 return 2;
-            case DroidAudioManager.DIALOGUE_ENHANCEMENT_HIGH:
-                 return 3;
-        }
     }
 
     /*
@@ -344,13 +327,7 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
             }
         } else {
             value = selection;
-            if (value == 0) {
-                mAudioEffectManager.setDapParam(AudioEffectManager.CMD_DAP_2_4_DIALOGUE_ENHANCER, 0);
-            } else {
-                mAudioEffectManager.setDapParam(AudioEffectManager.CMD_DAP_2_4_DIALOGUE_ENHANCER, 1);
-            }
-            mAudioEffectManager.setDapParam(AudioEffectManager.SUBCMD_DAP_2_4_DIALOGUE_ENHANCER_AMOUNT, (int)value);
-
+            mAudioEffectManager.setDapParam(AudioEffectManager.CMD_DAP_2_4_DIALOGUE_ENHANCER, value);
             Log.i(TAG, "setDialogEnhancer() mDolbyMS12AudioConfig:" + mDolbyMS12AudioConfig + ", value:" + value);
         }
     }
@@ -359,15 +336,9 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
     public boolean onPreferenceTreeClick(Preference preference) {
         boolean isChecked;
         boolean isNeedRefresh = false;
-        mSoundMode = mAudioEffectManager.getDapParam(AudioEffectManager.CMD_DAP_2_4_PROFILE);
-        if (mSoundMode != AudioEffectManager.SOUND_EFFECT_DAP_2_4_PROFILE_USER_SELECTABLE) {
-            mAudioEffectManager.setSoundMode(AudioEffectManager.COMMON_SOUND_MODE_CUSTOM);
-            isNeedRefresh = true;
-            Log.d(TAG, "Change sound mode to CUSTOM! because user adjust Customized UI");
-        }
-
         switch (preference.getKey()) {
             case KEY_DAP_2_4_SURROUND_DECODER_ENABLE:
+                updateSoundModeOnUser();
                 isChecked = mSdePref.isChecked();
                 mAudioEffectManager.setDapParam(AudioEffectManager.CMD_DAP_2_4_SURROUND_DECODER_ENABLE, isChecked?1:0);
                 break;
@@ -382,16 +353,10 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         boolean isNeedRefresh = false;
-        mSoundMode = mAudioEffectManager.getDapParam(AudioEffectManager.CMD_DAP_2_4_PROFILE);
-        if (mSoundMode != AudioEffectManager.SOUND_EFFECT_DAP_2_4_PROFILE_USER_SELECTABLE) {
-            mAudioEffectManager.setSoundMode(AudioEffectManager.COMMON_SOUND_MODE_CUSTOM);
-            isNeedRefresh = true;
-            Log.d(TAG, "Change sound mode to CUSTOM! because user adjust Customized UI");
-        }
-
         switch (preference.getKey()) {
             case KEY_DAP_2_4_SURROUND_VIRTUALIZER_MODE:
                 final int mode = Integer.parseInt((String)newValue);
+                updateSoundModeOnUser();
                 mAudioEffectManager.setDapParam(AudioEffectManager.CMD_DAP_2_4_SURROUND_VIRTUALIZER, mode);
                 if (mode == 0) {
                     mSuvPref.setSummary("OFF");
@@ -400,20 +365,32 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
                 } else if (mode == 2) {
                     mSuvPref.setSummary("AUTO");
                 }
+                isNeedRefresh = true;
                 break;
             case KEY_DAP_2_4_SURROUND_VIRTUALIZER_BOOST:
+                updateSoundModeOnUser();
                 mAudioEffectManager.setDapParam(AudioEffectManager.SUBCMD_DAP_2_4_SURROUND_VIRTUALIZER_BOOST, (int)newValue);
+                isNeedRefresh = true;
                 break;
             case KEY_AC4_OUTPUT_SWITCH:
                 final int selection_1 = Integer.parseInt((String)newValue);
+                updateSoundModeOnUser();
                 setDialogEnhancer(selection_1);
+                isNeedRefresh = true;
                 break;
             case KEY_DAP_2_4_LEVELER_SETTING:
                 final int setting = Integer.parseInt((String)newValue);
+                updateSoundModeOnUser();
                 mAudioEffectManager.setDapParam(AudioEffectManager.CMD_DAP_2_4_LEVELER, setting);
+                if (setting == 0) {
+                    mAudioEffectManager.setDapParam(AudioEffectManager.SUBCMD_DAP_2_4_LEVELER_AMOUNT, 0);
+                }
+                isNeedRefresh = true;
                 break;
             case KEY_DAP_2_4_LEVELER_AMOUNT:
+                updateSoundModeOnUser();
                 mAudioEffectManager.setDapParam(AudioEffectManager.SUBCMD_DAP_2_4_LEVELER_AMOUNT, (int)newValue);
+                isNeedRefresh = true;
                 break;
         }
 
@@ -421,6 +398,14 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
             refresh_params_on_mode_change();
         }
         return true;
+    }
+
+    private void updateSoundModeOnUser() {
+        mSoundMode = mAudioEffectManager.getDapParam(AudioEffectManager.CMD_DAP_2_4_PROFILE);
+        if (mSoundMode != AudioEffectManager.SOUND_EFFECT_DAP_2_4_PROFILE_USER_SELECTABLE) {
+            mAudioEffectManager.setSoundMode(AudioEffectManager.COMMON_SOUND_MODE_CUSTOM);
+            Log.d(TAG, "Change sound mode to CUSTOM! because user adjust Customized UI");
+        }
     }
 
     private void refresh_params_on_mode_change()

@@ -61,13 +61,18 @@ import com.droidlogic.tv.settings.TvSettingsActivity;
 import com.droidlogic.tv.settings.R;
 import com.droidlogic.tv.settings.tvoption.SoundParameterSettingManager;
 import static com.droidlogic.tv.settings.util.DroidUtils.logDebug;
+import com.droidlogic.tv.settings.SettingsConstant;
 
 public class SoundModeFragment extends SettingsPreferenceFragment implements Preference.OnPreferenceChangeListener {
 
     private static final String TAG = "SoundModeFragment";
-
+    private static final String TV_AUTO_SOUND_MODE                          = "key_auto_sound_mode_switch";
     private static final String TV_SOUND_MODE_STYLE                         = "key_tv_sound_mode";
+    private static final String TV_SOUND_MODE_PROCESSING                    = "key_sound_processing";
     private static final String KEY_VAD_SWITCH                              = "key_tv_vad_switch";
+    private static final String KEY_ENGINEER_MODE                           = "key_audio_engineer_mode";
+    private static final String KEY_ADVANCE_SOUND                           = "advanced_sound_settings";
+    private static final String KEY_AUDIO_DEVICES_ROUTING                   = "audio_devices_routing";
 
     private AudioEffectManager mAudioEffectManager;
     private SoundParameterSettingManager mSoundParameterSettingManager;
@@ -77,19 +82,52 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
     private Context mContext = null;
 
     private TwoStatePreference mVadSwitchPref;
+    private Preference mAdvanced_sound_settings_pref;
 
     SharedPreferences mSharedPreferences;
     SharedPreferences.Editor mEditor;
+
+    public static final int DIALOG_UI_RESET                                 = 0xF1;
 
     public static SoundModeFragment newInstance() {
         return new SoundModeFragment();
     }
 
+    private static final int MESSAGE_AUDIO_SETTING_RESET                    = 0;
+    private Handler mHandler = new Handler() {
+        public void handleMessage(Message msg) {
+            switch (msg.what) {
+            case MESSAGE_AUDIO_SETTING_RESET:
+                mSystemControl.setProperty(DroidAudioManager.PROP_AUDIO_OUTPUT_STRATEGY, DroidAudioManager.OUTPUT_STRATEGY_AUTO + "");
+                mDroidAudioManager.reset();
+                mAudioEffectManager.reset();
+                int soundMode = mAudioEffectManager.getSoundModeStatus();
+                final ListPreference soundModePref = (ListPreference) findPreference(TV_SOUND_MODE_STYLE);
+                soundModePref.setValue(soundMode + "");
+                Log.d(TAG, "-Reset Audio Setting done!");
+                break;
+            default:
+                Log.d(TAG, "Unknown message:" + msg.what);
+                break;
+            }
+        }
+    };
+
     @Override
     public void onResume() {
-        //If the user adjusts the customized parameters, update the current sound mode UI
+        /*If the user adjusts the customized parameters, update the current sound mode UI
+          If all effect of then switch sound to STANDARD
+        */
+        int mode = mAudioEffectManager.getBasicEffectMode();
+        boolean isBasicProcessingOff = (mode == AudioEffectManager.BASIC_EFFECT_MODE_OFF ? true : false);
+        mode = mAudioEffectManager.getDualEffectMode();
+        boolean isDualEffectOff = (mode == AudioEffectManager.EFFECT_MODE_OFF ? true : false);
         final ListPreference soundModePref = (ListPreference) findPreference(TV_SOUND_MODE_STYLE);
         int soundMode = mAudioEffectManager.getSoundModeStatus();
+        if (isBasicProcessingOff && isDualEffectOff && (soundMode != AudioEffectManager.COMMON_SOUND_MODE_STANDARD)) {
+            mAudioEffectManager.setSoundMode(AudioEffectManager.COMMON_SOUND_MODE_STANDARD);
+            soundMode = AudioEffectManager.COMMON_SOUND_MODE_STANDARD;
+        }
         soundModePref.setValue(soundMode + "");
 
         mSharedPreferences = getActivity().getSharedPreferences("menu_time_count", Context.MODE_PRIVATE);
@@ -129,25 +167,47 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.tv_sound_mode, null);
 
+        //if all effect is off, then hide sound mode and sound processing UI
+        final TwoStatePreference autoSoundModePref = (TwoStatePreference) findPreference(TV_AUTO_SOUND_MODE);
         final ListPreference soundModePref = (ListPreference) findPreference(TV_SOUND_MODE_STYLE);
-        soundModePref.setVisible(true);
         soundModePref.setValueIndex(mAudioEffectManager.getSoundModeStatus());
         soundModePref.setOnPreferenceChangeListener(this);
+        final Preference soundProcessingPref = (Preference)findPreference(TV_SOUND_MODE_PROCESSING);
+
+        if (getOnAudioEffectsCount() == 0) {
+            soundModePref.setVisible(false);
+            soundProcessingPref.setVisible(false);
+             Log.d(TAG, "onCreatePreferences() All Effects is off, hide Sound Mode and Sound Processing!");
+        }
+
+        //TBD: AI AQ control, engineer mode UI, currently hide it's UI
+        autoSoundModePref.setVisible(false);
+        final Preference engineerPref = (Preference) findPreference(KEY_ENGINEER_MODE);
+        engineerPref.setVisible(false);
 
         mVadSwitchPref = (TwoStatePreference) findPreference(KEY_VAD_SWITCH);
         mVadSwitchPref.setChecked(mDroidAudioManager.isVadOn());
+
+        mAdvanced_sound_settings_pref = (Preference)findPreference(KEY_ADVANCE_SOUND);
 
         Preference resetPref = findPreference("key_audio_reset");
         if (resetPref != null) {
             resetPref.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
                 @Override
                 public boolean onPreferenceClick(Preference preference) {
-                    mSystemControl.setProperty(DroidAudioManager.PROP_AUDIO_OUTPUT_STRATEGY, DroidAudioManager.OUTPUT_STRATEGY_AUTO + "");
-                    mDroidAudioManager.reset();
-                    mAudioEffectManager.reset();
+                    createUiDialog(DIALOG_UI_RESET);
                     return true;
                 }
             });
+        }
+
+        // if SoundBarModeEnabled is true,hide some UI for SoundBarMode
+        if (SettingsConstant.isSoundbarFeature() && mDroidAudioManager.isSoundBarModeEnabled()) {
+            logDebug(TAG, false, "SoundBarModeEnabled is true, hide some UI for SoundBarMode");
+
+            final Preference audioOutputDevPref = (Preference)findPreference(KEY_AUDIO_DEVICES_ROUTING);
+            audioOutputDevPref.setVisible(false);
+            mAdvanced_sound_settings_pref.setVisible(false);
         }
     }
 
@@ -157,6 +217,17 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
            String key = preference.getKey();
         if (TextUtils.equals(key, KEY_VAD_SWITCH)) {
             mDroidAudioManager.setVadOn(mVadSwitchPref.isChecked());
+        } else if (TextUtils.equals(key, TV_AUTO_SOUND_MODE)) {
+            final TwoStatePreference autoSoundModePref = (TwoStatePreference) findPreference(TV_AUTO_SOUND_MODE);
+            final ListPreference soundModePref = (ListPreference) findPreference(TV_SOUND_MODE_STYLE);
+            final Preference soundProcessingPref = (Preference)findPreference(TV_SOUND_MODE_PROCESSING);
+            if (autoSoundModePref.isChecked()) {
+                soundModePref.setVisible(false);
+                soundProcessingPref.setVisible(false);
+            } else {
+                soundModePref.setVisible(true);
+                soundProcessingPref.setVisible(true);
+            }
         }
         return super.onPreferenceTreeClick(preference);
     }
@@ -175,6 +246,54 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
     @Override
     public int getMetricsCategory() {
         return 0;
+    }
+
+    private int getOnAudioEffectsCount() {
+        int count = 0;
+        for (int id = AudioEffectManager.EFFECT_HPEQ_UI_ID; id <= AudioEffectManager.EFFECT_DAP2_UI_ID; id++) {
+            if (mAudioEffectManager.getEffectFunctionConfig(id) == AudioEffectManager.EFFECT_UI_ON) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private void createUiDialog(int type) {
+        Context context = (Context) (getActivity());
+        LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+        View view = inflater.inflate(R.xml.layout_dialog, null);
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        final AlertDialog mAlertDialog = builder.create();
+        mAlertDialog.show();
+        mAlertDialog.getWindow().setContentView(view);
+        TextView button_cancel = (TextView)view.findViewById(R.id.dialog_cancel);
+        TextView dialogtitle = (TextView)view.findViewById(R.id.dialog_title);
+        TextView dialogdetails = (TextView)view.findViewById(R.id.dialog_details);
+        if (DIALOG_UI_RESET == type) {
+            dialogtitle.setText("Reset");
+            dialogdetails.setText("Are you sure you want to reset all audio settings?");
+        }
+        button_cancel.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (mAlertDialog != null) {
+                    mAlertDialog.dismiss();
+                }
+            }
+        });
+        button_cancel.requestFocus();
+        TextView button_ok = (TextView)view.findViewById(R.id.dialog_ok);
+        button_ok.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (DIALOG_UI_RESET == type) {
+                    mHandler.sendEmptyMessage(MESSAGE_AUDIO_SETTING_RESET);
+                    Log.d(TAG, "+Reset Audio Setting Start");
+                }
+                mAlertDialog.dismiss();
+            }
+        });
     }
 
     private String getShowString(int resid, int value) {

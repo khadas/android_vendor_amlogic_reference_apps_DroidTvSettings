@@ -69,7 +69,6 @@ public class BalanceSeekBarFragment extends SettingsPreferenceFragment implement
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
-
     }
 
     @Override

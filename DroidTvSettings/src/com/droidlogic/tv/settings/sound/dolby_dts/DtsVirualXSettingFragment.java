@@ -31,12 +31,14 @@ import com.droidlogic.tv.settings.R;
 public class DtsVirualXSettingFragment extends SettingsPreferenceFragment implements Preference.OnPreferenceChangeListener{
     private static final String TAG = "DtsVirualXSettingFragment";
 
-    private static final String KEY_TV_DTS_VIRTUALX_EFFECT            = "key_tv_dts_virtualx_effect";
-    private static final String KEY_TV_DTS_TRUVOLUMEHD_EFFECT         = "key_tv_dts_truvolumexhd_effect";
+    private static final String KEY_DTS_DIALOG_ENHANCEMENT            = "key_dts_dialog_enhancement";
+    private static final String KEY_DTS_TRU_VOLUME                    = "key_tv_dts_tru_volume";
 
     private AudioEffectManager mAudioEffectManager;
-    // private TwoStatePreference mTruVolumeHdPref;
-    private ListPreference mVirtualXEffectPref;
+
+    private ListPreference mDialogEnhancePref;
+    private ListPreference mTruVolumePref;
+    private boolean mNeedFreshUI = false;
 
     public static DtsVirualXSettingFragment newInstance() {
         return new DtsVirualXSettingFragment();
@@ -44,25 +46,43 @@ public class DtsVirualXSettingFragment extends SettingsPreferenceFragment implem
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        mAudioEffectManager = AudioEffectManager.getInstance(getActivity().getApplicationContext());
         super.onCreate(savedInstanceState);
+    }
+
+    @Override
+    public void onResume() {
+        if (mNeedFreshUI) {
+            int truVolumeStatus = mAudioEffectManager.getDtsVirtualSurround();
+            mTruVolumePref.setValue(truVolumeStatus + "");
+            mTruVolumePref.setSummary(mTruVolumePref.getEntries()[truVolumeStatus]);
+
+            int dialogEnhanceIndex = mAudioEffectManager.getDtsDialogClarityMode();
+            mDialogEnhancePref.setValue(dialogEnhanceIndex + "");
+            mDialogEnhancePref.setSummary(mDialogEnhancePref.getEntries()[dialogEnhanceIndex]);
+        }
+        mNeedFreshUI = true;
+        super.onResume();
     }
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.tv_sound_dts_virtualx_setting, null);
-        if (mAudioEffectManager == null) {
-            mAudioEffectManager = AudioEffectManager.getInstance(getActivity().getApplicationContext());
-        }
-        logDebug(TAG, false, "isSupportVirtualX:" + mAudioEffectManager.isSupportVirtualX()
-                + " getDtsVirtualXMode:" + mAudioEffectManager.getDtsVirtualXMode());
-        mVirtualXEffectPref = (ListPreference) findPreference(KEY_TV_DTS_VIRTUALX_EFFECT);
-        mVirtualXEffectPref.setValueIndex(mAudioEffectManager.getDtsVirtualXMode());
-        mVirtualXEffectPref.setOnPreferenceChangeListener(this);
-        //mVirtualXEffectPref.setEnabled(mAudioEffectManager.isSupportVirtualX());
 
-        //mTruVolumeHdPref = (TwoStatePreference) findPreference(KEY_TV_DTS_TRUVOLUMEHD_EFFECT);
-        //mTruVolumeHdPref.setChecked(mAudioEffectManager.getDtsTruVolumeHdEnable());
-        //mTruVolumeHdPref.setEnabled(mAudioEffectManager.isSupportVirtualX());
+        mTruVolumePref = (ListPreference) findPreference(KEY_DTS_TRU_VOLUME);
+        mTruVolumePref.setOnPreferenceChangeListener(this);
+        int truVolumeStatus = mAudioEffectManager.getDtsVirtualSurround();
+        mTruVolumePref.setValue(truVolumeStatus + "");
+        mTruVolumePref.setSummary(mTruVolumePref.getEntries()[truVolumeStatus]);
+
+
+        mDialogEnhancePref = (ListPreference) findPreference(KEY_DTS_DIALOG_ENHANCEMENT);
+        mDialogEnhancePref.setOnPreferenceChangeListener(this);
+        int dialogEnhanceIndex = mAudioEffectManager.getDtsDialogClarityMode();
+        mDialogEnhancePref.setValue(dialogEnhanceIndex + "");
+        mDialogEnhancePref.setSummary(mDialogEnhancePref.getEntries()[dialogEnhanceIndex]);
+        mNeedFreshUI = false;
+        logDebug(TAG, false, "isSupportVirtualX:" + mAudioEffectManager.isSupportVirtualX());
     }
 
     @Override
@@ -70,9 +90,10 @@ public class DtsVirualXSettingFragment extends SettingsPreferenceFragment implem
         logDebug(TAG, false, "[onPreferenceChange] preference.getKey() = " + preference.getKey()
                 + ", newValue = " + newValue);
         final int selection = Integer.parseInt((String)newValue);
-        if (TextUtils.equals(preference.getKey(), KEY_TV_DTS_VIRTUALX_EFFECT)) {
-            mAudioEffectManager.setDtsVirtualXMode(selection);
-            mVirtualXEffectPref.setValueIndex(selection);
+        if (TextUtils.equals(preference.getKey(), KEY_DTS_DIALOG_ENHANCEMENT)) {
+            mAudioEffectManager.setDtsDialogClarityMode(selection);
+        } else if (TextUtils.equals(preference.getKey(), KEY_DTS_TRU_VOLUME)) {
+            mAudioEffectManager.setDtsVirtualSurround(selection);
         }
         return true;
     }

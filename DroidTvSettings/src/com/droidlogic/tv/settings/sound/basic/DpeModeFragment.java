@@ -190,8 +190,9 @@ public class DpeModeFragment extends SettingsPreferenceFragment implements Prefe
     private SeekBarPreference mSeekBarLimiterThreshold;
     private SeekBarPreference mSeekBarLimiterPostGain;
 
-
     private AudioEffectManager mAudioEffectManager;
+
+    private boolean mNeedFreshUI = false;
 
     public static DpeModeFragment newInstance() {
         return new DpeModeFragment();
@@ -207,8 +208,11 @@ public class DpeModeFragment extends SettingsPreferenceFragment implements Prefe
 
     @Override
     public void onResume() {
+        if (mNeedFreshUI) {
+            updateDetail();
+        }
+        mNeedFreshUI = true;
         super.onResume();
-        updateDetail();
     }
 
     @Override
@@ -565,6 +569,9 @@ public class DpeModeFragment extends SettingsPreferenceFragment implements Prefe
         mSeekBarLimiterPostGain.setMax(10);
         mSeekBarLimiterPostGain.setOnPreferenceChangeListener(this);
         mSeekBarLimiterPostGain.setSeekBarIncrement(1);
+
+        updateDetail();
+        mNeedFreshUI = false;
     }
 
     // update pre eq param

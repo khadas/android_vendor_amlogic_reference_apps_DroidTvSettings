@@ -156,32 +156,32 @@ public class DebugAudioUIFragment extends SettingsPreferenceFragment implements 
         boolean enable = false;
         int value = 0;
 
-        enable = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_HPEQ_UI);
+        enable = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.EFFECT_HPEQ_UI_ID);
         mHpeqDebug.setChecked(enable);
         mHpeqBandNumDebug.setVisible(enable);
 
-        value = mAudioEffectManager.getHpeqBandNum(AudioEffectManager.DEBUG_HPEQ_BAND_NUM_UI);
+        value = mAudioEffectManager.getHpeqBandNum(AudioEffectManager.EFFECT_HPEQ_BAND_UI_ID);
         String hpeqBandIndex = Integer.toString(value);
         mHpeqBandNumDebug.setValueIndex(mHpeqBandNumDebug.findIndexOfValue(hpeqBandIndex));
 
-        enable = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_BALANCE_UI);
+        enable = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.EFFECT_BALANCE_UI_ID);
         mBalanceDebug.setChecked(enable);
 
-        enable = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_TREBLEBASS_UI);
+        enable = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.EFFECT_TREBLEBASS_UI_ID);
         mTreblebassDebug.setChecked(enable);
 
-        enable = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_VIRTUAL_SURROUND_UI);
+        enable = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.EFFECT_VIRTUAL_SURROUND_UI_ID);
         mVirtualSDebug.setChecked(enable);
 
-        enable = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_DPE_UI);
+        enable = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.EFFECT_DPE_UI_ID);
         mDpeDebug.setChecked(enable);
-        enable = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_VIRTUAL_X_UI);
+        enable = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.EFFECT_VIRTUALX_UI_ID);
         mVirtualXDebug.setChecked(enable);
 
         enable = mSoundParameterSettingManager.isDebugAudioOn(SoundParameterSettingManager.DEBUG_DOLBY_DRC_UI);
         mDolbyDrcDebug.setChecked(enable);
 
-        enable = mSoundParameterSettingManager.isDebugAudioOn(SoundParameterSettingManager.DEBUG_DTS_DRC_UI);
+        enable = mSoundParameterSettingManager.isDebugAudioOn(SoundParameterSettingManager.DEBUG_DTS_DRC_UI_ID);
         mDtsDrcDebug.setChecked(enable);
 
         enable = mSoundParameterSettingManager.isDebugAudioOn(SoundParameterSettingManager.DEBUG_FORCE_DDP_UI);
@@ -195,7 +195,7 @@ public class DebugAudioUIFragment extends SettingsPreferenceFragment implements 
 
     private void updateDap2Status() {
         String[] entry = getArrayString(R.array.tv_offon_entries);
-        boolean isDapOn = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_DAP_2_UI);
+        boolean isDapOn = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.EFFECT_DAP2_UI_ID);
         int dolbyConfig = mAudioEffectManager.getDolbyMS12AudioConfig();
         int state = (isDapOn ? 1 : 0);
 
@@ -218,46 +218,24 @@ public class DebugAudioUIFragment extends SettingsPreferenceFragment implements 
         switch (preference.getKey()) {
             case KEY_HPEQ_DEBUG:
                 isChecked = mHpeqDebug.isChecked();
-                mAudioEffectManager.setAudioEffectOn(AudioEffectManager.DEBUG_HPEQ_UI, isChecked);
+                mAudioEffectManager.setAudioEffectOn(AudioEffectManager.EFFECT_HPEQ_UI_ID, isChecked);
                 mHpeqBandNumDebug.setVisible(isChecked);
                 break;
             case KEY_BALANCE_DEBUG:
                 isChecked = mBalanceDebug.isChecked();
-                mAudioEffectManager.setAudioEffectOn(AudioEffectManager.DEBUG_BALANCE_UI, isChecked);
+                mAudioEffectManager.setAudioEffectOn(AudioEffectManager.EFFECT_BALANCE_UI_ID, isChecked);
                 break;
             case KEY_TREBLEBASS_DEBUG:
                 isChecked = mTreblebassDebug.isChecked();
-                mAudioEffectManager.setAudioEffectOn(AudioEffectManager.DEBUG_TREBLEBASS_UI, isChecked);
+                mAudioEffectManager.setAudioEffectOn(AudioEffectManager.EFFECT_TREBLEBASS_UI_ID, isChecked);
                 break;
             case KEY_VIRTUAL_SURROUND_DEBUG:
                 isChecked = mVirtualSDebug.isChecked();
-                mAudioEffectManager.setAudioEffectOn(AudioEffectManager.DEBUG_VIRTUAL_SURROUND_UI, isChecked);
+                mAudioEffectManager.setAudioEffectOn(AudioEffectManager.EFFECT_VIRTUAL_SURROUND_UI_ID, isChecked);
                 break;
             case KEY_DPE_DEBUG:
                 isChecked = mDpeDebug.isChecked();
-                mAudioEffectManager.setAudioEffectOn(AudioEffectManager.DEBUG_DPE_UI, isChecked);
-                break;
-            /*//TBD: remove on/off logic by DB
-            case KEY_VIRTUAL_X_DEBUG:
-                isChecked = mVirtualXDebug.isChecked();
-                mAudioEffectManager.setAudioEffectOn(AudioEffectManager.DEBUG_VIRTUAL_X_UI, isChecked);
-                break;
-            case KEY_DAP_2_DEBUG:
-                int curSelectionInt = Integer.parseInt(mDap2Debug.getValue());
-                if (curSelectionInt == 0) {
-                    mAudioEffectManager.setAudioEffectOn(AudioEffectManager.DEBUG_DAP_2_UI, false);
-                } else {
-                    mAudioEffectManager.setAudioEffectOn(AudioEffectManager.DEBUG_DAP_2_UI, true);
-                }
-                break;
-            //TBD END */
-            case KEY_DOLBY_DRC_DEBUG:
-                isChecked = mDolbyDrcDebug.isChecked();
-                mSoundParameterSettingManager.setDebugAudioOn(SoundParameterSettingManager.DEBUG_DOLBY_DRC_UI, isChecked);
-                break;
-            case KEY_DTS_DRC_DEBUG:
-                isChecked = mDtsDrcDebug.isChecked();
-                mSoundParameterSettingManager.setDebugAudioOn(SoundParameterSettingManager.DEBUG_DTS_DRC_UI, isChecked);
+                mAudioEffectManager.setAudioEffectOn(AudioEffectManager.EFFECT_DPE_UI_ID, isChecked);
                 break;
             case KEY_FORCE_DDP_DEBUG:
                 isChecked = mForceDDPDebug.isChecked();
@@ -276,15 +254,15 @@ public class DebugAudioUIFragment extends SettingsPreferenceFragment implements 
         switch (preference.getKey()) {
             case KEY_HPEQ_BAND_NUM_DEBUG:
                 final int selection = Integer.parseInt((String)newValue);
-                mAudioEffectManager.setHpeqBandNum(AudioEffectManager.DEBUG_HPEQ_BAND_NUM_UI, selection);
+                mAudioEffectManager.setHpeqBandNum(AudioEffectManager.EFFECT_HPEQ_BAND_UI_ID, selection);
                 break;
             case KEY_DAP_2_DEBUG:
                 int curSelectionInt = Integer.parseInt((String)newValue);
                 Log.d(TAG, "+onPreferenceChange() selection:" + curSelectionInt);
                 if (curSelectionInt == 0) {
-                    mAudioEffectManager.setAudioEffectOn(AudioEffectManager.DEBUG_DAP_2_UI, false);
+                    mAudioEffectManager.setAudioEffectOn(AudioEffectManager.EFFECT_DAP2_UI_ID, false);
                 } else {
-                    mAudioEffectManager.setAudioEffectOn(AudioEffectManager.DEBUG_DAP_2_UI, true);
+                    mAudioEffectManager.setAudioEffectOn(AudioEffectManager.EFFECT_DAP2_UI_ID, true);
                 }
                 updateDap2Status();
                 Log.d(TAG, "-onPreferenceChange() selection:" + curSelectionInt);

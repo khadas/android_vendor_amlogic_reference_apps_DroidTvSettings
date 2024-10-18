@@ -19,6 +19,7 @@
     android:title="@string/tv_sound_processing">
     <!-- Dolby/DTS Audio Settings -->
     <PreferenceCategory
+        android:key="key_dolby_dts_effects_category"
         android:title="@string/title_dulal_effect_all">
         <SwitchPreference
             android:key="key_dual_effect_processing"
@@ -45,6 +46,7 @@
     </PreferenceCategory>
     <!-- Basic Audio Settings -->
     <PreferenceCategory
+        android:key="key_basic_effects_category"
         android:title="@string/title_tv_basic_effect">
         <SwitchPreference
             android:key="key_basic_effect_processing"
@@ -62,13 +64,10 @@
             android:fragment="com.droidlogic.tv.settings.soundeffect.DpeModeFragment"
             android:key="key_dpe_audio_effect"
             android:title="@string/title_dpe_audio_effect" />
-        <ListPreference
+        <SwitchPreference
             android:key="tv_sound_virtual_surround"
             android:persistent="false"
-            android:entries="@array/tv_offon_entries"
-            android:entryValues="@array/tv_offon_entry_values"
-            android:title="@string/tv_virtual_surround"
-            android:summary="%s" />
+            android:title="@string/tv_virtual_surround"/>
         <Preference
             android:fragment="com.droidlogic.tv.settings.soundeffect.BalanceSeekBarFragment"
             android:key="balance_effect_settings"

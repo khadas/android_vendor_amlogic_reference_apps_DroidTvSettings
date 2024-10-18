@@ -17,14 +17,10 @@
 
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
         android:title="@string/tv_sound">
-    <Preference
-        android:key="advanced_sound_settings"
-        android:title="@string/advanced_sound_settings_title"
-        android:fragment="com.droidlogic.tv.settings.soundeffect.AdvancedVolumeFragment" />
     <SwitchPreference
-        android:key="key_tv_vad_switch"
+        android:key="key_auto_sound_mode_switch"
         android:persistent="false"
-        android:title="@string/title_tv_vad_switch" />
+        android:title="@string/title_auto_sound_mode" />
     <ListPreference
         android:key="key_tv_sound_mode"
         android:persistent="false"
@@ -36,9 +32,23 @@
         android:key="key_sound_processing"
         android:fragment="com.droidlogic.tv.settings.soundeffect.SoundProcessingFragment"
         android:title="@string/tv_sound_processing" />
-
+    <Preference
+        android:key="audio_devices_routing"
+        android:title="@string/title_audio_settings_audio_output_dev"
+        android:fragment="com.droidlogic.tv.settings.soundeffect.AudioDeviceRoutingFragment" />
+    <SwitchPreference
+        android:key="key_tv_vad_switch"
+        android:persistent="false"
+        android:title="@string/title_tv_vad_switch" />
+    <Preference
+        android:key="advanced_sound_settings"
+        android:title="@string/advanced_sound_settings_title"
+        android:fragment="com.droidlogic.tv.settings.soundeffect.AdvancedVolumeFragment" />
     <Preference
         android:key="key_audio_reset"
         android:title="Reset"
-        android:summary="reset all audio settings" />
+        android:summary="Reset all audio settings" />
+    <Preference
+        android:key="key_audio_engineer_mode"
+        android:title="Engineer Mode" />
 </PreferenceScreen>

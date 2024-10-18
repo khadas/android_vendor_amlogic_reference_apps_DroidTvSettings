@@ -25,6 +25,7 @@ import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.TwoStatePreference;
+import androidx.preference.SwitchPreference;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -76,10 +77,14 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
     private static final String KEY_BASIC_EFFECT_PROCESSING                 = "key_basic_effect_processing";
     private static final String KEY_DTS_VX                                  = "key_dts_virtualx_settings";
     private static final String KEY_DPE                                     = "key_dpe_audio_effect";
+    private static final String KEY_DUAL_EFFECTS_CATEGORY                   = "key_dolby_dts_effects_category";
+    private static final String KEY_BASIC_EFFECTS_CATEGORY                  = "key_basic_effects_category";
 
     private TwoStatePreference mDualEffectProcessing;
     private ListPreference mDualEffectPref;
     private TwoStatePreference mBasicProcessingPref;
+    private PreferenceCategory mDualEffectsCategoryPref;
+    private PreferenceCategory mBasicEffectsCategoryPref;
     private Preference mDap24Pref;
     private Preference mVirtualxPref;
 
@@ -123,6 +128,7 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
 
     @Override
     public void onResume() {
+        refreshBasicEffectPref();
         super.onResume();
     }
 
@@ -175,6 +181,9 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
                 checkDualEffectProcessing(false);
                 refreshDualEffectPref();
             }
+        } else if (TextUtils.equals(preference.getKey(), TV_VIRTUAL_SURROUND_SETTINGS)) {
+            final SwitchPreference virtualSurroundPref = (SwitchPreference) findPreference(TV_VIRTUAL_SURROUND_SETTINGS);
+            mAudioEffectManager.setVirtualSurround(virtualSurroundPref.isChecked()? 1 : 0);
         }
         return super.onPreferenceTreeClick(preference);
     }
@@ -184,9 +193,7 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
         logDebug(TAG, false, "[onPreferenceChange] preference.getKey() = " + preference.getKey()
                 + ", newValue = " + newValue);
         final int selection = Integer.parseInt((String)newValue);
-        if (TextUtils.equals(preference.getKey(), TV_VIRTUAL_SURROUND_SETTINGS)) {
-            mAudioEffectManager.setVirtualSurround(selection);
-        } else if (TextUtils.equals(preference.getKey(), KEY_DUAL_EFFECT)) {
+        if (TextUtils.equals(preference.getKey(), KEY_DUAL_EFFECT)) {
             mAudioEffectManager.setDualEffectMode(selection);
             refreshDualEffectPref();
         }
@@ -199,7 +206,7 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
     }
 
     private String getShowString(int resid, int value) {
-        return getActivity().getResources().getString(resid) + " " + value + "%";
+        return getActivity().getResources().getString(resid) + " " + value;
     }
 
     private String[] getArrayString(int resid) {
@@ -207,6 +214,10 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
     }
 
     private boolean initView() {
+        mDualEffectsCategoryPref = (PreferenceCategory) findPreference(KEY_DUAL_EFFECTS_CATEGORY);
+
+        mBasicEffectsCategoryPref = (PreferenceCategory) findPreference(KEY_BASIC_EFFECTS_CATEGORY);
+
         initDualEffectPref();
 
         refreshDualEffectPref();
@@ -218,20 +229,21 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
     }
 
     private void refreshBasicEffectPref() {
+        int onBasicEffectsCount = getOnBasicAudioEffectsCount();
         int mode = mAudioEffectManager.getBasicEffectMode();
         boolean isBasicProcessingOn = (mode == AudioEffectManager.BASIC_EFFECT_MODE_ON ? true : false);
         mBasicProcessingPref = (TwoStatePreference) findPreference(KEY_BASIC_EFFECT_PROCESSING);
         mBasicProcessingPref.setChecked(isBasicProcessingOn);
 
         final Preference eqSetting = (Preference) findPreference(KEY_EQUALIZER_SETTINGS);
-        if (isBasicProcessingOn && mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_HPEQ_UI)) {
+        if (isBasicProcessingOn && mAudioEffectManager.isAudioEffectOn(AudioEffectManager.EFFECT_HPEQ_UI_ID)) {
             eqSetting.setVisible(true);
         } else {
             eqSetting.setVisible(false);
         }
 
         final Preference treblebass = (Preference) findPreference(TV_TREBLE_BASS_SETTINGS);
-        if (isBasicProcessingOn && mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_TREBLEBASS_UI)) {
+        if (isBasicProcessingOn && mAudioEffectManager.isAudioEffectOn(AudioEffectManager.EFFECT_TREBLEBASS_UI_ID)) {
             treblebass.setVisible(true);
             String treblebass_summary = getShowString(R.string.tv_treble, mAudioEffectManager.getTrebleStatus()) + " " +
             getShowString(R.string.tv_bass, mAudioEffectManager.getBassStatus());
@@ -240,29 +252,37 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
             treblebass.setVisible(false);
         }
 
-        final ListPreference virtualsurround = (ListPreference) findPreference(TV_VIRTUAL_SURROUND_SETTINGS);
-        if (isBasicProcessingOn && mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_VIRTUAL_SURROUND_UI)) {
+        final SwitchPreference virtualsurround = (SwitchPreference) findPreference(TV_VIRTUAL_SURROUND_SETTINGS);
+        if (isBasicProcessingOn && mAudioEffectManager.isAudioEffectOn(AudioEffectManager.EFFECT_VIRTUAL_SURROUND_UI_ID)) {
+            int status = mAudioEffectManager.getVirtualSurroundStatus();
+            virtualsurround.setChecked(status == 1 ? true : false);
             virtualsurround.setVisible(true);
+            logDebug(TAG, true, "virtualsurround status:" + status);
         } else {
             virtualsurround.setVisible(false);
         }
 
         final Preference dpe = (Preference) findPreference(KEY_DPE);
-        if (isBasicProcessingOn && mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_DPE_UI)) {
+        if (isBasicProcessingOn && mAudioEffectManager.isAudioEffectOn(AudioEffectManager.EFFECT_DPE_UI_ID)) {
             dpe.setVisible(true);
         } else {
             dpe.setVisible(false);
         }
 
         final Preference balance = (Preference) findPreference(TV_BALANCE_SETTINGS);
-        if (mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_BALANCE_UI)) {
+        if (mAudioEffectManager.isAudioEffectOn(AudioEffectManager.EFFECT_BALANCE_UI_ID)) {
             balance.setVisible(true);
             balance.setSummary(getShowString(R.string.tv_balance_effect, mAudioEffectManager.getBalanceStatus()));
         } else {
             balance.setVisible(false);
         }
 
-        logDebug(TAG, true, "refreshBasicEffectPref() mode:" + mode);
+        if (onBasicEffectsCount == 0) {
+            mBasicEffectsCategoryPref.setVisible(false);
+        } else {
+            mBasicEffectsCategoryPref.setVisible(true);
+        }
+        logDebug(TAG, true, "refreshBasicEffectPref() mode:" + mode + " onBasicEffects:" + onBasicEffectsCount);
     }
 
     private void initDualEffectPref() {
@@ -278,8 +298,8 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
     }
 
     private void checkDualEffectProcessing(boolean isChecked) {
-        boolean isVXOn = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_VIRTUAL_X_UI);
-        boolean isDapOn = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_DAP_2_UI);
+        boolean isVXOn = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.EFFECT_VIRTUALX_UI_ID);
+        boolean isDapOn = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.EFFECT_DAP2_UI_ID);
         int curMode = mAudioEffectManager.getDualEffectMode();
         int newMode = AudioEffectManager.EFFECT_MODE_OFF;
 
@@ -303,8 +323,8 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
         String[] entryValue = getArrayString(R.array.sound_dual_effect_entry_values);
         List<String> entryList = new ArrayList<String>(Arrays.asList(entry));
         List<String> entryValueList = new ArrayList<String>(Arrays.asList(entryValue));
-        boolean isVXOn = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_VIRTUAL_X_UI);
-        boolean isDapOn = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.DEBUG_DAP_2_UI);
+        boolean isVXOn = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.EFFECT_VIRTUALX_UI_ID);
+        boolean isDapOn = mAudioEffectManager.isAudioEffectOn(AudioEffectManager.EFFECT_DAP2_UI_ID);
         boolean isDualEffectVisible = true;
         //check dual effect change and refresh the setting when UI fresh
 
@@ -324,40 +344,53 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
             mDualEffectProcessing.setTitle("ALL off");
             mDualEffectProcessing.setVisible(false);
             mDualEffectPref.setVisible(isDualEffectVisible);
+            mDualEffectsCategoryPref.setVisible(false);
         } else if (!isVXOn) {
             entryList.remove(entry[AudioEffectManager.EFFECT_MODE_AUTO]);
             entryList.remove(entry[AudioEffectManager.EFFECT_MODE_DTS]);
             entryValueList.remove(entryValue[AudioEffectManager.EFFECT_MODE_AUTO]);
             entryValueList.remove(entryValue[AudioEffectManager.EFFECT_MODE_DTS]);
             isDualEffectVisible = false;
-            mDualEffectPref.setTitle("Dolby Sound");
+            mDualEffectPref.setTitle("Dolby Audio Processing");
             //Only DTS sound on, Using DualEffectProcessing UI to replace DualEffect UI
-            mDualEffectProcessing.setTitle("Dolby Sound");
-            mDap24Pref.setVisible(true);
+            mDualEffectProcessing.setTitle("Dolby Audio Processing");
             mVirtualxPref.setVisible(false);
             mDualEffectProcessing.setVisible(true);
             mDualEffectPref.setVisible(isDualEffectVisible);
+            mDualEffectsCategoryPref.setTitle("Dolby");
+            mDualEffectsCategoryPref.setVisible(true);
+            if (mode == AudioEffectManager.EFFECT_MODE_OFF) {
+                mDap24Pref.setVisible(false);
+            } else {
+                mDap24Pref.setVisible(true);
+            }
         } else if (!isDapOn) {
             entryList.remove(entry[AudioEffectManager.EFFECT_MODE_DOLBY]);
             entryList.remove(entry[AudioEffectManager.EFFECT_MODE_AUTO]);
             entryValueList.remove(entryValue[AudioEffectManager.EFFECT_MODE_DOLBY]);
             entryValueList.remove(entryValue[AudioEffectManager.EFFECT_MODE_AUTO]);
             isDualEffectVisible = false;
-            mDualEffectPref.setTitle("DTS Sound");
+            mDualEffectPref.setTitle("DTS Audio Processing");
             //if DAP Off mean MS12 config with Y then disable dolby setting UI
             //if config Y then dialog enhancer impl in Advanced
             mDap24Pref.setVisible(false);
-            mVirtualxPref.setVisible(true);
-            mDualEffectProcessing.setTitle("DTS Sound");
+            mDualEffectProcessing.setTitle("DTS Audio Processing");
             mDualEffectProcessing.setVisible(true);
             mDualEffectPref.setVisible(isDualEffectVisible);
+            mDualEffectsCategoryPref.setTitle("DTS");
+            mDualEffectsCategoryPref.setVisible(true);
+            if (mode == AudioEffectManager.EFFECT_MODE_OFF) {
+                mVirtualxPref.setVisible(false);
+            } else {
+                mVirtualxPref.setVisible(true);
+            }
         } else {
             //DAP and Virtualx both on, then using DualEffectProcessing to control OFF
             //DualEffect to control mode switch
             entryList.remove(entry[AudioEffectManager.EFFECT_MODE_OFF]);
             entryValueList.remove(entryValue[AudioEffectManager.EFFECT_MODE_OFF]);
 
-            mDualEffectProcessing.setTitle("Dolby/DTS Sound Processing");
+            mDualEffectProcessing.setTitle(R.string.title_dual_effect_processing);
             mDualEffectProcessing.setVisible(true);
             if (mode == AudioEffectManager.EFFECT_MODE_OFF) {
                 mDualEffectPref.setVisible(false);
@@ -368,6 +401,7 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
                 mDap24Pref.setVisible(true);
                 mVirtualxPref.setVisible(true);
             }
+            mDualEffectsCategoryPref.setVisible(true);
         }
 
         mDualEffectPref.setEntries(entryList.toArray(new String[]{}));
@@ -385,5 +419,15 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
         }
 
         logDebug(TAG, true, "refreshDualEffectPref() -- soundMode:" + mode + "  summary:" + entry[mode]);
+    }
+
+    private int getOnBasicAudioEffectsCount() {
+        int count = 0;
+        for (int id = AudioEffectManager.EFFECT_HPEQ_UI_ID; id <= AudioEffectManager.EFFECT_DPE_UI_ID; id++) {
+            if (mAudioEffectManager.isAudioEffectOn(id)) {
+                count++;
+            }
+        }
+        return count;
     }
 }
