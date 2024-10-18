@@ -67,7 +67,7 @@ import com.droidlogic.tv.settings.SettingsConstant;
 import com.droidlogic.app.OutputModeManager;
 import com.droidlogic.app.SystemControlManager;
 import com.droidlogic.tv.settings.tvoption.SoundParameterSettingManager;
-import com.droidlogic.app.AudioEffectManager;
+import com.droidlogic.app.DroidAudioEffect;
 import com.droidlogic.app.DroidLogicUtils;
 
 import java.util.ArrayList;
@@ -150,7 +150,7 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
     private DroidAudioManager mDroidAudioManager;
     private SwitchPreference mSpdifSwitchPref;
     // DroidLogic end
-    private AudioEffectManager mAudioEffectManager;
+    private DroidAudioEffect mDroidAudioEffect;
     private SystemControlManager mSystemControlManager;
     private OutputModeManager mOutputModeManager;
     private SoundParameterSettingManager mSoundParameterSettingManager;
@@ -189,7 +189,7 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        mAudioEffectManager = AudioEffectManager.getInstance(getActivity());
+        mDroidAudioEffect = DroidAudioEffect.getInstance(getActivity());
         mAudioManager = (AudioManager) getActivity().getSystemService(Context.AUDIO_SERVICE);
         super.onCreate(savedInstanceState);
     }
@@ -201,13 +201,13 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
 
     @Override
     public void onResume() {
-        if (mAudioEffectManager != null) {
+        if (mDroidAudioEffect != null) {
             final Preference audio_latency = (Preference) findPreference(KEY_AUDIO_LATENCY);
             audio_latency.setVisible(mSoundParameterSettingManager.isDebugAudioOn(SoundParameterSettingManager.DEBUG_AUDIO_LATENCY_UI));
         }
 
         int dolbyDrcMode = mDroidAudioManager.getDolbyDrcMode();
-        if (dolbyDrcMode == DroidAudioManager.IS_DRC_LINE) {
+        if (dolbyDrcMode == DroidAudioManager.DOLBY_DRC_MODE_LINE) {
             int level = mDroidAudioManager.getDolbyDrcLineLevel();
             mDolbyDrcLineLevelPref.setVisible(true);
             mDolbyDrcLineLevelPref.setValue(level);
@@ -230,7 +230,7 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         PreferenceScreen advancedSoundScreenPref = getPreferenceScreen();
         // DroidLogic end
         final ListPreference surroundPref = findPreference(KEY_SURROUND_PASSTHROUGH);
-        surroundPref.setValue(getDigitalAudioFormat(getContext()));
+        surroundPref.setValue(getDigitalAudioMode(getContext()));
 
         // DroidLogic start
         /*
@@ -251,7 +251,8 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
 
         // DroidLogic start
         /* not support passthrough when ms12 so are not included.*/
-        if (!mDroidAudioManager.isAudioSupportMs12System()) {
+        if (mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_DAP)
+                == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_N) {
             String[] entry = getArrayString(R.array.surround_sound_entries);
             String[] entryValue = getArrayString(R.array.surround_sound_entry_values);
             List<String> entryList = new ArrayList<String>(Arrays.asList(entry));
@@ -268,10 +269,10 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         audio_only.setVisible(false); //the function is not finish, temporarily hidden
 
         final Preference audio_latency = (Preference) findPreference(KEY_AUDIO_LATENCY);
-        audio_latency.setVisible(mSoundParameterSettingManager.isDebugAudioOn(AudioEffectManager.AUDIO_LATENCY_UI_ID));
+        audio_latency.setVisible(mSoundParameterSettingManager.isDebugAudioOn(DroidAudioEffect.EFFECT_CONFIG_AUDIO_LATENCY));
 
         mSpdifSwitchPref = (SwitchPreference) findPreference(KEY_SPDIF_OUTPUT_SWITCH);
-        mSpdifSwitchPref.setChecked(mDroidAudioManager.getSoundSpdifEnable());
+        mSpdifSwitchPref.setChecked(mDroidAudioManager.isSoundSpdifEnabled());
         boolean isTv = SettingsConstant.needDroidlogicTvFeature(getActivity());
         if (isTv) {
             mSpdifSwitchPref.setVisible(false);
@@ -288,16 +289,17 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         mAc4DialogEnhancerPref.setValueIndex(uiIndex);
         mAc4DialogEnhancerPref.setOnPreferenceChangeListener(this);
         // if not support ms12 or TV project, hide the mAc4DialogEnhancerPref
-        if (mAudioEffectManager.getDolbyMS12AudioConfig() != AudioEffectManager.DOLBY_MS12_AUDIO_CONFIG_Y) {
+        if (mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_DAP) !=
+            DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_Y) {
             advancedSoundScreenPref.removePreference(mAc4DialogEnhancerPref);
         }
 
-        if (mAudioEffectManager.getDolbyMS12AudioConfig() == AudioEffectManager.DOLBY_MS12_AUDIO_CONFIG_N) {
+        if (mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_DAP) == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_N) {
             advancedSoundScreenPref.removePreference(mDownMixModePref);
-        } else if (mAudioEffectManager.getDolbyMS12AudioConfig() == AudioEffectManager.DOLBY_MS12_AUDIO_CONFIG_Z ||
-                mAudioEffectManager.getDolbyMS12AudioConfig() == AudioEffectManager.DOLBY_MS12_AUDIO_CONFIG_X) {
-            if (mAudioEffectManager.getDualEffectMode() == AudioEffectManager.EFFECT_MODE_DOLBY ||
-                mAudioEffectManager.getDualEffectMode() == AudioEffectManager.EFFECT_MODE_AUTO) {
+        } else if (mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_DAP) == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_Z ||
+                mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_DAP) == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_X) {
+            if (mDroidAudioEffect.getDualEffectMode() == DroidAudioEffect.DUAL_EFFECT_MODE_DOLBY ||
+                mDroidAudioEffect.getDualEffectMode() == DroidAudioEffect.DUAL_EFFECT_MODE_AUTO) {
                 advancedSoundScreenPref.removePreference(mDownMixModePref);
                 Log.i(TAG, "DAP is on, remove DownMix UI");
             }
@@ -327,9 +329,9 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
                     logEntrySelected(
                             TvSettingsEnums.DISPLAY_SOUND_ADVANCED_SOUNDS_SELECT_FORMATS_AUTO);
                     // DroidLogic start
-                    mDroidAudioManager.saveDigitalAudioFormatToHal(DroidAudioManager.DIGITAL_AUDIO_FORMAT_AUTO, "");
+                    mDroidAudioManager.setDigitalAudioMode(DroidAudioManager.DIGITAL_AUDIO_MODE_AUTO, "");
                     // DroidLogic end
-                    setSurroundPassthroughSetting(Settings.Global.ENCODED_SURROUND_OUTPUT_AUTO);
+                    // setSurroundPassthroughSetting(Settings.Global.ENCODED_SURROUND_OUTPUT_AUTO);
                     // DroidLogic start
                     // hideFormatPreferences();
                     // DroidLogic end
@@ -338,30 +340,32 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
                     logEntrySelected(
                             TvSettingsEnums.DISPLAY_SOUND_ADVANCED_SOUNDS_SELECT_FORMATS_NONE);
                     // DroidLogic start
-                    mDroidAudioManager.saveDigitalAudioFormatToHal(DroidAudioManager.DIGITAL_AUDIO_FORMAT_PCM, "");
+                    mDroidAudioManager.setDigitalAudioMode(DroidAudioManager.DIGITAL_AUDIO_MODE_PCM, "");
                     // DroidLogic end
-                    setSurroundPassthroughSetting(Settings.Global.ENCODED_SURROUND_OUTPUT_NEVER);
+                    // setSurroundPassthroughSetting(Settings.Global.ENCODED_SURROUND_OUTPUT_NEVER);
                     // DroidLogic start
                     // hideFormatPreferences();
                     // DroidLogic end
                     break;
-                /* DroidLogic start
+                // DroidLogic start
                 case VAL_SURROUND_SOUND_MANUAL:
                     logEntrySelected(
                             TvSettingsEnums.DISPLAY_SOUND_ADVANCED_SOUNDS_SELECT_FORMATS_MANUAL);
-                    setSurroundPassthroughSetting(Settings.Global.ENCODED_SURROUND_OUTPUT_MANUAL);
+                    mDroidAudioManager.setDigitalAudioMode(DroidAudioManager.DIGITAL_AUDIO_MODE_MANUAL, mDroidAudioManager.getAudioManualFormats());
+                    // setSurroundPassthroughSetting(Settings.Global.ENCODED_SURROUND_OUTPUT_MANUAL);
                     showFormatPreferences();
-                DroidLogic end*/
+                    break;
+                // DroidLogic end
                 // DroidLogic start
                 case VAL_SURROUND_SOUND_PASSTHROUGH:
                     Log.d(TAG,"VAL_SURROUND_SOUND_PASSTHROUGH"); //// DroidLogic start, add passthrough feature and remove manual feature.
-                    mDroidAudioManager.saveDigitalAudioFormatToHal(DroidAudioManager.DIGITAL_AUDIO_FORMAT_PASSTHROUGH, "");
-                    setSurroundPassthroughSetting(Settings.Global.ENCODED_SURROUND_OUTPUT_AUTO);
+                    mDroidAudioManager.setDigitalAudioMode(DroidAudioManager.DIGITAL_AUDIO_MODE_PASSTHROUGH, "");
+                    //setSurroundPassthroughSetting(Settings.Global.ENCODED_SURROUND_OUTPUT_AUTO);
                     break;
                 case VAL_SURROUND_SOUND_ALWAYS:
                     // On Android P ALWAYS is replaced by MANUAL.
-                    mDroidAudioManager.setDigitalAudioFormatOut(DroidAudioManager.DIGITAL_AUDIO_FORMAT_PASSTHROUGH);
-                    setSurroundPassthroughSetting(Settings.Global.ENCODED_SURROUND_OUTPUT_ALWAYS);
+                    mDroidAudioManager.setDigitalAudioMode(DroidAudioManager.DIGITAL_AUDIO_MODE_ALWAYS);
+                    //setSurroundPassthroughSetting(Settings.Global.ENCODED_SURROUND_OUTPUT_ALWAYS);
                     break;
                 // DroidLogic end
                 /* DroidLogic start
@@ -390,15 +394,15 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             switch (selection) {
                 case DRC_OFF:
                     mDolbyDrcLineLevelPref.setVisible(false);
-                    drcMode = DroidAudioManager.IS_DRC_OFF;
+                    drcMode = DroidAudioManager.DOLBY_DRC_MODE_OFF;
                     break;
                 case DRC_LINE:
                     mDolbyDrcLineLevelPref.setVisible(true);
-                    drcMode = DroidAudioManager.IS_DRC_LINE;
+                    drcMode = DroidAudioManager.DOLBY_DRC_MODE_LINE;
                     break;
                 case DRC_RF:
                     mDolbyDrcLineLevelPref.setVisible(false);
-                    drcMode = DroidAudioManager.IS_DRC_RF;
+                    drcMode = DroidAudioManager.DOLBY_DRC_MODE_RF;
                     break;
                 default:
                     throw new IllegalArgumentException("Unknown drc mode pref value");
@@ -414,28 +418,18 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         } else if (TextUtils.equals(preference.getKey(), KEY_DTS_X_DRCMODE)) {
             final String selection = (String) newValue;
             int modeInt = Integer.parseInt(selection);
-            mDroidAudioManager.setDtsXDrcMode(modeInt);
+            mDroidAudioManager.setDtsXDrcEnabled((modeInt != 0)? true : false);
         }  else if (TextUtils.equals(preference.getKey(), KEY_AC4_OUTPUT_SWITCH)) {
             final int selection = Integer.parseInt(newValue.toString());
+            boolean supportMs12 = mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_DAP)
+                                != DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_N;
             switch (selection) {
-                case DroidAudioManager.DIALOGUE_ENHANCEMENT_OFF:
-                    if (mDroidAudioManager.isAudioSupportMs12System()) {
-                        mDroidAudioManager.setDialogEnhancerLevel(0);
-                    }
-                    break;
-                case DroidAudioManager.DIALOGUE_ENHANCEMENT_LOW:
-                    if (mDroidAudioManager.isAudioSupportMs12System()) {
-                        mDroidAudioManager.setDialogEnhancerLevel(1);
-                    }
-                    break;
-                case DroidAudioManager.DIALOGUE_ENHANCEMENT_MEDIUM:
-                    if (mDroidAudioManager.isAudioSupportMs12System()) {
-                        mDroidAudioManager.setDialogEnhancerLevel(2);
-                    }
-                    break;
-                case DroidAudioManager.DIALOGUE_ENHANCEMENT_HIGH:
-                    if (mDroidAudioManager.isAudioSupportMs12System()) {
-                        mDroidAudioManager.setDialogEnhancerLevel(3);
+                case DroidAudioManager.DIALOGUE_ENHANCEMENT_LEVEL_OFF:
+                case DroidAudioManager.DIALOGUE_ENHANCEMENT_LEVEL_LOW:
+                case DroidAudioManager.DIALOGUE_ENHANCEMENT_LEVEL_MEDIUM:
+                case DroidAudioManager.DIALOGUE_ENHANCEMENT_LEVEL_HIGH:
+                    if (supportMs12) {
+                        mDroidAudioManager.setDialogEnhancerLevel(selection);
                     }
                     break;
                 default:
@@ -446,7 +440,9 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             return true;
        } else if (TextUtils.equals(preference.getKey(), KEY_DOLBY_DOWN_MIX_SWITCH)) {
             final int selection = Integer.parseInt(newValue.toString());
-            if (mDroidAudioManager.isAudioSupportMs12System()) {
+            boolean supportMs12 = mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_DAP)
+                                != DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_N;
+            if (supportMs12) {
                 mDroidAudioManager.setSoundDmxMode(selection);
             }
        }
@@ -461,7 +457,7 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         if (TextUtils.equals(key, AUDIO_ONLY)) {
             createUiDialog(AUDIO_ONLY_INT);
         } else if (key.equals(KEY_SPDIF_OUTPUT_SWITCH)) {
-            mDroidAudioManager.setSoundSpdifEnable(mSpdifSwitchPref.isChecked());
+            mDroidAudioManager.setSoundSpdifEnabled(mSpdifSwitchPref.isChecked());
             return true;
         }
         return super.onPreferenceTreeClick(preference);
@@ -497,13 +493,13 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         String drcModeStr = "";
         int dolbyDrcMode = mDroidAudioManager.getDolbyDrcMode();
         switch (dolbyDrcMode) {
-            case DroidAudioManager.IS_DRC_OFF:
+            case DroidAudioManager.DOLBY_DRC_MODE_OFF:
                 drcModeStr = DRC_OFF;
                 break;
-            case DroidAudioManager.IS_DRC_LINE:
+            case DroidAudioManager.DOLBY_DRC_MODE_LINE:
                 drcModeStr = DRC_LINE;
                 break;
-            case DroidAudioManager.IS_DRC_RF:
+            case DroidAudioManager.DOLBY_DRC_MODE_RF:
                 drcModeStr = DRC_RF;
                 break;
         }
@@ -511,14 +507,14 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         mDolbyDrcModePref.setOnPreferenceChangeListener(this);
         mDolbyDrcLineLevelPref.setOnPreferenceChangeListener(this);
         if (!mSystemControlManager.getPropertyBoolean("ro.vendor.platform.support.dolby", false) ||
-            !mSoundParameterSettingManager.isDebugAudioOn(AudioEffectManager.DOLBY_DRC_UI_ID) ||
-            mAudioEffectManager.getDolbyMS12AudioConfig() == AudioEffectManager.DOLBY_MS12_AUDIO_CONFIG_N) {
+            !mSoundParameterSettingManager.isDebugAudioOn(DroidAudioEffect.EFFECT_CONFIG_DOLBY_DRC) ||
+            mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_DAP) == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_N) {
             mDolbyDrcModePref.setVisible(false);
             mDolbyDrcLineLevelPref.setVisible(false);
             Log.d(TAG, "platform doesn't support dolby");
         }
 
-        if (dolbyDrcMode == DroidAudioManager.IS_DRC_LINE) {
+        if (dolbyDrcMode == DroidAudioManager.DOLBY_DRC_MODE_LINE) {
             int level = mDroidAudioManager.getDolbyDrcLineLevel();
             mDolbyDrcLineLevelPref.setVisible(true);
             mDolbyDrcLineLevelPref.setValue(level);
@@ -538,19 +534,12 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         mDtsDrcCustomModePref = (ListPreference) findPreference(KEY_DTSDRCCUSTOMMODE_PASSTHROUGH);
         mDtsDrcCustomModePref.setVisible(false);
 
-        if (!mSoundParameterSettingManager.isDebugAudioOn(AudioEffectManager.DTS_DRC_UI_ID)) {
+        if (!mSoundParameterSettingManager.isDebugAudioOn(DroidAudioEffect.EFFECT_CONFIG_DTS_DRC)) {
             mDtsHDDrcModePref.setVisible(false);
             mDtsXDrcModePref.setVisible(false);
         } else {
-            if (mDroidAudioManager.isDtsXEnable()) {
-                int dtsDRCMode = mDroidAudioManager.getDtsXDrcMode();
-                String dtsDRCModeStr = "";
-                if (dtsDRCMode == DroidAudioManager.DTS_X_DRC_OFF) {
-                    dtsDRCModeStr = "0";
-                } else {
-                    dtsDRCModeStr = "1";
-                }
-                mDtsXDrcModePref.setValue(dtsDRCModeStr);
+            if (mDroidAudioManager.isDtsXEnabled()) {
+                mDtsXDrcModePref.setValue(mDroidAudioManager.isDtsXDrcEnabled() ? "1" : "0");
                 mDtsHDDrcModePref.setVisible(false);
                 mDtsXDrcModePref.setVisible(true);
             } else {
@@ -692,7 +681,7 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
                 return VAL_SURROUND_SOUND_NEVER;
             // DroidLogic start, add passthrough feature and remove manual feature.
             case Settings.Global.ENCODED_SURROUND_OUTPUT_ALWAYS:
-                 return VAL_SURROUND_SOUND_PASSTHROUGH;
+                 return VAL_SURROUND_SOUND_ALWAYS;
             // DroidLogic end, add passthrough feature and remove manual feature.
             case Settings.Global.ENCODED_SURROUND_OUTPUT_AUTO:
             default:
@@ -707,29 +696,31 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
     }
 
     // DroidLogic start
-    public String getDigitalAudioFormat(Context context) {
+    public String getDigitalAudioMode(Context context) {
         final int valueGoogle = Settings.Global.getInt(context.getContentResolver(),
                 Settings.Global.ENCODED_SURROUND_OUTPUT,
                 Settings.Global.ENCODED_SURROUND_OUTPUT_AUTO);
         if (valueGoogle == Settings.Global.ENCODED_SURROUND_OUTPUT_NEVER) {
             return VAL_SURROUND_SOUND_NEVER;
         }
-        final int value = Settings.Global.getInt(context.getContentResolver(),
-                DroidAudioManager.DIGITAL_AUDIO_FORMAT, DroidAudioManager.DIGITAL_AUDIO_FORMAT_AUTO);
-        Log.d(TAG, "getDigitalAudioFormat value = " + value);
+        final int value = mDroidAudioManager.getDigitalAudioMode();
+        Log.d(TAG, "getDigitalAudioMode:" + DroidAudioManager.digitalModeToString(value));
         String format = "";
         switch (value) {
-        case DroidAudioManager.DIGITAL_AUDIO_FORMAT_PCM:
+        case DroidAudioManager.DIGITAL_AUDIO_MODE_PCM:
             format = VAL_SURROUND_SOUND_PCM;
             break;
-        case DroidAudioManager.DIGITAL_AUDIO_FORMAT_MANUAL:
+        case DroidAudioManager.DIGITAL_AUDIO_MODE_MANUAL:
             format = VAL_SURROUND_SOUND_MANUAL;
             break;
-        case DroidAudioManager.DIGITAL_AUDIO_FORMAT_AUTO:
+        case DroidAudioManager.DIGITAL_AUDIO_MODE_AUTO:
             format = VAL_SURROUND_SOUND_AUTO;
             break;
-        case DroidAudioManager.DIGITAL_AUDIO_FORMAT_PASSTHROUGH:
+        case DroidAudioManager.DIGITAL_AUDIO_MODE_PASSTHROUGH:
             format = VAL_SURROUND_SOUND_PASSTHROUGH;
+            break;
+        case DroidAudioManager.DIGITAL_AUDIO_MODE_ALWAYS:
+            format = VAL_SURROUND_SOUND_ALWAYS;
             break;
         default:
             format = VAL_SURROUND_SOUND_AUTO;
@@ -752,6 +743,8 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
                 return TvSettingsEnums.DISPLAY_SOUND_ADVANCED_SOUNDS_DTS;
             case AudioFormat.ENCODING_DTS_HD:
                 return TvSettingsEnums.DISPLAY_SOUND_ADVANCED_SOUNDS_DTSHD;
+            case AudioFormat.ENCODING_DTS_UHD:
+                return TvSettingsEnums.DISPLAY_SOUND_ADVANCED_SOUNDS_DTSUHD;
             case AudioFormat.ENCODING_AAC_LC:
                 return TvSettingsEnums.DISPLAY_SOUND_ADVANCED_SOUNDS_AAC;
             case AudioFormat.ENCODING_DOLBY_TRUEHD:

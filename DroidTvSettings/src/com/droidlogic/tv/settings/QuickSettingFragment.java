@@ -47,7 +47,7 @@ import android.widget.TextView;
 import com.droidlogic.tv.settings.R;
 import com.droidlogic.tv.settings.SettingsPreferenceFragment;
 import com.droidlogic.tv.settings.util.DroidUtils;
-import com.droidlogic.app.AudioEffectManager;
+import com.droidlogic.app.DroidAudioEffect;
 import com.droidlogic.app.SystemControlManager;
 import com.droidlogic.tv.settings.pqsettings.PQSettingsManager;
 
@@ -62,7 +62,7 @@ public class QuickSettingFragment extends SettingsPreferenceFragment implements 
     private static final String PICTURE_MODE_ACTIVITY = "com.droidlogic.tv.settings.pqsettings.PictureModeActivity";
 
     private SystemControlManager mSystemControlManager;
-    private AudioEffectManager mAudioEffectManager;
+    private DroidAudioEffect mDroidAudioEffect;
     private PQSettingsManager mPQSettingsManager;
 
     public static QuickSettingFragment newInstance() {
@@ -71,8 +71,8 @@ public class QuickSettingFragment extends SettingsPreferenceFragment implements 
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        if (mAudioEffectManager == null) {
-            mAudioEffectManager = AudioEffectManager.getInstance(getActivity());
+        if (mDroidAudioEffect == null) {
+            mDroidAudioEffect = DroidAudioEffect.getInstance(getActivity());
         }
         mSystemControlManager = SystemControlManager.getInstance();
         if (mPQSettingsManager == null) {
