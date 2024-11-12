@@ -277,13 +277,13 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             mSpdifSwitchPref.setVisible(false);
         }
 
-        int downMixMode = mDroidAudioManager.getDolbyDownMixMode();
+        int downMixMode = mDroidAudioManager.getSoundDmxMode();
         mDownMixModePref = findPreference(KEY_DOLBY_DOWN_MIX_SWITCH);
         mDownMixModePref.setValueIndex(downMixMode);
         mDownMixModePref.setOnPreferenceChangeListener(this);
 
         //dolby ac4 dialog enhancer and down mix ui for OTT when config with Y
-        int uiIndex = mDroidAudioManager.getAc4DialogEnhancer();
+        int uiIndex = mDroidAudioManager.getDialogEnhancerLevel();
         mAc4DialogEnhancerPref = findPreference(KEY_AC4_OUTPUT_SWITCH);
         mAc4DialogEnhancerPref.setValueIndex(uiIndex);
         mAc4DialogEnhancerPref.setOnPreferenceChangeListener(this);
@@ -410,22 +410,22 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             switch (selection) {
                 case DroidAudioManager.DIALOGUE_ENHANCEMENT_OFF:
                     if (mDroidAudioManager.isAudioSupportMs12System()) {
-                        mDroidAudioManager.setAc4DialogEnhancer(0);
+                        mDroidAudioManager.setDialogEnhancerLevel(0);
                     }
                     break;
                 case DroidAudioManager.DIALOGUE_ENHANCEMENT_LOW:
                     if (mDroidAudioManager.isAudioSupportMs12System()) {
-                        mDroidAudioManager.setAc4DialogEnhancer(1);
+                        mDroidAudioManager.setDialogEnhancerLevel(1);
                     }
                     break;
                 case DroidAudioManager.DIALOGUE_ENHANCEMENT_MEDIUM:
                     if (mDroidAudioManager.isAudioSupportMs12System()) {
-                        mDroidAudioManager.setAc4DialogEnhancer(2);
+                        mDroidAudioManager.setDialogEnhancerLevel(2);
                     }
                     break;
                 case DroidAudioManager.DIALOGUE_ENHANCEMENT_HIGH:
                     if (mDroidAudioManager.isAudioSupportMs12System()) {
-                        mDroidAudioManager.setAc4DialogEnhancer(3);
+                        mDroidAudioManager.setDialogEnhancerLevel(3);
                     }
                     break;
                 default:
@@ -437,7 +437,7 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
        } else if (TextUtils.equals(preference.getKey(), KEY_DOLBY_DOWN_MIX_SWITCH)) {
             final int selection = Integer.parseInt(newValue.toString());
             if (mDroidAudioManager.isAudioSupportMs12System()) {
-                mDroidAudioManager.setDolbyDownMixMode(selection);
+                mDroidAudioManager.setSoundDmxMode(selection);
             }
        }
 

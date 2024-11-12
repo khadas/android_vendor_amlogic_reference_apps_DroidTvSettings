@@ -196,7 +196,7 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
         mAc4DialogEnhancerPref = findPreference(KEY_AC4_OUTPUT_SWITCH);
 
         if (mDolbyMS12AudioConfig == AudioEffectManager.DOLBY_MS12_AUDIO_CONFIG_Y) {  //Y: No DAP instance
-            uiIndex = mDroidAudioManager.getAc4DialogEnhancer();
+            uiIndex = mDroidAudioManager.getDialogEnhancerLevel();
         } else { //X, Z with DAP
             val = mAudioEffectManager.getDapParam(AudioEffectManager.CMD_DAP_2_4_DIALOGUE_ENHANCER);
             if (val == 0) {
@@ -274,7 +274,7 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
         int val = 0;
         boolean enable;
         if (mDolbyMS12AudioConfig == AudioEffectManager.DOLBY_MS12_AUDIO_CONFIG_Y) {
-            uiIndex = mDroidAudioManager.getAc4DialogEnhancer();
+            uiIndex = mDroidAudioManager.getDialogEnhancerLevel();
             enable = (uiIndex == 0 ? false : true);
         } else {
             val = mAudioEffectManager.getDapParam(AudioEffectManager.CMD_DAP_2_4_DIALOGUE_ENHANCER);
@@ -303,22 +303,22 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
             switch (selection) {
                 case DroidAudioManager.DIALOGUE_ENHANCEMENT_OFF:
                     if (mDroidAudioManager.isAudioSupportMs12System()) {
-                        mDroidAudioManager.setAc4DialogEnhancer(0);
+                        mDroidAudioManager.setDialogEnhancerLevel(0);
                     }
                     break;
                 case DroidAudioManager.DIALOGUE_ENHANCEMENT_LOW:
                     if (mDroidAudioManager.isAudioSupportMs12System()) {
-                        mDroidAudioManager.setAc4DialogEnhancer(1);
+                        mDroidAudioManager.setDialogEnhancerLevel(1);
                     }
                     break;
                 case DroidAudioManager.DIALOGUE_ENHANCEMENT_MEDIUM:
                     if (mDroidAudioManager.isAudioSupportMs12System()) {
-                        mDroidAudioManager.setAc4DialogEnhancer(2);
+                        mDroidAudioManager.setDialogEnhancerLevel(2);
                     }
                     break;
                 case DroidAudioManager.DIALOGUE_ENHANCEMENT_HIGH:
                     if (mDroidAudioManager.isAudioSupportMs12System()) {
-                        mDroidAudioManager.setAc4DialogEnhancer(3);
+                        mDroidAudioManager.setDialogEnhancerLevel(3);
                     }
                     break;
                 default:
