@@ -192,13 +192,13 @@ public abstract class TvSettingsActivity extends FragmentActivity {
     public void onPause() {
         super.onPause();
         handler.removeMessages(0);
+        unregisterSomeReceivers();
         Log.d(TAG, "onPause");
     }
 
     @Override
     public void onDestroy() {
         super.onDestroy();
-        unregisterSomeReceivers();
         Log.d(TAG, "onDestroy");
     }
     // DroidLogic end
