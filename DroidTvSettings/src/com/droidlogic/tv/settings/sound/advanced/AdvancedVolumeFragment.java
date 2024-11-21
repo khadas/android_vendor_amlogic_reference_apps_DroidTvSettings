@@ -290,7 +290,17 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         // if not support ms12 or TV project, hide the mAc4DialogEnhancerPref
         if (mAudioEffectManager.getDolbyMS12AudioConfig() != AudioEffectManager.DOLBY_MS12_AUDIO_CONFIG_Y) {
             advancedSoundScreenPref.removePreference(mAc4DialogEnhancerPref);
+        }
+
+        if (mAudioEffectManager.getDolbyMS12AudioConfig() == AudioEffectManager.DOLBY_MS12_AUDIO_CONFIG_N) {
             advancedSoundScreenPref.removePreference(mDownMixModePref);
+        } else if (mAudioEffectManager.getDolbyMS12AudioConfig() == AudioEffectManager.DOLBY_MS12_AUDIO_CONFIG_Z ||
+                mAudioEffectManager.getDolbyMS12AudioConfig() == AudioEffectManager.DOLBY_MS12_AUDIO_CONFIG_X) {
+            if (mAudioEffectManager.getDualEffectMode() == AudioEffectManager.EFFECT_MODE_DOLBY ||
+                mAudioEffectManager.getDualEffectMode() == AudioEffectManager.EFFECT_MODE_AUTO) {
+                advancedSoundScreenPref.removePreference(mDownMixModePref);
+                Log.i(TAG, "DAP is on, remove DownMix UI");
+            }
         }
     }
 
