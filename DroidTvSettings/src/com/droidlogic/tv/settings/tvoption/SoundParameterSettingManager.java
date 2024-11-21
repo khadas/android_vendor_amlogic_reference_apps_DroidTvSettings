@@ -103,15 +103,15 @@ public class SoundParameterSettingManager {
                 value =  mAudioEffectManager.getEffectFunctionConfig(AudioEffectManager.DTS_DRC_UI_ID) == DEBUG_AUDIO_UI_ON;
                 break;
             case DEBUG_FORCE_DDP_UI:
-                value = mAudioEffectManager.getEffectFunctionConfig(AudioEffectManager.AUDIO_LATENCY_UI_ID) == DEBUG_AUDIO_UI_ON;
+                value = mAudioEffectManager.getEffectFunctionConfig(AudioEffectManager.FORCE_DDP_UI_ID) == DEBUG_AUDIO_UI_ON;
                 break;
             case DEBUG_AUDIO_LATENCY_UI:
-                value = mAudioEffectManager.getEffectFunctionConfig(AudioEffectManager.FORCE_DDP_UI_ID) == DEBUG_AUDIO_UI_ON;
+                value = mAudioEffectManager.getEffectFunctionConfig(AudioEffectManager.AUDIO_LATENCY_UI_ID) == DEBUG_AUDIO_UI_ON;
                 break;
             default:
                 break;
         }
-        logDebug(TAG, true, "isDebugAudioOn id:" + id + ", value:" + value);
+        logDebug(TAG, false, "isDebugAudioOn id:" + id + ", value:" + value);
 
         return value;
     }
