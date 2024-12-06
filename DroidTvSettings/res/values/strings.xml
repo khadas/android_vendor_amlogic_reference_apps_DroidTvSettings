@@ -2154,7 +2154,7 @@
     <string name="title_sound_mode">Dolby Sound Mode</string>
     <string name="title_dap_2_4_detail">User Control</string>
     <!-- <string name="title_dap_2_4_surround_virtualizer_mode">Surround Virtualizer</string> -->
-    <string name="title_dap_2_4_surround_virtualizer_mode">Dolby Speaker Virtualizer (Surround Virtualizer)</string>
+    <string name="title_dap_2_4_surround_virtualizer_mode">Dolby Speaker Virtualizer (Dolby Atoms)</string>
     <string name="title_dap_2_4_surround_virtualizer_boost">Surround Virtualizer Boost</string>
     <string name="title_dap_2_4_dialogue_enhancer_enable">Dialogue Enhancer</string>
     <string name="title_dap_2_4_dialogue_enhancer_amount">Dialogue Enhancer Amount</string>

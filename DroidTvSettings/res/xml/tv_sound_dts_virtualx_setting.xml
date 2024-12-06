@@ -31,5 +31,11 @@
         android:entryValues="@array/tv_dts_truvolume_entry_values"
         android:title="TruVolume"
         android:summary="%s" />
-
+    <ListPreference
+        android:key="key_tv_dts_bass_enhancement"
+        android:persistent="false"
+        android:entries="@array/tv_dts_bass_enhancement_entries"
+        android:entryValues="@array/tv_dts_bass_enhancement_entry_values"
+        android:title="Bass Enhancement"
+        android:summary="%s" />
 </PreferenceScreen>

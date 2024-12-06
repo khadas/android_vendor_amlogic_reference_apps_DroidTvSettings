@@ -33,11 +33,13 @@ public class DtsVirualXSettingFragment extends SettingsPreferenceFragment implem
 
     private static final String KEY_DTS_DIALOG_ENHANCEMENT            = "key_dts_dialog_enhancement";
     private static final String KEY_DTS_TRU_VOLUME                    = "key_tv_dts_tru_volume";
+    private static final String KEY_DTS_BASS_ENHANCEMENT              = "key_tv_dts_bass_enhancement";
 
     private AudioEffectManager mAudioEffectManager;
 
     private ListPreference mDialogEnhancePref;
     private ListPreference mTruVolumePref;
+    private ListPreference mBassEnhancePref;
     private boolean mNeedFreshUI = false;
 
     public static DtsVirualXSettingFragment newInstance() {
@@ -60,6 +62,10 @@ public class DtsVirualXSettingFragment extends SettingsPreferenceFragment implem
             int dialogEnhanceIndex = mAudioEffectManager.getDtsDialogClarityMode();
             mDialogEnhancePref.setValue(dialogEnhanceIndex + "");
             mDialogEnhancePref.setSummary(mDialogEnhancePref.getEntries()[dialogEnhanceIndex]);
+
+            int bassEnhancerMode = mAudioEffectManager.getDtsBassEnhancement();
+            mBassEnhancePref.setValue(bassEnhancerMode + "");
+            mBassEnhancePref.setSummary(mBassEnhancePref.getEntries()[bassEnhancerMode]);
         }
         mNeedFreshUI = true;
         super.onResume();
@@ -75,12 +81,17 @@ public class DtsVirualXSettingFragment extends SettingsPreferenceFragment implem
         mTruVolumePref.setValue(truVolumeStatus + "");
         mTruVolumePref.setSummary(mTruVolumePref.getEntries()[truVolumeStatus]);
 
-
         mDialogEnhancePref = (ListPreference) findPreference(KEY_DTS_DIALOG_ENHANCEMENT);
         mDialogEnhancePref.setOnPreferenceChangeListener(this);
         int dialogEnhanceIndex = mAudioEffectManager.getDtsDialogClarityMode();
         mDialogEnhancePref.setValue(dialogEnhanceIndex + "");
         mDialogEnhancePref.setSummary(mDialogEnhancePref.getEntries()[dialogEnhanceIndex]);
+
+        mBassEnhancePref =  (ListPreference) findPreference(KEY_DTS_BASS_ENHANCEMENT);
+        mBassEnhancePref.setOnPreferenceChangeListener(this);
+        int bassEnhancerMode = mAudioEffectManager.getDtsBassEnhancement();
+        mBassEnhancePref.setValue(bassEnhancerMode + "");
+        mBassEnhancePref.setSummary(mBassEnhancePref.getEntries()[bassEnhancerMode]);
         mNeedFreshUI = false;
         logDebug(TAG, false, "isSupportVirtualX:" + mAudioEffectManager.isSupportVirtualX());
     }
@@ -94,7 +105,10 @@ public class DtsVirualXSettingFragment extends SettingsPreferenceFragment implem
             mAudioEffectManager.setDtsDialogClarityMode(selection);
         } else if (TextUtils.equals(preference.getKey(), KEY_DTS_TRU_VOLUME)) {
             mAudioEffectManager.setDtsVirtualSurround(selection);
+        } else if (TextUtils.equals(preference.getKey(), KEY_DTS_BASS_ENHANCEMENT)) {
+            mAudioEffectManager.setDtsBassEnhancement(selection==1? true : false);
         }
+
         return true;
     }
 

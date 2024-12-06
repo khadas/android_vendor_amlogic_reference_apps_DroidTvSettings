@@ -69,7 +69,6 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
     private static final String TV_AUTO_SOUND_MODE                          = "key_auto_sound_mode_switch";
     private static final String TV_SOUND_MODE_STYLE                         = "key_tv_sound_mode";
     private static final String TV_SOUND_MODE_PROCESSING                    = "key_sound_processing";
-    private static final String KEY_VAD_SWITCH                              = "key_tv_vad_switch";
     private static final String KEY_ENGINEER_MODE                           = "key_audio_engineer_mode";
     private static final String KEY_ADVANCE_SOUND                           = "advanced_sound_settings";
     private static final String KEY_AUDIO_DEVICES_ROUTING                   = "audio_devices_routing";
@@ -81,7 +80,6 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
     private SystemControlManager mSystemControl;
     private Context mContext = null;
 
-    private TwoStatePreference mVadSwitchPref;
     private Preference mAdvanced_sound_settings_pref;
 
     SharedPreferences mSharedPreferences;
@@ -185,9 +183,6 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
         final Preference engineerPref = (Preference) findPreference(KEY_ENGINEER_MODE);
         engineerPref.setVisible(false);
 
-        mVadSwitchPref = (TwoStatePreference) findPreference(KEY_VAD_SWITCH);
-        mVadSwitchPref.setChecked(mDroidAudioManager.isVadOn());
-
         mAdvanced_sound_settings_pref = (Preference)findPreference(KEY_ADVANCE_SOUND);
 
         Preference resetPref = findPreference("key_audio_reset");
@@ -215,9 +210,7 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
     public boolean onPreferenceTreeClick(Preference preference) {
         Log.d(TAG, "[onPreferenceTreeClick] preference.getKey() = " + preference.getKey());
            String key = preference.getKey();
-        if (TextUtils.equals(key, KEY_VAD_SWITCH)) {
-            mDroidAudioManager.setVadOn(mVadSwitchPref.isChecked());
-        } else if (TextUtils.equals(key, TV_AUTO_SOUND_MODE)) {
+        if (TextUtils.equals(key, TV_AUTO_SOUND_MODE)) {
             final TwoStatePreference autoSoundModePref = (TwoStatePreference) findPreference(TV_AUTO_SOUND_MODE);
             final ListPreference soundModePref = (ListPreference) findPreference(TV_SOUND_MODE_STYLE);
             final Preference soundProcessingPref = (Preference)findPreference(TV_SOUND_MODE_PROCESSING);

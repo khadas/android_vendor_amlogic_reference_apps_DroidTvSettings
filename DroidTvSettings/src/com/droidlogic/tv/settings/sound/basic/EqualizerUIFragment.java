@@ -36,9 +36,9 @@
 
  public class EqualizerUIFragment extends SettingsPreferenceFragment implements SeekBar.OnSeekBarChangeListener {
     private static final String TAG = "EqualizerUIFragment";
-    private static final String[] band_5_Range_Title = {"120HZ", "500HZ", "1.5KHZ", "5KHz", "10KHZ"};
-    private static final String[] band_7_Range_Title = {"100HZ", "250HZ", "600HZ", "1KHZ", "2.5KHZ", "6KHZ", "10KHZ"};
-    private static final String[] band_9_Range_Title = {"100HZ", "250HZ", "500HZ", "800HZ", "1KHZ", "2.5KHZ", "5KHz", "8KHZ", "10KHZ"};
+    private static final String[] band_5_Range_Title = {"120Hz", "500Hz", " 1.5KHz", "  5KHz", " 10KHz"};
+    private static final String[] band_7_Range_Title = {"100Hz", "250Hz", "600Hz", "  1KHz", " 2.5KHz", "  6KHz", " 10KHz"};
+    private static final String[] band_9_Range_Title = {"100Hz", "250Hz", "500Hz", "800Hz", "  1KHz", " 2.5KHz", "  5KHz", "  8KHz", " 10KHz"};
 
     private boolean mIsAudioEqSeekBarInit = false;
     private SeekBar mBand1Seekbar;
@@ -373,11 +373,11 @@
         Log.d(TAG, "bandNum: " + mSelectedBandNum + " bandId: " + band);
         switch (mSelectedBandNum) {
             case 5:
-                return band_5_Range_Title[band] + " " + value;
+                return band_5_Range_Title[band] + ":  " + value + " dB";
             case 7:
-                return band_7_Range_Title[band] + " " + value;
+                return band_7_Range_Title[band] + ":  " + value + " dB";
             case 9:
-                return band_9_Range_Title[band] + " " + value;
+                return band_9_Range_Title[band] + ":  " + value + " dB";
             default: {
                 return "";
             }
