@@ -131,6 +131,7 @@ public class AudioDeviceRoutingFragment extends SettingsPreferenceFragment imple
 
         mCoexistSpdifSwitchPref = (TwoStatePreference) findPreference(KEY_COEXIST_SPDIF_OTHER);
         mCoexistSpdifSwitchPref.setChecked(mSystemControl.getPropertyBoolean(DroidAudioManager.PROP_AUDIO_OUTPUT_SPDIF_COEXIST, true));
+        mCoexistSpdifSwitchPref.setEnabled(mSystemControl.getPropertyBoolean(DroidAudioManager.PROP_AUDIO_OUTPUT_SPDIF_SUPPORT, true));
     }
 
     @Override
@@ -346,6 +347,11 @@ public class AudioDeviceRoutingFragment extends SettingsPreferenceFragment imple
     }
 
     private boolean isConnectedDev(int index) {
+        if (index == UI_INDEX_DEVICE_OUT_SPDIF) {
+            if (!mSystemControl.getPropertyBoolean(DroidAudioManager.PROP_AUDIO_OUTPUT_SPDIF_SUPPORT, true)) {
+                return false;
+            }
+        }
         if (mAudioDeviceOutputStrategy == DroidAudioManager.OUTPUT_STRATEGY_AUTO) {
             HashSet<Integer> audioTypelist = indexToAudioTypes(index);
             if (audioTypelist.size() == 0) {
