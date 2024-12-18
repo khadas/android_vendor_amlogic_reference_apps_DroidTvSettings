@@ -127,6 +127,7 @@ public abstract class TvSettingsActivity extends FragmentActivity {
                     });
         }
 
+        registerSomeReceivers();
         mStartMode = getIntent().getIntExtra("from_live_tv", MODE_LAUNCHER);
         Log.d(TAG, "mStartMode : " + mStartMode);
         if (SettingsConstant.needDroidlogicCustomization(this)) {
@@ -134,7 +135,6 @@ public abstract class TvSettingsActivity extends FragmentActivity {
                 startShowActivityTimer();
             }
         }
-
     }
 
     public BroadcastReceiver mReceiver = new BroadcastReceiver() {
@@ -166,7 +166,6 @@ public abstract class TvSettingsActivity extends FragmentActivity {
 
     @Override
     public void onResume() {
-        registerSomeReceivers();
         if (SettingsConstant.needDroidlogicCustomization(this)) {
             if (mStartMode == MODE_LIVE_TV) {
                 startShowActivityTimer();
@@ -192,13 +191,13 @@ public abstract class TvSettingsActivity extends FragmentActivity {
     public void onPause() {
         super.onPause();
         handler.removeMessages(0);
-        unregisterSomeReceivers();
         Log.d(TAG, "onPause");
     }
 
     @Override
     public void onDestroy() {
         super.onDestroy();
+        unregisterSomeReceivers();
         Log.d(TAG, "onDestroy");
     }
     // DroidLogic end
