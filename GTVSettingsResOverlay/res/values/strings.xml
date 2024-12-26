@@ -49,7 +49,6 @@
     <string name="privacy_assistant_slice_uri" translatable="false">content://com.google.android.apps.tv.launcherx.sliceprovider/primary_account_assistant</string>
     <string name="privacy_purchases_slice_uri" translatable="false">content://com.google.android.apps.tv.launcherx.sliceprovider/primary_account_purchases</string>
     <string name="manage_user_services_slice_uri" translatable="false">content://com.google.android.apps.tv.launcherx.sliceprovider/subscription/%1$s</string>
-    <string name="connected_devices_slice_uri" translatable="false">content://com.google.android.tv.btservices.settings.sliceprovider/general</string>
     <string name="hdr_settings_slice_uri" translatable="false">content://com.google.android.tv.settings.hdr.sliceprovider/general</string>
     <string name="ambient_slice_uri" translatable="false">content://com.google.android.apps.tv.dreamx.sliceprovider/general</string>
     <string name="ambient_slice_storage_uri" translatable="false">content://com.google.android.apps.tv.dreamx.sliceprovider/storage</string>

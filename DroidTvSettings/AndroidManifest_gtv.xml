@@ -404,7 +404,7 @@
             android:name="com.droidlogic.tv.settings.sliceprovider.accessories.BluetoothDevicesService"
             android:exported="false" />
 
-        <provider
+        <!--<provider
             android:authorities="com.google.android.tv.btservices.settings.sliceprovider"
             android:name="com.droidlogic.tv.settings.sliceprovider.accessories.ConnectedDevicesSliceProvider"
             android:exported="true">
@@ -412,7 +412,7 @@
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.app.slice.category.SLICE"/>
             </intent-filter>
-        </provider>
+        </provider>-->
 
         <receiver
             android:name="com.droidlogic.tv.settings.sliceprovider.broadcastreceiver.HdrSliceBroadcastReceiver"
@@ -451,6 +451,7 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
             </intent-filter>
         </receiver>
+
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="${applicationId}.androidx-startup"
