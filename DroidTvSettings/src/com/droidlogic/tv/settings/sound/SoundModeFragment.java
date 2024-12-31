@@ -244,7 +244,7 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
     private int getOnAudioEffectsCount() {
         int count = 0;
         for (int id = AudioEffectManager.EFFECT_HPEQ_UI_ID; id <= AudioEffectManager.EFFECT_DAP2_UI_ID; id++) {
-            if (mAudioEffectManager.getEffectFunctionConfig(id) == AudioEffectManager.EFFECT_UI_ON) {
+            if (mAudioEffectManager.isAudioEffectOn(id)) {
                 count++;
             }
         }

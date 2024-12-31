@@ -178,8 +178,11 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
             mLeAmountPref.setMin(0);
             mLeAmountPref.setMax(10);
             mLeAmountPref.setOnPreferenceChangeListener(this);
+            mLeAmountPref.setTitle(getShowString(R.string.title_dap_2_4_leveler_amount));
             mLePref.setVisible(true);
             if (progressLe != AudioEffectManager.SOUND_EFFECT_DAP_2_4_LEVELER_OFF) {
+                int val = mAudioEffectManager.getDapParam(AudioEffectManager.SUBCMD_DAP_2_4_LEVELER_AMOUNT);
+                mLeAmountPref.setValue(val);
                 mLeAmountPref.setVisible(true);
             } else {
                 mLeAmountPref.setVisible(false);
@@ -382,9 +385,6 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
                 final int setting = Integer.parseInt((String)newValue);
                 updateSoundModeOnUser();
                 mAudioEffectManager.setDapParam(AudioEffectManager.CMD_DAP_2_4_LEVELER, setting);
-                if (setting == 0) {
-                    mAudioEffectManager.setDapParam(AudioEffectManager.SUBCMD_DAP_2_4_LEVELER_AMOUNT, 0);
-                }
                 isNeedRefresh = true;
                 break;
             case KEY_DAP_2_4_LEVELER_AMOUNT:

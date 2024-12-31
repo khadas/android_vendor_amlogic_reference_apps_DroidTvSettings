@@ -459,8 +459,8 @@
     </string-array>
 
     <string-array name="dtsx_sounds_entry_values" translatable="false">
-        <item>0</item>
         <item>1</item>
+        <item>0</item>
     </string-array>
 
     <string-array name="dts_custom_sounds_entries">
