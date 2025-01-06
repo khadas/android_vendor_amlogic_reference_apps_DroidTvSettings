@@ -35,7 +35,6 @@
         android:key="playback_settings"
         android:title="@string/playback_settings" />
     <Preference
-        android:fragment="com.droidlogic.tv.settings.soundeffect.SoundModeFragment"
         android:icon="@drawable/ic_volume_up"
         android:key="key_sound_effects"
         android:title="@string/device_sound" />

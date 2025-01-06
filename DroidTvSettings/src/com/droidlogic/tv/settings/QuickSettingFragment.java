@@ -56,6 +56,7 @@ public class QuickSettingFragment extends SettingsPreferenceFragment implements 
     private static final String TAG = "QuickSettingFragment";
 
     private static final String KEY_TV_PICTURE = "key_quick_setting_picture_mode";
+    private static final String KEY_TV_AUDIO = "key_quick_setting_audio";
     private static final String KEY_MORE_SETTINGS = "key_quick_setting_more_settings";
     private static final String KEY_AI_PQ = "key_quick_setting_ai_pq";
     public static final String KEY_ENABLE_OSD_SHARPNESS = "pq_osd_sharpness_enabled";
@@ -88,13 +89,17 @@ public class QuickSettingFragment extends SettingsPreferenceFragment implements 
         final Preference tvPicturePref = findPreference(KEY_TV_PICTURE);
         final Preference aipqPref = findPreference(KEY_AI_PQ);
         final Preference moreSettingsPref = (Preference) findPreference(KEY_MORE_SETTINGS);
+        final Preference audioPref = (Preference) findPreference(KEY_TV_AUDIO);
 
         boolean isTv = SettingsConstant.needDroidlogicTvFeature(getActivity());
-
         aipqPref.setVisible(false); //This menu belongs to picture and cannot be displayed sep.
         tvPicturePref.setVisible(true);
         if (!isTv) {
             moreSettingsPref.setVisible(false);
+        }
+        if (DroidUtils.isGtvEnabled(getContext())) {
+            audioPref.setVisible(false);
+            tvPicturePref.setVisible(false);
         }
         TwoStatePreference enableOsdSharpnessPref = (TwoStatePreference) findPreference(KEY_ENABLE_OSD_SHARPNESS);
         enableOsdSharpnessPref.setOnPreferenceChangeListener(this);
