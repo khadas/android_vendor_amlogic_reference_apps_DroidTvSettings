@@ -23,9 +23,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
 
-import com.droidlogic.tv.settings.sliceprovider.accessories.BluetoothDevicesService;
-import com.droidlogic.tv.settings.sliceprovider.accessories.DroidCachedDeviceManageService;
-
 /** The {@BroadcastReceiver} for performing actions upon device boot. */
 public class BootReceiver extends BroadcastReceiver {
 

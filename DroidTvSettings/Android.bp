@@ -150,7 +150,7 @@ android_app {
         "com.droidlogic.tv.settings",
         "droidlogic.software.core",
     ],
-} 
+}
 prebuilt_etc {
     name: "com.droidlogic.tv.settings",
     system_ext_specific: true,
