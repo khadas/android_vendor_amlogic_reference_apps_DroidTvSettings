@@ -242,13 +242,6 @@ public class MorePrefFragment extends SettingsPreferenceFragment implements Pref
             startExportedActivity(SettingsConstant.PACKAGE_NAME_SOUNDEFFECT, SettingsConstant.ACTIVITY_NAME_SOUNDEFFECT);
         } else if (TextUtils.equals(preference.getKey(), KEY_TV_EXTRAS)) {
             startExportedActivity(SettingsConstant.PACKAGE_NAME_TV_EXTRAS, SettingsConstant.ACTIVITY_NAME_TV_EXTRAS);
-        } else if (TextUtils.equals(preference.getKey(), KEY_SOUNDS)) {
-            if (DroidUtils.isGtvEnabled(getContext())) {
-                startExportedActivity(SettingsConstant.DISPATCH_PACKAGE, SettingsConstant.DISPATCH_ACTIVITY_AUDIO);
-                getActivity().finish();
-            } else {
-                startExportedActivity(SettingsConstant.PACKAGE_NAME_SOUNDEFFECT, SettingsConstant.ACTIVITY_NAME_SOUND_MODE);
-            }
         }
         return false;
     }
@@ -262,7 +255,7 @@ public class MorePrefFragment extends SettingsPreferenceFragment implements Pref
         try {
             Intent intent = new Intent();
             if (TextUtils.equals(activityName, SettingsConstant.ACTIVITY_NAME_TV_EXTRAS)) {
-                intent = getActivity().getIntent();
+                intent= getActivity().getIntent();
             }
             intent.setClassName(packageName, activityName);
             getActivity().startActivity(intent);

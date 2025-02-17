@@ -22,7 +22,6 @@ import android.text.TextUtils;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
-import android.content.pm.PackageManager;
 import android.util.Log;
 
 /**
@@ -34,8 +33,6 @@ public final class DroidUtils {
     public static final String KEY_HIDE_STARTUP = "hide_startup";
     public static final String VALUE_HIDE_STARTUP = "1";
     public static final String VALUE_SHOW_STARTUP = "0";
-    private static final String AMATI_FEATURE = "com.google.android.feature.AMATI_EXPERIENCE";
-    private static Boolean mEnabled = null;
     /**
     * Non instantiable.
     */
@@ -69,14 +66,6 @@ public final class DroidUtils {
         } else {
             preference.setVisible(true);
         }
-    }
-
-    public static boolean isGtvEnabled(Context context) {
-        if (mEnabled == null) {
-            PackageManager pm = context.getPackageManager();
-            mEnabled = pm.hasSystemFeature(AMATI_FEATURE);
-        }
-        return mEnabled;
     }
 
     public static void store(Context context, String keyword, String content) {

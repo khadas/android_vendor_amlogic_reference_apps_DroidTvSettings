@@ -39,15 +39,12 @@ public class SettingsConstant {
 
     public static String PACKAGE_NAME_SOUNDEFFECT = "com.droidlogic.tv.settings";
     public static String ACTIVITY_NAME_SOUNDEFFECT = "com.droidlogic.tv.settings.soundeffect.AdvancedVolumeActivity";
-    public static String ACTIVITY_NAME_SOUND_MODE = "com.droidlogic.tv.settings.soundeffect.SoundModeActivity";
 
     public static String PACKAGE_NAME_TV_EXTRAS  = "com.droidlogic.tv.extras";
     public static String ACTIVITY_NAME_TV_EXTRAS = "com.droidlogic.tv.extras.MainActivity";
     public static String ACTIVITY_NAME_PICTURE   = "com.droidlogic.tv.extras.pqsettings.PictureModeActivity";
     public static String ACTIVITY_NAME_TV_SOURCE = "com.droidlogic.tv.extras.tvsource.TvSourceActivity";
     public static String ACTIVITY_NAME_TV_OPTION = "com.droidlogic.tv.extras.tvoption.DroidSettingsModeActivity";
-    public static String DISPATCH_PACKAGE        = "com.android.tv.dashboardintegration";
-    public static String DISPATCH_ACTIVITY_AUDIO = "com.android.tv.dashboardintegration.AudioActivity";
 
     public static boolean needDroidlogicMboxFeature(Context context){
         SystemControlManager sm = SystemControlManager.getInstance();
