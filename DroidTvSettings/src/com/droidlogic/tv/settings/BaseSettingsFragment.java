@@ -31,9 +31,9 @@ import androidx.preference.PreferenceScreen;
 
 import com.droidlogic.tv.settings.system.LeanbackPickerDialogFragment;
 import com.droidlogic.tv.settings.system.LeanbackPickerDialogPreference;
-import com.android.tv.twopanelsettings.slices.SliceFragment;
 import com.android.tv.twopanelsettings.slices.SlicePreference;
 import com.android.tv.twopanelsettings.slices.SlicesConstants;
+import com.android.tv.twopanelsettings.slices.SliceShard;
 
 /**
  * Base class for settings fragments. Handles launching fragments and dialogs in a reasonably
@@ -41,7 +41,7 @@ import com.android.tv.twopanelsettings.slices.SlicesConstants;
  */
 
 public abstract class BaseSettingsFragment extends LeanbackSettingsFragmentCompat implements
-        SliceFragment.OnePanelSliceFragmentContainer {
+        SliceShard.OnePanelSliceFragmentContainer {
     @Override
     public final boolean onPreferenceStartFragment(PreferenceFragmentCompat caller,
             Preference pref) {

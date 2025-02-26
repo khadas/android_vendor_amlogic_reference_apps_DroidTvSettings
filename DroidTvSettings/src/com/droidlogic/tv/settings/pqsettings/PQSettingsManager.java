@@ -20,7 +20,7 @@ import android.content.Context;
 import static com.droidlogic.tv.settings.util.DroidUtils.logDebug;
 
 import com.droidlogic.app.SystemControlManager;
-import vendor.amlogic.hardware.systemcontrol.V1_0.SourceInputParam;
+import vendor.amlogic.hardware.systemcontrol.SourceInputParam;
 
 public class PQSettingsManager {
     public static final String TAG = "PQSettingsManager";
