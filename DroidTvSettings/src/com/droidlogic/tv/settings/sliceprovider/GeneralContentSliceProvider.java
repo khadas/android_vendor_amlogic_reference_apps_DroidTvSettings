@@ -10,6 +10,7 @@ import com.droidlogic.tv.settings.R;
 import com.droidlogic.tv.settings.sliceprovider.manager.GeneralContentManager;
 import com.droidlogic.tv.settings.sliceprovider.utils.MediaSliceUtil;
 import com.droidlogic.app.SystemControlManager;
+import com.droidlogic.app.DroidLogicUtils;
 
 public class GeneralContentSliceProvider extends SliceProvider {
     private static final String TAG = GeneralContentSliceProvider.class.getSimpleName();
@@ -57,16 +58,21 @@ public class GeneralContentSliceProvider extends SliceProvider {
             mGeneralContentManager.refresh();
             return null;
         }
-
+        String hailstromString = (DroidLogicUtils.isTv()) ?
+                mSystemControlManager.getPropertyString("ro.product.brand", " ")
+                + "-"
+                + mSystemControlManager.getPropertyString("ro.product.model", " ")
+                + "-"
+                + mSystemControlManager.getPropertyString("ro.vendor.nrdp.validation", " ")
+                :(getContext().getString(R.string.hailstorm_ver) + ": "
+                    + mSystemControlManager.getPropertyString("ro.vendor.hailstorm.version", "no"));
         psb.setEmbeddedPreference(
                 new RowBuilder()
                         .setKey("Netflix Information")
                         .setTitle("Netflix Information")
                         .setSubtitle(getContext().getString(R.string.netflix_esn_title) + ": "
                                 + mGeneralContentManager.getNetflixEsn() + "\n"
-                                + getContext().getString(R.string.hailstorm_ver) + ": "
-                                + mSystemControlManager.getPropertyString("ro.vendor.hailstorm.version", "no"))
-                        .setTargetSliceUri(sliceUri.toString()));
+                                + hailstromString));
 
         // force to refresh Netflix ESN next time
         mGeneralContentManager.setNetflixEsn(null);
