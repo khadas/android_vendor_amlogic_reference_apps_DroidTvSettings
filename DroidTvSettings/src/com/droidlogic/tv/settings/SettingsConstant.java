@@ -20,6 +20,8 @@ import android.content.Context;
 import android.content.pm.ResolveInfo;
 import android.content.Intent;
 import java.util.Objects;
+import android.os.Build;
+import android.provider.Settings;
 
 import com.droidlogic.app.DroidLogicUtils;
 import com.droidlogic.app.SystemControlManager;
@@ -129,5 +131,11 @@ public class SettingsConstant {
     public static boolean isSoundbarFeature() {
         SystemControlManager sm = SystemControlManager.getInstance();
         return  sm.getPropertyBoolean("ro.vendor.platform.support.soundbar", false);
+    }
+
+    public static boolean isDevelopmentSettingsEnabled(Context context) {
+        return (Settings.Global.getInt(context.getContentResolver(),
+                Settings.Global.DEVELOPMENT_SETTINGS_ENABLED,
+                Build.TYPE.equals("eng") ? 1 : 0) != 0);
     }
 }

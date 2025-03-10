@@ -12,6 +12,7 @@ import com.android.tv.twopanelsettings.slices.builders.PreferenceSliceBuilder.Ro
 import com.droidlogic.tv.settings.R;
 import com.droidlogic.tv.settings.sliceprovider.broadcastreceiver.HdrSliceBroadcastReceiver;
 import com.droidlogic.tv.settings.sliceprovider.dialog.*;
+import com.droidlogic.tv.settings.sliceprovider.manager.AudioOptionsManager;
 import com.droidlogic.tv.settings.sliceprovider.manager.DisplayCapabilityManager;
 import com.droidlogic.tv.settings.sliceprovider.manager.DisplayCapabilityManager.HdrFormat;
 import com.droidlogic.tv.settings.sliceprovider.manager.DisplayCapabilityManager.HdrFormatConfig;
@@ -29,8 +30,6 @@ public class HdrSliceProvider extends MediaSliceProvider {
 
     private static final boolean DEBUG = true;
     private static final String KEY_RESET = "DISPLAY_RESET";
-    private static final String KEY_COLOR_FORMAT_CONVERT  = "COLOR_FORMAT_CONVERT";
-    private static final String KEY_ACTION_QMS_ENABLED  = "ACTION_QMS_ENABLED";
 
     private Handler mHandler = new Handler();
     private DisplayCapabilityManager mDisplayCapabilityManager;
@@ -342,12 +341,6 @@ public class HdrSliceProvider extends MediaSliceProvider {
                                     MediaSliceUtil.generateTargetSliceUri(MediaSliceConstants.COLOR_ATTRIBUTE_PATH)));
         }
 
-        if (mDisplayCapabilityManager.isShowColorFormatConverter()) {
-            updateColorFormatConvert(psb);
-        }
-        if (mDisplayCapabilityManager.isShowQmsSwitch()) {
-            updateQmsDisable(psb);
-        }
         updateDisplayResetButton(psb);
         return psb.build();
     }
@@ -514,39 +507,6 @@ public class HdrSliceProvider extends MediaSliceProvider {
         }
 
         return psb.build();
-    }
-
-    private void updateColorFormatConvert(PreferenceSliceBuilder psb) {
-        psb.addPreference(
-                new RowBuilder()
-                        .setKey(KEY_COLOR_FORMAT_CONVERT)
-                        .setTitle(getContext().getString(R.string.device_allow_color_format_convert_Title))
-                        .setInfoSummary(getContext().getString(R.string.device_allow_color_format_convert_description))
-                        .addSwitch(
-                                generatePendingIntent(
-                                        getContext(),
-                                        MediaSliceConstants.ACTION_COLOR_FORMAT_CONVERT,
-                                        HdrSliceBroadcastReceiver.class
-                                ),
-                                mDisplayCapabilityManager.getColorFormatConverter()
-                        )
-        );
-    }
-
-    private void updateQmsDisable(PreferenceSliceBuilder psb) {
-        psb.addPreference(
-                new RowBuilder()
-                        .setKey(KEY_ACTION_QMS_ENABLED)
-                        .setTitle(getContext().getString(R.string.display_qms_switch_title))
-                        .addSwitch(
-                                generatePendingIntent(
-                                        getContext(),
-                                        MediaSliceConstants.ACTION_QMS_ENABLED,
-                                        HdrSliceBroadcastReceiver.class
-                                ),
-                                mDisplayCapabilityManager.getQmsState()
-                        )
-        );
     }
 
     private void updateDisplayResetButton(PreferenceSliceBuilder psb) {

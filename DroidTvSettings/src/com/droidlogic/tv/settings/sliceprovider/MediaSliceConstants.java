@@ -47,12 +47,15 @@ public class MediaSliceConstants {
   public static final String SHOW_AUDIO_AV_SYNC_TUNING_WARNING =
           "com.google.android.chromecast.chromecastservice.sliceprovider.SHOW_AUDIO_AV_SYNC_TUNING_WARNING";
   public static final String AUDIO_ADVANCED_DOLBY_MAT = "android.setting.intent.action.AUDIO_ADVANCED_DOLBY_MAT";
+  public static final String PACKET_CONFIG_OVERSCAN_CONFIG_ACTION = "android.setting.intent.action.PACKET_CONFIG_OVERSCAN_CONFIG";
 
   public static final String HDR_AUTHORITY = "com.google.android.tv.settings.hdr.sliceprovider";
   public static final String CHANNELS_AND_INPUTS = "com.google.android.tv.settings.vendor.sliceprovider";
   public static final String DEVICE_POWER_BOOT = "com.google.android.tv.settings.powerbehavior.sliceprovider";
   public static final String DISPLAYSOUND_HDMI_AUTHORITY = "com.google.android.tv.settings.displaysound.hdmi.sliceprovider";
   public static final String AUDIO_EXT = "com.google.android.tv.settings.audioext.sliceprovider";
+  public static final String HDMI_OPTION = "com.google.android.tv.settings.displayadvanced.sliceprovider";
+  public static final String PACKET_CONFIG = "com.google.android.tv.settings.packet_config.sliceprovider";
   public static final String ADVANCED_SOUND_AUTHORITY =
       "com.google.android.tv.settings.advancedsound.sliceprovider";
   public static final String GENERAL_AUTHORITY =
@@ -65,6 +68,8 @@ public class MediaSliceConstants {
   public static final String HDR_AND_COLOR_FORMAT_PATH = "hdr_and_color_format";
   public static final String HDR_FORMAT_PREFERENCE_PATH = "hdr_format_preference";
   public static final String COLOR_ATTRIBUTE_PATH = "color_attribute";
+  public static final String PACKET_CONFIG_PATH = "packet_config";
+  public static final String OVERSCAN_CONFIG_PATH = "overscan_config";
   public static final String DOLBY_VISION_MODE_PATH = "dolby_vision_mode";
   public static final String ADVANCED_SOUND_SETTINGS_PATH = "advanced_sound_settings";
   public static final String SURROUND_SOUND_TOGGLE_PATH = "surround_sound_toggle";
@@ -73,6 +78,7 @@ public class MediaSliceConstants {
   public static final String GENERAL_INFO_PATH = "general_info";
   public static final String HDMI_CEC_PATH = "switch_cec";
   public static final String AUDIO_EXT_PATH = "audio_ext";
+  public static final String HDMI_OPTION_PATH = "hdmi_option";
   public static final String DOLBY_PREFERRED_OUTPUT_PATH = "dolby_preferred_output";
 
   public static final Uri MATCH_CONTENT_URI =
@@ -89,6 +95,8 @@ public class MediaSliceConstants {
       Uri.parse("content://" + HDR_AUTHORITY + "/" + HDR_FORMAT_PREFERENCE_PATH);
   public static final Uri COLOR_ATTRIBUTE_URI =
       Uri.parse("content://" + HDR_AUTHORITY + "/" + COLOR_ATTRIBUTE_PATH);
+  public static final Uri OVERSCAN_CONFIG_URI =
+          Uri.parse("content://" + PACKET_CONFIG + "/" + OVERSCAN_CONFIG_PATH);
   public static final Uri DOLBY_VISION_MODE_URI =
       Uri.parse("content://" + HDR_AUTHORITY + "/" + DOLBY_VISION_MODE_PATH);
 
