@@ -154,7 +154,7 @@ public class PQResetAllActivity extends Activity {
 
         private void performFactoryReset() {
             PQSettingsManager mPQSettingsManager = new PQSettingsManager(getActivity());
-            mPQSettingsManager.SSMRecovery();
+            mPQSettingsManager.resetPictureUiSetting();
             Toast.makeText(getActivity(), R.string.pq_allreset_success, Toast.LENGTH_SHORT).show();
             getActivity().finish();
             /*final PersistentDataBlockManager pdbManager = (PersistentDataBlockManager)

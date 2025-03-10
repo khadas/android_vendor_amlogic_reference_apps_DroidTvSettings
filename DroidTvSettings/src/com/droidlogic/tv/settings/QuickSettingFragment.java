@@ -48,7 +48,7 @@ import com.droidlogic.tv.settings.R;
 import com.droidlogic.tv.settings.SettingsPreferenceFragment;
 import com.droidlogic.tv.settings.util.DroidUtils;
 import com.droidlogic.app.DroidAudioEffect;
-import com.droidlogic.app.SystemControlManager;
+import com.droidlogic.app.DroidPqManager;
 import com.droidlogic.tv.settings.pqsettings.PQSettingsManager;
 
 public class QuickSettingFragment extends SettingsPreferenceFragment implements Preference.OnPreferenceChangeListener {
@@ -61,7 +61,6 @@ public class QuickSettingFragment extends SettingsPreferenceFragment implements 
     public static final String KEY_ENABLE_OSD_SHARPNESS = "pq_osd_sharpness_enabled";
     private static final String PICTURE_MODE_ACTIVITY = "com.droidlogic.tv.settings.pqsettings.PictureModeActivity";
 
-    private SystemControlManager mSystemControlManager;
     private DroidAudioEffect mDroidAudioEffect;
     private PQSettingsManager mPQSettingsManager;
 
@@ -74,7 +73,6 @@ public class QuickSettingFragment extends SettingsPreferenceFragment implements 
         if (mDroidAudioEffect == null) {
             mDroidAudioEffect = DroidAudioEffect.getInstance(getActivity());
         }
-        mSystemControlManager = SystemControlManager.getInstance();
         if (mPQSettingsManager == null) {
             mPQSettingsManager = new PQSettingsManager(getActivity());
         }
@@ -99,7 +97,7 @@ public class QuickSettingFragment extends SettingsPreferenceFragment implements 
         TwoStatePreference enableOsdSharpnessPref = (TwoStatePreference) findPreference(KEY_ENABLE_OSD_SHARPNESS);
         enableOsdSharpnessPref.setOnPreferenceChangeListener(this);
         enableOsdSharpnessPref.setChecked(mPQSettingsManager.getOsdSharpnessEnabled());
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_OSD_SHARPNESS)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_OSD_SHARPNESS)) {
             enableOsdSharpnessPref.setEnabled(false);
         }
     }

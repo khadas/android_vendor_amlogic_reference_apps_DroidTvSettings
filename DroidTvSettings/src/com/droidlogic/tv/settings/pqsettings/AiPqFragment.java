@@ -29,8 +29,8 @@ import androidx.preference.TwoStatePreference;
 import com.droidlogic.tv.settings.SettingsPreferenceFragment;
 import com.droidlogic.tv.settings.TvSettingsActivity;
 import com.droidlogic.tv.settings.R;
-
 import com.droidlogic.app.SystemControlManager;
+import com.droidlogic.app.DroidPqManager;
 
 public class AiPqFragment extends SettingsPreferenceFragment implements Preference.OnPreferenceChangeListener {
     private static final String TAG = "AiPqFragment";
@@ -85,7 +85,7 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
         setPreferencesFromResource(R.xml.aipq, null);
 
         mAipqLevelPref = (ListPreference) findPreference(KEY_LEVEL_AIPQ);
-        if (mPQSettingsManager.hasAipqFunc()) {
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_AI_PQ)) {
             mAipqLevelPref.setValueIndex(mPQSettingsManager.getAipqModeLevel());
             mAipqLevelPref.setOnPreferenceChangeListener(this);
         } else {
@@ -93,7 +93,7 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
         }
 
         mAisrLevelPref = (ListPreference) findPreference(KEY_LEVEL_AISR);
-        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_AI_SR)) {
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_AI_SR)) {
             mAisrLevelPref.setValueIndex(mPQSettingsManager.getAisrModeLevel());
             mAisrLevelPref.setOnPreferenceChangeListener(this);
         } else {
@@ -104,26 +104,26 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
         mEnableAipqInfoPref.setOnPreferenceChangeListener(this);
         Log.i(TAG, "init Aipqinfo: " + mPQSettingsManager.getAipqInfo(PROP_AIPQ_ENABLE));
         mEnableAipqInfoPref.setChecked(mPQSettingsManager.getAipqInfo(PROP_AIPQ_ENABLE));
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_AI_PQ)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_AI_PQ)) {
             mAipqLevelPref.setEnabled(false);
             mEnableAipqInfoPref.setEnabled(false);
         }
 
         mEnableAiColorPref = (ListPreference) findPreference(KEY_ENABLE_AI_COLOR);
-        if (mPQSettingsManager.hasAiColorFunc()) {
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_AI_COLOR)) {
             mEnableAiColorPref.setOnPreferenceChangeListener(this);
             mEnableAiColorPref.setValueIndex(mPQSettingsManager.getAiColor());
         } else {
             mEnableAiColorPref.setEnabled(false);
         }
 
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_AI_COLOR)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_AI_COLOR)) {
             mEnableAiColorPref.setEnabled(false);
         }
 
         mEnableAisrDemoPref = (Preference) findPreference(KEY_ENABLE_AISR_DEMO);
 
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_AI_SR)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_AI_SR)) {
             mAisrLevelPref.setEnabled(false);
             mEnableAisrDemoPref.setEnabled(false);
         }

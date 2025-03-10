@@ -35,7 +35,7 @@ import android.provider.Settings;
 import com.droidlogic.tv.settings.util.DroidUtils;
 import com.droidlogic.tv.settings.SettingsConstant;
 import com.droidlogic.tv.settings.R;
-import com.droidlogic.app.SystemControlManager;
+import com.droidlogic.app.DroidPqManager;
 
 public class AdjustValueFragment extends SettingsPreferenceFragment implements SeekBar.OnSeekBarChangeListener {
 
@@ -72,23 +72,23 @@ public class AdjustValueFragment extends SettingsPreferenceFragment implements S
     @Override
     public void onViewCreated (View view, Bundle savedInstanceState) {
         initSeekBar(view);
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_CONTRAST)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_CONTRAST)) {
             seekbar_contrast.setVisibility(View.GONE);
             text_contrast.setVisibility(View.GONE);
         }
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_BRIGHTNESS)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_BRIGHTNESS)) {
             seekbar_brightness.setVisibility(View.GONE);
             text_brightness.setVisibility(View.GONE);
         }
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_SATURATION)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_SATURATION)) {
             seekbar_saturation.setVisibility(View.GONE);
             text_saturation.setVisibility(View.GONE);
         }
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_HUE)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_HUE)) {
             seekbar_hue.setVisibility(View.GONE);
             text_hue.setVisibility(View.GONE);
         }
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_SHARPNESS)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_SHARPNESS)) {
             seekbar_sharpness.setVisibility(View.GONE);
             text_sharpness.setVisibility(View.GONE);
         }

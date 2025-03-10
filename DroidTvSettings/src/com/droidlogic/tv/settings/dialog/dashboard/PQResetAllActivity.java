@@ -123,7 +123,7 @@ public class PQResetAllActivity extends Activity {
 
         private void performFactoryReset() {
             PQSettingsManager mPQSettingsManager = new PQSettingsManager(getActivity());
-            mPQSettingsManager.SSMRecovery();
+            mPQSettingsManager.resetPictureUiSetting();
 
             final Context applicationContext = getActivity().getApplicationContext();
             Handler handler = new Handler(Looper.getMainLooper());

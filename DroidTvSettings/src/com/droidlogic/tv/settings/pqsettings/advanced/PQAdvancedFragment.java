@@ -32,8 +32,8 @@ import com.droidlogic.tv.settings.R;
 import com.droidlogic.tv.settings.SettingsConstant;
 import com.droidlogic.tv.settings.SettingsPreferenceFragment;
 import com.droidlogic.tv.settings.pqsettings.PQSettingsManager;
+import com.droidlogic.app.DroidPqManager;
 import static com.droidlogic.tv.settings.util.DroidUtils.logDebug;
-import com.droidlogic.app.SystemControlManager;
 
 public class PQAdvancedFragment extends SettingsPreferenceFragment implements Preference.OnPreferenceChangeListener {
     private static final String TAG = "PQAdvancedFragment";
@@ -65,37 +65,37 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
         final ListPreference pictureAdvancedSRPref = (ListPreference) findPreference(PQ_PICTURE_ADVANCED_SR);
         final ListPreference pictureAdvancedDNRPref = (ListPreference) findPreference(PQ_DNR);
 
-        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_COLOR_MANAGEMENT)) {
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_COLOR_MANAGEMENT)) {
             pictureAdvancedColorManagementPref.setValueIndex(mPQSettingsManager.getAdvancedColorManagementStatus());
             pictureAdvancedColorManagementPref.setOnPreferenceChangeListener(this);
         } else {
             pictureAdvancedColorManagementPref.setEnabled(false);
         }
-        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_COLOR_SPACE)) {
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_COLOR_SPACE)) {
             pictureAdvancedColorSpacePref.setValueIndex(mPQSettingsManager.getAdvancedColorSpaceStatus());
             pictureAdvancedColorSpacePref.setOnPreferenceChangeListener(this);
         } else {
             pictureAdvancedColorSpacePref.setEnabled(false);
         }
-        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_BLACK_STRETCH)) {
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_BLACK_STRETCH)) {
             pictureAdvancedBlackStretchPref.setValueIndex(mPQSettingsManager.getAdvancedBlackStretchStatus());
             pictureAdvancedBlackStretchPref.setOnPreferenceChangeListener(this);
         } else {
             pictureAdvancedBlackStretchPref.setEnabled(false);
         }
-        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_DNLP)) {
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_DNLP)) {
             pictureAdvancedDNLPPref.setValueIndex(mPQSettingsManager.getAdvancedDNLPStatus());
             pictureAdvancedDNLPPref.setOnPreferenceChangeListener(this);
         } else {
             pictureAdvancedDNLPPref.setEnabled(false);
         }
-        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_SR)) {
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_SR)) {
             pictureAdvancedSRPref.setValueIndex(mPQSettingsManager.getAdvancedSRStatus());
             pictureAdvancedSRPref.setOnPreferenceChangeListener(this);
         } else {
             pictureAdvancedSRPref.setEnabled(false);
         }
-        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_DNR)) {
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_DNR)) {
             pictureAdvancedDNRPref.setValueIndex(mPQSettingsManager.getDnrStatus());
             pictureAdvancedDNRPref.setOnPreferenceChangeListener(this);
         } else {

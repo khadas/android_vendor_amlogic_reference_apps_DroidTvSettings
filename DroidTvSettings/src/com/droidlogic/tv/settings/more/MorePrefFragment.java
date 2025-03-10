@@ -56,6 +56,7 @@ import com.droidlogic.tv.settings.pqsettings.PQSettingsManager;
 
 import com.droidlogic.app.DroidLogicUtils;
 import com.droidlogic.app.SystemControlManager;
+import com.droidlogic.app.DroidPqManager;
 
 import com.droidlogic.tv.settings.R;
 
@@ -214,7 +215,7 @@ public class MorePrefFragment extends SettingsPreferenceFragment implements Pref
         TwoStatePreference enableOsdSharpnessPref = (TwoStatePreference) findPreference(KEY_ENABLE_OSD_SHARPNESS);
         enableOsdSharpnessPref.setOnPreferenceChangeListener(this);
         enableOsdSharpnessPref.setChecked(mPQSettingsManager.getOsdSharpnessEnabled());
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_OSD_SHARPNESS)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_OSD_SHARPNESS)) {
             enableOsdSharpnessPref.setEnabled(false);
         }
 
