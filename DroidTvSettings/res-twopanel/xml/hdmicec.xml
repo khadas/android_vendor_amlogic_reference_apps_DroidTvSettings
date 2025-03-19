@@ -43,7 +43,7 @@
         android:key="key_cec_volume_control"
         android:persistent="false"
         android:title="@string/title_cec_volume_control"
-        android:summary="@string/cec_volume_control_description"/>
+        android:summary="@string/cec_volume_control_description_short"/>
     <SwitchPreference
         android:key="key_cec_auto_change_language"
         android:persistent="false"
