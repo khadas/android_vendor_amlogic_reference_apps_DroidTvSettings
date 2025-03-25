@@ -2830,6 +2830,25 @@
     <string name="adjust_color_format_dialog_ok_msg">OK</string>
     <string description="The word COUNTDOWN_PLACEHOLDER should not be translated. It will be replaced with a countdown message." name="adjust_color_format_dialog_cancel_msg">"Cancel (COUNTDOWN_PLACEHOLDER)"</string>
 
+    <string name="hdmi_options_key">hdmi_options_key</string>
+    <string name="hdmi_options_title">HDMI options</string>
+    <string name="packet_config_key">packet_config_key</string>
+    <string name="packet_config_title">Packet config</string>
+    <string name="overscan_config_key">overscan_config_key</string>
+    <string name="overscan_config_title">Overscan config</string>
+    <string name="hdmi_debug_key">hdmi_debug_key</string>
+    <string name="hdmi_config_title">HDMI debug</string>
+    <string name="hdmi_diagnosis_key">hdmi_diagnosis_key</string>
+    <string name="hdmi_diagnosis_title">HDMI diagnosis</string>
+    <string name="overscan_config_no_data_item_key">overscan_config_no_data_item_key</string>
+    <string name="overscan_config_no_data_item_title">No data</string>
+    <string name="overscan_config_over_scan_item_key">overscan_config_over_scan_item_key</string>
+    <string name="overscan_config_over_scan_item_title">Over scan</string>
+    <string name="overscan_config_over_scan_description_title">some active pixels &amp; lines at the edges are not displayed.</string>
+    <string name="overscan_config_under_scan_item_key">overscan_config_under_scan_item_key</string>
+    <string name="overscan_config_under_scan_item_title">Under scan</string>
+    <string name="overscan_config_under_scan_description_title">all active pixels &amp; line are displayed.</string>
+
     <string name="audio_options_title">Audio options</string>
     <string name="audio_options_dolby_preferred_output_key">audio_options_dolby_preferred_output_key</string>
     <string name="audio_options_dolby_preferred_output_title">Dolby preferred output</string>

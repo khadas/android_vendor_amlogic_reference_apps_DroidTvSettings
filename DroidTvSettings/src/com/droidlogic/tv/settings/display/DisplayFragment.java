@@ -23,13 +23,14 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.ListPreference;
 import androidx.preference.TwoStatePreference;
+import androidx.preference.SwitchPreference;
 
-import android.util.Log;
 import android.os.SystemProperties;
 import android.provider.Settings;
 import android.provider.Settings.SettingNotFoundException;
 import android.text.TextUtils;
 import com.droidlogic.tv.settings.SettingsPreferenceFragment;
+import com.droidlogic.tv.settings.sliceprovider.manager.DisplayCapabilityManager;
 import com.droidlogic.tv.settings.util.DroidUtils;
 import com.droidlogic.tv.settings.SettingsConstant;
 import com.droidlogic.tv.settings.R;
@@ -49,10 +50,13 @@ public class DisplayFragment extends SettingsPreferenceFragment implements Prefe
     private static final String KEY_DOLBY_VISION       = "dolby_vision";
     private static final String KEY_ALLM_MODE          = "allm_mode";
     private static final String KEY_GAME_CONTENT_TYPE  = "game_content_type";
+    private static final String DEVICE_DISPLAY_QMS_STATE = "device_display_qms_state";
 
     private Preference mDisplayModeMultiTimingPref;
+    private SwitchPreference mQmsDisablePref;
     private ListPreference mAllmPref;
     private SystemControlManager mSystemControlManager;
+    private DisplayCapabilityManager mDisplayCapabilityManager;
 
     public static DisplayFragment newInstance() {
         return new DisplayFragment();
@@ -67,6 +71,7 @@ public class DisplayFragment extends SettingsPreferenceFragment implements Prefe
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         android.util.Log.d(TAG, "onCreatePreferences: DisplayFragment created!!!!");
         mSystemControlManager = SystemControlManager.getInstance();
+        mDisplayCapabilityManager = DisplayCapabilityManager.getDisplayCapabilityManager(getActivity());
 
         setPreferencesFromResource(R.xml.display, null);
         boolean tvFlag = SettingsConstant.needDroidlogicTvFeature(getContext())
@@ -104,6 +109,10 @@ public class DisplayFragment extends SettingsPreferenceFragment implements Prefe
         mAllmPref = (ListPreference) findPreference(KEY_GAME_CONTENT_TYPE);
         mAllmPref.setOnPreferenceChangeListener(this);
         mAllmPref.setVisible(SystemProperties.getBoolean("ro.vendor.debug.allm", false));
+        mQmsDisablePref = findPreference(DEVICE_DISPLAY_QMS_STATE);
+        mQmsDisablePref.setOnPreferenceChangeListener(this);
+        mQmsDisablePref.setChecked(mDisplayCapabilityManager.getQmsState());
+        mQmsDisablePref.setVisible(mDisplayCapabilityManager.isShowQmsSwitch());
     }
 
     @Override
@@ -120,9 +129,10 @@ public class DisplayFragment extends SettingsPreferenceFragment implements Prefe
                 allmmode = -1;
             }
             mSystemControlManager.setALLMMode(allmmode);
-        }
-        if (TextUtils.equals(preference.getKey(), KEY_GAME_CONTENT_TYPE)) {
+        } else if (TextUtils.equals(preference.getKey(), KEY_GAME_CONTENT_TYPE)) {
             mSystemControlManager.sendHDMIContentType(Integer.parseInt((String)newValue));
+        } else if (TextUtils.equals(preference.getKey(), DEVICE_DISPLAY_QMS_STATE)) {
+            mDisplayCapabilityManager.setQmsState((boolean) newValue);
         }
         return true;
     }

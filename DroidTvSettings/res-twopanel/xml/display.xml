@@ -55,4 +55,12 @@
             android:entryValues="@array/game_content_type_entry_values"
             android:title="@string/device_game_content_type"
             android:summary="%s" />
+        <SwitchPreference
+            android:key="device_display_qms_state"
+            android:persistent="false"
+            android:title="@string/display_qms_switch_title"/>
+        <Preference
+            android:key="packet_config"
+            android:title="@string/packet_config_title"
+            android:fragment="com.droidlogic.tv.settings.display.packetconfig.PacketConfigFragment"/>
 </PreferenceScreen>

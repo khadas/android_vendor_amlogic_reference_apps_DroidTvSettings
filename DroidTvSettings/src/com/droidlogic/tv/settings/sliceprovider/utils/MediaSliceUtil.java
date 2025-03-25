@@ -27,6 +27,9 @@ public class MediaSliceUtil {
                 return "content://" + MediaSliceConstants.ADVANCED_SOUND_AUTHORITY + "/" + path;
             case MediaSliceConstants.DOLBY_PREFERRED_OUTPUT_PATH:
                 return "content://" + MediaSliceConstants.AUDIO_EXT + "/" + path;
+            case MediaSliceConstants.PACKET_CONFIG_PATH:
+            case MediaSliceConstants.OVERSCAN_CONFIG_PATH:
+                return "content://" + MediaSliceConstants.PACKET_CONFIG + "/" + path;
             default:
                 throw new IllegalStateException("Unexpected value: " + path);
         }
