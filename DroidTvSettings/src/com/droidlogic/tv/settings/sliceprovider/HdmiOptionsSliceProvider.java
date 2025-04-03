@@ -5,8 +5,12 @@ import androidx.slice.Slice;
 import com.android.tv.twopanelsettings.slices.builders.PreferenceSliceBuilder;
 import com.android.tv.twopanelsettings.slices.builders.PreferenceSliceBuilder.RowBuilder;
 import com.droidlogic.tv.settings.R;
+import com.droidlogic.tv.settings.SettingsConstant;
+import com.droidlogic.tv.settings.sliceprovider.broadcastreceiver.HdmiOptionsSliceBroadcastReceiver;
 import com.droidlogic.tv.settings.sliceprovider.broadcastreceiver.HdrSliceBroadcastReceiver;
 import com.droidlogic.tv.settings.sliceprovider.manager.DisplayCapabilityManager;
+import com.droidlogic.tv.settings.sliceprovider.manager.HdmiOptionsContentManager;
+import com.droidlogic.tv.settings.sliceprovider.manager.PowerBehaviorContentManager;
 import com.droidlogic.tv.settings.sliceprovider.utils.MediaSliceUtil;
 
 import static com.droidlogic.tv.settings.util.DroidUtils.logDebug;
@@ -16,8 +20,10 @@ public class HdmiOptionsSliceProvider extends MediaSliceProvider {
 
     private static final String KEY_COLOR_FORMAT_CONVERT = "COLOR_FORMAT_CONVERT";
     private static final String KEY_ACTION_QMS_ENABLED = "ACTION_QMS_ENABLED";
+    private static final String KEY_ACTION_HDMI_DIAGNOSIS = "KEY_ACTION_HDMI_DIAGNOSIS";
 
     private DisplayCapabilityManager mDisplayCapabilityManager;
+    private HdmiOptionsContentManager mHdmiOptionsContentManager;
 
     @Override
     public boolean onCreateSliceProvider() {
@@ -43,6 +49,7 @@ public class HdmiOptionsSliceProvider extends MediaSliceProvider {
     }
 
     private Slice createHdmiOptionsSlice(Uri sliceUri) {
+        mHdmiOptionsContentManager = HdmiOptionsContentManager.getHdmiOptionsContentManager(getContext());
         mDisplayCapabilityManager = DisplayCapabilityManager.getDisplayCapabilityManager(getContext());
 
         final PreferenceSliceBuilder psb = new PreferenceSliceBuilder(getContext(), sliceUri);
@@ -66,7 +73,9 @@ public class HdmiOptionsSliceProvider extends MediaSliceProvider {
                         .setTitle(getContext().getString(R.string.packet_config_title))
                         .setTargetSliceUri(
                                 MediaSliceUtil.generateTargetSliceUri(MediaSliceConstants.PACKET_CONFIG_PATH)));
-
+        if (SettingsConstant.isDevelopmentSettingsEnabled(getContext())) {
+            updateHdmiDiagnosisPref(psb);
+        }
         return psb.build();
     }
 
@@ -80,7 +89,7 @@ public class HdmiOptionsSliceProvider extends MediaSliceProvider {
                                 generatePendingIntent(
                                         getContext(),
                                         MediaSliceConstants.ACTION_COLOR_FORMAT_CONVERT,
-                                        HdrSliceBroadcastReceiver.class
+                                        HdmiOptionsSliceBroadcastReceiver.class
                                 ),
                                 mDisplayCapabilityManager.getColorFormatConverter()
                         )
@@ -96,9 +105,25 @@ public class HdmiOptionsSliceProvider extends MediaSliceProvider {
                                 generatePendingIntent(
                                         getContext(),
                                         MediaSliceConstants.ACTION_QMS_ENABLED,
-                                        HdrSliceBroadcastReceiver.class
+                                        HdmiOptionsSliceBroadcastReceiver.class
                                 ),
                                 mDisplayCapabilityManager.getQmsState()
+                        )
+        );
+    }
+
+    private void updateHdmiDiagnosisPref(PreferenceSliceBuilder psb) {
+        psb.addPreference(
+                new RowBuilder()
+                        .setKey(KEY_ACTION_HDMI_DIAGNOSIS)
+                        .setTitle(getContext().getString(R.string.hdmi_diagnosis_title))
+                        .addSwitch(
+                                generatePendingIntent(
+                                        getContext(),
+                                        MediaSliceConstants.ACTION_HDMI_DIAGNOSIS_ENABLED,
+                                        HdmiOptionsSliceBroadcastReceiver.class
+                                ),
+                                mHdmiOptionsContentManager.getHdmiDiagnosisEnabled()
                         )
         );
     }

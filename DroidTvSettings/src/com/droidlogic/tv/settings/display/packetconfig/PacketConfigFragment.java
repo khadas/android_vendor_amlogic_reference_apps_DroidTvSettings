@@ -23,8 +23,6 @@ import com.droidlogic.tv.settings.sliceprovider.manager.PacketConfigManager;
 public class PacketConfigFragment extends SettingsPreferenceFragment {
     private static final String TAG = "PacketConfigFragment";
     private static final String PREF_OVERSCAN_CONFIG_KEY = "overscan_config_key";
-    private static final String PREF_HDMI_DEBUG_KEY = "hdmi_debug_key";
-    private static final String PREF_HDMI_DIAGNOSIS_KEY = "hdmi_diagnosis_key";
 
     private PacketConfigManager mPacketConfigManager;
 
@@ -45,12 +43,6 @@ public class PacketConfigFragment extends SettingsPreferenceFragment {
         final Preference PREF_OVERSCAN_CONFIG = findPreference(PREF_OVERSCAN_CONFIG_KEY);
         String currentOverscanConfigValue = mPacketConfigManager.getOverscanConfigValue();
         PREF_OVERSCAN_CONFIG.setSummary(getOverscanConfigValueByTitle(currentOverscanConfigValue));
-/*
-        final Preference PREF_HDMI_DEBUG = findPreference(PREF_HDMI_DEBUG_KEY);
-        final Preference PREF_HDMI_DIAGNOSIS = findPreference(hdmi_diagnosis_key);
-        PREF_HDMI_DEBUG.setVisible(SettingsConstant.isDevelopmentSettingsEnabled(getContext()));
-        PREF_HDMI_DIAGNOSIS.setVisible(SettingsConstant.isDevelopmentSettingsEnabled(getContext()));
-*/
     }
 
     private String getOverscanConfigValueByTitle(String currentOverscanConfigValue) {

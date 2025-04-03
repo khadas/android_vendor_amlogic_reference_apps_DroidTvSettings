@@ -62,18 +62,6 @@ public class PacketConfigProvider extends MediaSliceProvider {
                         .setSubtitle(getOverscanConfigValueByTitle(currentOverscanConfigValue))
                         .setTargetSliceUri(
                                 MediaSliceUtil.generateTargetSliceUri(MediaSliceConstants.OVERSCAN_CONFIG_PATH)));
-/*
-        psb.addPreference(
-                new RowBuilder()
-                        .setKey(getContext().getString(R.string.audio_options_av_sync_key))
-                        .setTitle(getContext().getString(R.string.audio_options_av_sync_title))
-                        .setPendingIntent(
-                                generatePendingIntent(
-                                        getContext(),
-                                        MediaSliceConstants.SHOW_AUDIO_AV_SYNC_TUNING_WARNING,
-                                        AVSyncTuningActivity.class)
-                        )
-        );*/
         return psb.build();
     }
 
@@ -84,8 +72,6 @@ public class PacketConfigProvider extends MediaSliceProvider {
 
         psb.addScreenTitle(
                 new RowBuilder().setTitle(getContext().getString(R.string.overscan_config_title)));
-
-        android.util.Log.d("123", "createOverscanConfigSlice");
 
         psb.addPreference(
                 new RowBuilder()

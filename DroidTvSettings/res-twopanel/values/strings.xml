@@ -2834,7 +2834,7 @@
     <string name="hdmi_options_key">hdmi_options_key</string>
     <string name="hdmi_options_title">HDMI options</string>
     <string name="packet_config_key">packet_config_key</string>
-    <string name="packet_config_title">Packet config</string>
+    <string name="packet_config_title">HDMI compatibility</string>
     <string name="overscan_config_key">overscan_config_key</string>
     <string name="overscan_config_title">Overscan config</string>
     <string name="hdmi_debug_key">hdmi_debug_key</string>

@@ -31,6 +31,7 @@ import android.provider.Settings.SettingNotFoundException;
 import android.text.TextUtils;
 import com.droidlogic.tv.settings.SettingsPreferenceFragment;
 import com.droidlogic.tv.settings.sliceprovider.manager.DisplayCapabilityManager;
+import com.droidlogic.tv.settings.sliceprovider.manager.HdmiOptionsContentManager;
 import com.droidlogic.tv.settings.util.DroidUtils;
 import com.droidlogic.tv.settings.SettingsConstant;
 import com.droidlogic.tv.settings.R;
@@ -51,12 +52,16 @@ public class DisplayFragment extends SettingsPreferenceFragment implements Prefe
     private static final String KEY_ALLM_MODE          = "allm_mode";
     private static final String KEY_GAME_CONTENT_TYPE  = "game_content_type";
     private static final String DEVICE_DISPLAY_QMS_STATE = "device_display_qms_state";
+    private static final String PREF_HDMI_DIAGNOSIS_KEY  = "hdmi_diagnosis_key";
+    private static final String PREF_HDMI_DEBUG_KEY      = "hdmi_debug_key";
 
     private Preference mDisplayModeMultiTimingPref;
     private SwitchPreference mQmsDisablePref;
+    private SwitchPreference mDiagnosisPref;
     private ListPreference mAllmPref;
     private SystemControlManager mSystemControlManager;
     private DisplayCapabilityManager mDisplayCapabilityManager;
+    private HdmiOptionsContentManager mHdmiOptionsContentManager;
 
     public static DisplayFragment newInstance() {
         return new DisplayFragment();
@@ -72,6 +77,7 @@ public class DisplayFragment extends SettingsPreferenceFragment implements Prefe
         android.util.Log.d(TAG, "onCreatePreferences: DisplayFragment created!!!!");
         mSystemControlManager = SystemControlManager.getInstance();
         mDisplayCapabilityManager = DisplayCapabilityManager.getDisplayCapabilityManager(getActivity());
+        mHdmiOptionsContentManager = HdmiOptionsContentManager.getHdmiOptionsContentManager(getActivity());
 
         setPreferencesFromResource(R.xml.display, null);
         boolean tvFlag = SettingsConstant.needDroidlogicTvFeature(getContext())
@@ -113,6 +119,15 @@ public class DisplayFragment extends SettingsPreferenceFragment implements Prefe
         mQmsDisablePref.setOnPreferenceChangeListener(this);
         mQmsDisablePref.setChecked(mDisplayCapabilityManager.getQmsState());
         mQmsDisablePref.setVisible(mDisplayCapabilityManager.isShowQmsSwitch());
+
+        mDiagnosisPref = findPreference(PREF_HDMI_DIAGNOSIS_KEY);
+        mDiagnosisPref.setOnPreferenceChangeListener(this);
+        mDiagnosisPref.setChecked(mHdmiOptionsContentManager.getHdmiDiagnosisEnabled());
+        mDiagnosisPref.setVisible(SettingsConstant.isDevelopmentSettingsEnabled(getContext()));
+        /*
+        final Preference PREF_HDMI_DEBUG = findPreference(PREF_HDMI_DEBUG_KEY);
+        PREF_HDMI_DEBUG.setVisible(SettingsConstant.isDevelopmentSettingsEnabled(getContext()));
+        */
     }
 
     @Override
@@ -133,6 +148,8 @@ public class DisplayFragment extends SettingsPreferenceFragment implements Prefe
             mSystemControlManager.sendHDMIContentType(Integer.parseInt((String)newValue));
         } else if (TextUtils.equals(preference.getKey(), DEVICE_DISPLAY_QMS_STATE)) {
             mDisplayCapabilityManager.setQmsState((boolean) newValue);
+        } else if (TextUtils.equals(preference.getKey(), PREF_HDMI_DIAGNOSIS_KEY)) {
+            mHdmiOptionsContentManager.setHdmiDiagnosisEnabled((boolean) newValue);
         }
         return true;
     }

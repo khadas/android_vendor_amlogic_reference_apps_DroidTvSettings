@@ -63,4 +63,8 @@
             android:key="packet_config"
             android:title="@string/packet_config_title"
             android:fragment="com.droidlogic.tv.settings.display.packetconfig.PacketConfigFragment"/>
+        <SwitchPreference
+            android:key="hdmi_diagnosis_key"
+            android:persistent="false"
+            android:title="@string/hdmi_diagnosis_title"/>
 </PreferenceScreen>

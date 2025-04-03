@@ -469,6 +469,11 @@
                 android:exported="false">
         </receiver>
 
+        <receiver
+                android:name="com.droidlogic.tv.settings.sliceprovider.broadcastreceiver.HdmiOptionsSliceBroadcastReceiver"
+                android:exported="false">
+        </receiver>
+
         <receiver android:name="com.droidlogic.tv.settings.BootReceiver"
             android:enabled="true"
             android:exported="true">
