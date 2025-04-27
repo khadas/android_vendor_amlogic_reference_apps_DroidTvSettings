@@ -411,27 +411,24 @@ public class DisplayCapabilityManager {
             // modeValue is a long indicating the related position among all modes.
             // This value is bigger if the resolution/frequency of the mode is higher.
             // We prioritized resolution over frequency here.
-            long highestDolbyVisionSupportedModeValue =
-                    mDolbyVisionSettingManager.resolveResolutionValue(highestDolbyVisionSupportedMode);
 
             for (String mode : mHdmiModeList) {
-                if (mode.contains("smpte") || mode.contains("i")) {
+                if (mode.contains("smpte")
+                    || mode.contains("4096")
+                    || mode.contains("i")
+                    || mode.contains("480p")
+                    || mode.contains("576p")) {
                     continue;
                 }
 
                 // We assume all modes with lower resolution/frequency than highest supported mode can also
                 // be supported
-                if (mDolbyVisionSettingManager.resolveResolutionValue(mode)
-                        <= highestDolbyVisionSupportedModeValue) {
+                if (mOutputModeManager.isSupportHDRResolution(mOutputModeManager.DV_PRIORITY, mode)) {
                     // Currently available Dolby Vision types (DV_ENABLE, DV_LL_YUV) only allow
                     // some color attributes.
                     // If a mode is not supported under these color attributes, then it is not supported in
                     // Dolby Vision.
-                    if (doesModeSupportColor(mode, "444,8bit")
-                            || doesModeSupportColor(mode, "422,12bit")
-                            || doesModeSupportColor(mode, "422,10bit")) {
-                        mDolbyVisionModeList.add(mode);
-                    }
+                    mDolbyVisionModeList.add(mode);
                 }
             }
         } else {
