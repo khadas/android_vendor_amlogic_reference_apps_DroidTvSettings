@@ -85,6 +85,7 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
     SharedPreferences mSharedPreferences;
     SharedPreferences.Editor mEditor;
 
+    private boolean mNeedFreshUI                                            = false;
     public static final int DIALOG_UI_RESET                                 = 0xF1;
 
     public static SoundModeFragment newInstance() {
@@ -111,20 +112,44 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
 
     @Override
     public void onResume() {
-        /*If the user adjusts the customized parameters, update the current sound mode UI
-          If all effect of then switch sound to STANDARD
-        */
-        boolean isBasicProcessingOff = !mDroidAudioEffect.isBasicEffectEnabled();
-        int mode = mDroidAudioEffect.getDualEffectMode();
-        boolean isDualEffectOff = (mode == DroidAudioEffect.DUAL_EFFECT_MODE_OFF ? true : false);
-        final ListPreference soundModePref = (ListPreference) findPreference(TV_SOUND_MODE_STYLE);
-        int soundMode = mDroidAudioEffect.getSoundMode();
-        if (isBasicProcessingOff && isDualEffectOff && (soundMode != DroidAudioEffect.HPEQ_SOUND_MODE_STANDARD)) {
-            mDroidAudioEffect.setSoundMode(DroidAudioEffect.HPEQ_SOUND_MODE_STANDARD);
-            soundMode = DroidAudioEffect.HPEQ_SOUND_MODE_STANDARD;
-        }
-        soundModePref.setValue(soundMode + "");
+        if (mNeedFreshUI) {
+            /*If the user adjusts the customized parameters, update the current sound mode UI
+            If all effect of then switch sound to STANDARD
+            */
+            boolean isBasicProcessingOff = !mDroidAudioEffect.isBasicEffectEnabled();
+            int mode = mDroidAudioEffect.getDualEffectMode();
+            boolean isDualEffectOff = (mode == DroidAudioEffect.DUAL_EFFECT_MODE_OFF ? true : false);
+            final ListPreference soundModePref = (ListPreference) findPreference(TV_SOUND_MODE_STYLE);
+            int soundMode = mDroidAudioEffect.getSoundMode();
+            if (isBasicProcessingOff && isDualEffectOff && (soundMode != DroidAudioEffect.HPEQ_SOUND_MODE_STANDARD)) {
+                mDroidAudioEffect.setSoundMode(DroidAudioEffect.HPEQ_SOUND_MODE_STANDARD);
+                soundMode = DroidAudioEffect.HPEQ_SOUND_MODE_STANDARD;
+            }
+            soundModePref.setValue(soundMode + "");
 
+            final Preference soundProcessingPref = (Preference)findPreference(TV_SOUND_MODE_PROCESSING);
+
+            if (getOnAudioEffectsCount() == 0) {
+                soundModePref.setVisible(false);
+                soundProcessingPref.setVisible(false);
+                Log.d(TAG, "onResume() All Effects is off, hide Sound Mode and Sound Processing!");
+            } else if (SettingsConstant.isSoundbarFeature() && !mDroidAudioManager.isSoundBarModeEnabled()) {
+                //hide "Sound Mode" & "Sound Processing" when SoundBar Mode is disable
+                soundModePref.setVisible(false);
+                soundProcessingPref.setVisible(false);
+                Log.d(TAG, "onResume() hide [Sound Mode] if SoundBarMode is disable");
+            } else if (!mDroidAudioEffect.isBasicEffectEnabled() &&
+                       mDroidAudioEffect.getDualEffectMode() == DroidAudioEffect.DUAL_EFFECT_MODE_OFF) {
+                //hide "Sound Mode" & "Sound Processing" if all effects are disabled
+                soundModePref.setVisible(false);
+                Log.d(TAG, "onResume() All Effects are disabled, hide [Sound Mode]");
+            } else {
+                soundModePref.setVisible(true);
+                Log.d(TAG, "onResume: show sound mode");
+            }
+        }
+
+        mNeedFreshUI = true;
         mSharedPreferences = getActivity().getSharedPreferences("menu_time_count", Context.MODE_PRIVATE);
         mEditor = mSharedPreferences.edit();
         mEditor.putInt("isCountStop", 0);
@@ -178,14 +203,22 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
             soundModePref.setVisible(false);
             soundProcessingPref.setVisible(false);
              Log.d(TAG, "onCreatePreferences() All Effects is off, hide Sound Mode and Sound Processing!");
+        }  else if (SettingsConstant.isSoundbarFeature() && !mDroidAudioManager.isSoundBarModeEnabled()) {
+            //hide "Sound Mode" & "Sound Processing" when SoundBar Mode is disable
+            soundModePref.setVisible(false);
+            soundProcessingPref.setVisible(false);
+            Log.d(TAG, "onCreatePreferences() hide [Sound Mode] if SoundBarMode is disable");
+        } else if (!mDroidAudioEffect.isBasicEffectEnabled() &&
+                   mDroidAudioEffect.getDualEffectMode() == DroidAudioEffect.DUAL_EFFECT_MODE_OFF) {
+            //hide "Sound Mode" & "Sound Processing" if all effects are disabled
+            soundModePref.setVisible(false);
+            Log.d(TAG, "onCreatePreferences() All Effects are disabled, hide [Sound Mode]");
         }
 
         //TBD: AI AQ control, engineer mode UI, currently hide it's UI
         autoSoundModePref.setVisible(false);
         final Preference engineerPref = (Preference) findPreference(KEY_ENGINEER_MODE);
         engineerPref.setVisible(false);
-
-        mAdvanced_sound_settings_pref = (Preference)findPreference(KEY_ADVANCE_SOUND);
 
         Preference resetPref = findPreference("key_audio_reset");
         if (resetPref != null) {
@@ -198,6 +231,8 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
             });
         }
 
+
+        mAdvanced_sound_settings_pref = (Preference)findPreference(KEY_ADVANCE_SOUND);
         // if SoundBarModeEnabled is true,hide some UI for SoundBarMode
         if (SettingsConstant.isSoundbarFeature() && mDroidAudioManager.isSoundBarModeEnabled()) {
             logDebug(TAG, false, "SoundBarModeEnabled is true, hide some UI for SoundBarMode");
@@ -206,6 +241,8 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
             audioOutputDevPref.setVisible(false);
             mAdvanced_sound_settings_pref.setVisible(false);
         }
+
+        mNeedFreshUI = false;
     }
 
     @Override

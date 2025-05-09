@@ -98,6 +98,11 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
     static final String KEY_AC4_OUTPUT_SWITCH                               = "key_ac4_output_switch";
     static final String KEY_DOLBY_DOWN_MIX_SWITCH                           = "key_dolby_down_mix";
     static final String KEY_DOLBY_DRC_LINE_LEVEL                            = "key_drc_line_mode";
+    static final String KEY_DAP_2_4_LEVELER_SETTING                         = "key_dap_2_4_leveler_setting";
+    static final String KEY_DAP_2_4_LEVELER_AMOUNT                          = "key_dap_2_4_leveler_amount";
+
+    static final String KEY_AI_DE                                           = "key_ai_de";
+    static final String KEY_AI_DE_GAIN                                      = "key_ai_de_gain";
     // DroidLogic end
     static final String KEY_SUPPORTED_SURROUND_SOUND                        = "supported_formats";
     static final String KEY_UNSUPPORTED_SURROUND_SOUND                      = "unsupported_formats";
@@ -159,6 +164,9 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
     //dolby dialog enhancer pref if Dolby ms12 config with Y
     private ListPreference mDownMixModePref;
     private ListPreference mAc4DialogEnhancerPref;
+    //Leveler for OTT ms12 config with X
+    private ListPreference mLePref;
+    private SeekBarPreference mLeAmountPref;
 
     //Dolby/DTS DRC
     private ListPreference mDolbyDrcModePref;
@@ -207,7 +215,7 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         }
 
         int dolbyDrcMode = mDroidAudioManager.getDolbyDrcMode();
-        if (dolbyDrcMode == DroidAudioManager.DOLBY_DRC_MODE_LINE) {
+        if (mDolbyDrcModePref.isVisible() &&dolbyDrcMode == DroidAudioManager.DOLBY_DRC_MODE_LINE) {
             int level = mDroidAudioManager.getDolbyDrcLineLevel();
             mDolbyDrcLineLevelPref.setVisible(true);
             mDolbyDrcLineLevelPref.setValue(level);
@@ -231,14 +239,16 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         // DroidLogic end
         final ListPreference surroundPref = findPreference(KEY_SURROUND_PASSTHROUGH);
         surroundPref.setValue(getDigitalAudioMode(getContext()));
-
+        surroundPref.setOnPreferenceChangeListener(this);
+        if (!isSupportMs12AndPassthrough()) {
+            removePassthroughFromFormatEntries(surroundPref);
+        }
         // DroidLogic start
         /*
         String surroundPassthroughSetting = getSurroundPassthroughSetting(getContext());
         surroundPref.setValue(surroundPassthroughSetting);
         */
         // DroidLogic end
-        surroundPref.setOnPreferenceChangeListener(this);
 
         // DroidLogic start
         /* createFormatPreferences();
@@ -251,18 +261,6 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
 
         // DroidLogic start
         /* not support passthrough when ms12 so are not included.*/
-        if (mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_DAP)
-                == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_N) {
-            String[] entry = getArrayString(R.array.surround_sound_entries);
-            String[] entryValue = getArrayString(R.array.surround_sound_entry_values);
-            List<String> entryList = new ArrayList<String>(Arrays.asList(entry));
-            List<String> entryValueList = new ArrayList<String>(Arrays.asList(entryValue));
-            entryList.remove(getActivity().getResources().getString(R.string.surround_sound_passthrough_summary));
-            entryValueList.remove("passthrough");
-            surroundPref.setEntries(entryList.toArray(new String[]{}));
-            surroundPref.setEntryValues(entryValueList.toArray(new String[]{}));
-            Log.i(TAG, "current platform not support ms12");
-        }
         // DroidLogic end
 
         final Preference audio_only = (Preference) findPreference(AUDIO_ONLY);
@@ -274,35 +272,122 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         mSpdifSwitchPref = (SwitchPreference) findPreference(KEY_SPDIF_OUTPUT_SWITCH);
         mSpdifSwitchPref.setChecked(mDroidAudioManager.isSoundSpdifEnabled());
         boolean isTv = SettingsConstant.needDroidlogicTvFeature(getActivity());
-        if (isTv) {
+        //if (isTv) {
             mSpdifSwitchPref.setVisible(false);
+        //}
+
+        //dolby ac4 dialog enhancer and down mix ui for OTT when config with Y
+        int dolbyMs12AudioConfig = mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_DAP);
+        int ottMS12Config = mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_OTT_MS12);
+        int dualEffectMode = mDroidAudioEffect.getDualEffectMode();
+        //DE UI
+        mAc4DialogEnhancerPref = findPreference(KEY_AC4_OUTPUT_SWITCH);
+        mAc4DialogEnhancerPref.setOnPreferenceChangeListener(this);
+        if (!isSupportMs12()) {
+            mAc4DialogEnhancerPref.setVisible(false);
+            Log.i(TAG, "Not support MS12, Hide AC4 DE");
+        } else if ((ottMS12Config == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_X || ottMS12Config == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_Y)) {
+            int uiIndex = mDroidAudioManager.getDialogEnhancerLevel();
+            mAc4DialogEnhancerPref.setValueIndex(uiIndex);
+            mAc4DialogEnhancerPref.setVisible(true);
+            Log.i(TAG, "MS12_Config: " + ms12Config2String(dolbyMs12AudioConfig) + ", OTT_Config:" + ms12Config2String(ottMS12Config) + ", Show AC4 DE");
+        } else if (dolbyMs12AudioConfig == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_Y) {
+            int uiIndex = mDroidAudioManager.getDialogEnhancerLevel();
+            mAc4DialogEnhancerPref.setValueIndex(uiIndex);
+            mAc4DialogEnhancerPref.setVisible(true);
+            Log.i(TAG, "MS12_Config: " + ms12Config2String(dolbyMs12AudioConfig) + ", OTT_Config:" + ms12Config2String(ottMS12Config) + ", Show AC4 DE");
+        } else if ((dolbyMs12AudioConfig == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_Z || dolbyMs12AudioConfig == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_X)) {
+            if (dualEffectMode == DroidAudioEffect.DUAL_EFFECT_MODE_DOLBY || dualEffectMode == DroidAudioEffect.DUAL_EFFECT_MODE_AUTO) {
+                mAc4DialogEnhancerPref.setVisible(false);
+                Log.i(TAG, "MS12_Config: X/Z, DAP: enable, Hide AC4 DE UI");
+            } else {
+                int uiIndex = mDroidAudioManager.getDialogEnhancerLevel();
+                mAc4DialogEnhancerPref.setValueIndex(uiIndex);
+                mAc4DialogEnhancerPref.setVisible(true);
+                Log.i(TAG, "MS12_Config: " + ms12Config2String(dolbyMs12AudioConfig) + ", OTT_Config:" + ms12Config2String(ottMS12Config) + ", Show AC4 DE");
+            }
+        } else {
+            mAc4DialogEnhancerPref.setVisible(false);
+            Log.i(TAG, "MS12_Config: " + ms12Config2String(dolbyMs12AudioConfig) + ", OTT_Config:" + ms12Config2String(ottMS12Config) + ", Hide AC4 DE");
         }
 
+        //leveler UI: only OTT_MS12 config with X, Show under advanced UI
+        mLePref = (ListPreference) findPreference(KEY_DAP_2_4_LEVELER_SETTING);
+        mLeAmountPref = (SeekBarPreference) findPreference(KEY_DAP_2_4_LEVELER_AMOUNT);
+        mLePref.setOnPreferenceChangeListener(this);
+        mLeAmountPref.setOnPreferenceChangeListener(this);
+        if ((ottMS12Config == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_X)) {
+            int levelMode = mDroidAudioManager.getSoundLevelerMode();
+            mLePref.setValueIndex(levelMode);
+            mLePref.setVisible(true);
+            mLeAmountPref.setMin(0);
+            mLeAmountPref.setMax(10);
+            mLeAmountPref.setTitle(getShowString(R.string.title_dap_2_4_leveler_amount));
+            if (levelMode != DroidAudioManager.DOLBY_SOUND_LEVELER_MODE_OFF) {
+                int levelAmount = mDroidAudioManager.getSoundLevelerAmount();
+                mLeAmountPref.setValue(levelAmount);
+                mLeAmountPref.setVisible(true);
+            } else {
+                mLeAmountPref.setVisible(false);
+            }
+            Log.i(TAG, "MS12_Config: " + ms12Config2String(dolbyMs12AudioConfig) + ", OTT_Config:" + ms12Config2String(ottMS12Config) + ", Show leveler");
+        } else {
+            mLePref.setVisible(false);
+            mLeAmountPref.setVisible(false);
+            Log.i(TAG, "MS12_Config: " + ms12Config2String(dolbyMs12AudioConfig) + ", OTT_Config:" + ms12Config2String(ottMS12Config) + ", Hide leveler");
+        }
+
+        //DownMix UI
         int downMixMode = mDroidAudioManager.getSoundDmxMode();
         mDownMixModePref = findPreference(KEY_DOLBY_DOWN_MIX_SWITCH);
         mDownMixModePref.setValueIndex(downMixMode);
         mDownMixModePref.setOnPreferenceChangeListener(this);
-
-        //dolby ac4 dialog enhancer and down mix ui for OTT when config with Y
-        int uiIndex = mDroidAudioManager.getDialogEnhancerLevel();
-        mAc4DialogEnhancerPref = findPreference(KEY_AC4_OUTPUT_SWITCH);
-        mAc4DialogEnhancerPref.setValueIndex(uiIndex);
-        mAc4DialogEnhancerPref.setOnPreferenceChangeListener(this);
-        // if not support ms12 or TV project, hide the mAc4DialogEnhancerPref
-        if (mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_DAP) !=
-            DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_Y) {
-            advancedSoundScreenPref.removePreference(mAc4DialogEnhancerPref);
+        if (!isSupportMs12()) {
+            mDownMixModePref.setVisible(false);
+            Log.i(TAG, "Not support MS12, Hide DownMix");
+        } else if ((ottMS12Config == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_X || ottMS12Config == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_Y)) {
+            mDownMixModePref.setVisible(true);
+            Log.i(TAG, "MS12_Config: " + ms12Config2String(dolbyMs12AudioConfig) + ", OTT_Config:" + ms12Config2String(ottMS12Config) + ", Show DownMix");
+        } else if (dolbyMs12AudioConfig == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_Y) {
+            mDownMixModePref.setVisible(true);
+            Log.i(TAG, "MS12_Config: " + ms12Config2String(dolbyMs12AudioConfig) + ", OTT_Config:" + ms12Config2String(ottMS12Config) + ", Show DownMix");
+        } else if (dolbyMs12AudioConfig == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_Z || dolbyMs12AudioConfig == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_X) {
+            if ((dualEffectMode == DroidAudioEffect.DUAL_EFFECT_MODE_DOLBY || dualEffectMode == DroidAudioEffect.DUAL_EFFECT_MODE_AUTO)) {
+                mDownMixModePref.setVisible(false);
+                Log.i(TAG, "MS12_Config: X/Z, DAP: enable, Hide DownMix");
+            } else {
+                mDownMixModePref.setVisible(true);
+                Log.i(TAG, "MS12_Config: X/Z, DAP: enable, Show DownMix");
+            }
+        } else {
+            mDownMixModePref.setVisible(false);
+            Log.i(TAG, "MS12_Config: " + ms12Config2String(dolbyMs12AudioConfig) + ", OTT_Config:" + ms12Config2String(ottMS12Config) + ", Hide DownMix");
         }
 
-        if (mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_DAP) == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_N) {
-            advancedSoundScreenPref.removePreference(mDownMixModePref);
-        } else if (mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_DAP) == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_Z ||
-                mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_DAP) == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_X) {
-            if (mDroidAudioEffect.getDualEffectMode() == DroidAudioEffect.DUAL_EFFECT_MODE_DOLBY ||
-                mDroidAudioEffect.getDualEffectMode() == DroidAudioEffect.DUAL_EFFECT_MODE_AUTO) {
-                advancedSoundScreenPref.removePreference(mDownMixModePref);
-                Log.i(TAG, "DAP is on, remove DownMix UI");
+        //AI DE
+        final SwitchPreference aiDePref = (SwitchPreference)findPreference(KEY_AI_DE);
+        final SeekBarPreference aiDeGainPref = (SeekBarPreference)findPreference(KEY_AI_DE_GAIN);
+        aiDeGainPref.setAdjustable(true);
+        aiDeGainPref.setMin(-15);
+        aiDeGainPref.setMax(15);
+        aiDeGainPref.setOnPreferenceChangeListener(this);
+        aiDeGainPref.setSeekBarIncrement(1);
+        aiDeGainPref.setValue(mDroidAudioManager.getAiDeGain());
+        if (mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_AI_DE) == 1) {
+            if (mDroidAudioManager.isAiDeEnabled()) {
+                aiDePref.setChecked(true);
+                aiDePref.setVisible(true);
+                aiDeGainPref.setVisible(true);
+                Log.i(TAG, "onCreatePreference: AIDE is Enabled!");
+            } else {
+                aiDePref.setChecked(false);
+                aiDeGainPref.setVisible(false);
+                Log.i(TAG, "onCreatePreference: AIDE is Disabled!");
             }
+        } else {
+            aiDePref.setVisible(false);
+            aiDeGainPref.setVisible(false);
+            Log.i(TAG, "onCreatePreference: hide AIDE UI!");
         }
     }
 
@@ -322,7 +407,10 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
-        if (TextUtils.equals(preference.getKey(), KEY_SURROUND_PASSTHROUGH)) {
+        if (TextUtils.equals(preference.getKey(), KEY_AI_DE_GAIN)) {
+            final int selection = Integer.parseInt(newValue.toString());
+            mDroidAudioManager.setAiDeGain(selection);
+        } else if (TextUtils.equals(preference.getKey(), KEY_SURROUND_PASSTHROUGH)) {
             final String selection = (String) newValue;
             switch (selection) {
                 case VAL_SURROUND_SOUND_AUTO:
@@ -445,6 +533,12 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             if (supportMs12) {
                 mDroidAudioManager.setSoundDmxMode(selection);
             }
+       } else if (TextUtils.equals(preference.getKey(), KEY_DAP_2_4_LEVELER_SETTING)) {
+            final int setting = Integer.parseInt((String)newValue);
+            mDroidAudioManager.setSoundLevelerMode(setting);
+            refreshLevelerOtt();
+       }  else if (TextUtils.equals(preference.getKey(), KEY_DAP_2_4_LEVELER_AMOUNT)) {
+            mDroidAudioManager.setSoundLevelerAmount((int)newValue);
        }
 
         return true;
@@ -458,7 +552,17 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             createUiDialog(AUDIO_ONLY_INT);
         } else if (key.equals(KEY_SPDIF_OUTPUT_SWITCH)) {
             mDroidAudioManager.setSoundSpdifEnabled(mSpdifSwitchPref.isChecked());
-            return true;
+        } else if (key.equals(KEY_AI_DE)) {
+            final SwitchPreference aiDePref = (SwitchPreference)findPreference(KEY_AI_DE);
+            final SeekBarPreference aiDeGainPref = (SeekBarPreference)findPreference(KEY_AI_DE_GAIN);
+            mDroidAudioManager.setAiDeEnabled(aiDePref.isChecked());
+            if (aiDePref.isChecked()) {
+                int gain = mDroidAudioManager.getAiDeGain();
+                aiDeGainPref.setValue(gain);
+                aiDeGainPref.setVisible(true);
+            } else {
+                aiDeGainPref.setVisible(false);
+            }
         }
         return super.onPreferenceTreeClick(preference);
     }
@@ -487,6 +591,18 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         return getContext().getSystemService(AudioManager.class);
     }
 
+    private void refreshLevelerOtt() {
+        int levelMode = mDroidAudioManager.getSoundLevelerMode();
+        if (levelMode != DroidAudioManager.DOLBY_SOUND_LEVELER_MODE_OFF) {
+            int levelAmount = mDroidAudioManager.getSoundLevelerAmount();
+            mDroidAudioManager.setSoundLevelerAmount(levelAmount);
+            mLeAmountPref.setValue(levelAmount);
+            mLeAmountPref.setVisible(true);
+        } else {
+            mLeAmountPref.setVisible(false);
+        }
+    }
+
     private void initDRCModePref() {
         mDolbyDrcModePref = (ListPreference) findPreference(KEY_DOLBY_DRCMODE_PASSTHROUGH);
         mDolbyDrcLineLevelPref = (SeekBarPreference) findPreference(KEY_DOLBY_DRC_LINE_LEVEL);
@@ -507,21 +623,21 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         mDolbyDrcModePref.setOnPreferenceChangeListener(this);
         mDolbyDrcLineLevelPref.setOnPreferenceChangeListener(this);
         if (!mSystemControlManager.getPropertyBoolean("ro.vendor.platform.support.dolby", false) ||
-            !mSoundParameterSettingManager.isDebugAudioOn(DroidAudioEffect.EFFECT_CONFIG_DOLBY_DRC) ||
-            mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_DAP) == DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_N) {
+            mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_DOLBY_DRC) == 0) {
             mDolbyDrcModePref.setVisible(false);
             mDolbyDrcLineLevelPref.setVisible(false);
-            Log.d(TAG, "platform doesn't support dolby");
-        }
-
-        if (dolbyDrcMode == DroidAudioManager.DOLBY_DRC_MODE_LINE) {
-            int level = mDroidAudioManager.getDolbyDrcLineLevel();
-            mDolbyDrcLineLevelPref.setVisible(true);
-            mDolbyDrcLineLevelPref.setValue(level);
-            mDolbyDrcLineLevelPref.setAdjustable(true);
-            Log.d(TAG, "drc level=" + level);
+            Log.d(TAG, "hide Dolby DRC, platform doesn't support dolby");
         } else {
-            mDolbyDrcLineLevelPref.setVisible(false);
+            mDolbyDrcModePref.setVisible(true);
+            if (dolbyDrcMode == DroidAudioManager.DOLBY_DRC_MODE_LINE) {
+                int level = mDroidAudioManager.getDolbyDrcLineLevel();
+                mDolbyDrcLineLevelPref.setVisible(true);
+                mDolbyDrcLineLevelPref.setValue(level);
+                mDolbyDrcLineLevelPref.setAdjustable(true);
+                Log.d(TAG, "drc level=" + level);
+            } else {
+                mDolbyDrcLineLevelPref.setVisible(false);
+            }
         }
 
         mDtsHDDrcModePref = (ListPreference) findPreference(KEY_DTSHD_DRCMODE_PASSTHROUGH);
@@ -534,9 +650,10 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         mDtsDrcCustomModePref = (ListPreference) findPreference(KEY_DTSDRCCUSTOMMODE_PASSTHROUGH);
         mDtsDrcCustomModePref.setVisible(false);
 
-        if (!mSoundParameterSettingManager.isDebugAudioOn(DroidAudioEffect.EFFECT_CONFIG_DTS_DRC)) {
+        if (mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_DTS_DRC) == 0) {
             mDtsHDDrcModePref.setVisible(false);
             mDtsXDrcModePref.setVisible(false);
+            Log.d(TAG, "hide DTS DRC");
         } else {
             if (mDroidAudioManager.isDtsXEnabled()) {
                 mDtsXDrcModePref.setValue(mDroidAudioManager.isDtsXDrcEnabled() ? "1" : "0");
@@ -559,6 +676,29 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             mDtsDrcCustomModePref.setVisible(false);
         }
         */
+    }
+
+    private boolean isSupportMs12() {
+        int dolbyMs12Config = mDroidAudioManager.getDroidAudioConfig(DroidAudioManager.DROID_AUDIO_CONFIG_ID_IS_SUPPORT_MS12);
+        return (dolbyMs12Config == 1 ? true : false);
+    }
+
+    private boolean isSupportMs12AndPassthrough() {
+        boolean isSupportPassthrough = (mDroidAudioEffect.getEffectFunctionConfig(mDroidAudioEffect.EFFECT_CONFIG_PASSTHROUGH) == 1);
+        return isSupportMs12() && isSupportPassthrough;
+    }
+
+    private void removePassthroughFromFormatEntries(ListPreference pref) {
+        String[] entry = getArrayString(R.array.surround_sound_entries);
+        String[] entryValue = getArrayString(R.array.surround_sound_entry_values);
+        List<String> entryList = new ArrayList<>(Arrays.asList(entry));
+        List<String> entryValueList = new ArrayList<>(Arrays.asList(entryValue));
+        entryList.remove(getActivity().getResources().getString(
+                R.string.surround_sound_passthrough_summary));
+        entryValueList.remove("passthrough");
+        pref.setEntries(entryList.toArray(new String[]{}));
+        pref.setEntryValues(entryValueList.toArray(new String[]{}));
+        Log.i(TAG, "Removed passthrough from UI entries");
     }
 
     /** Creates titles and switches for each surround sound format. */
@@ -791,4 +931,23 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         });
     }
 
+    private String getShowString(int resid) {
+        return getActivity().getResources().getString(resid);
+    }
+
+    private String ms12Config2String(int value) {
+        switch (value) {
+            case DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_N:
+                return "N";
+            case DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_Z:
+                return "Z";
+            case DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_X:
+                return "X";
+            case DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_Y:
+                return "Y";
+            default: {
+                return "Unknown";
+            }
+        }
+    }
 }

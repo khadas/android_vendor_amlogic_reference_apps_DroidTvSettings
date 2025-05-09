@@ -49,6 +49,17 @@
         android:summary="Increase the quality and clarity of the dialogue"
         android:title="@string/title_sound_ac4_output"/>
     <ListPreference
+        android:key="key_dap_2_4_leveler_setting"
+        android:persistent="false"
+        android:entries="@array/dap_2_4_leveler_setting_entries"
+        android:entryValues="@array/dap_2_4_leveler_setting_entry_values"
+        android:title="@string/title_dap_2_4_leveler_setting"
+        android:summary="%s" />
+    <SeekBarPreference
+        android:key="key_dap_2_4_leveler_amount"
+        android:persistent="false"
+        android:max="10" />
+    <ListPreference
         android:key="key_dolby_down_mix"
         android:persistent="false"
         android:entries="@array/dolby_down_mix_mode_entries"
@@ -91,4 +102,14 @@
         android:title="@string/device_sound_dts_sound"
         android:dialogTitle="@string/device_sound_dts_drcscale"
         android:summary="%s" />
+        <SwitchPreference
+        android:key="key_ai_de"
+        android:persistent="false"
+        android:title="AI Dialog Enhancement"/>
+    <SeekBarPreference
+        android:key="key_ai_de_gain"
+        android:persistent="false"
+        android:min="-15"
+        android:max="15"
+        android:title="DE Gain (dB)" />
 </PreferenceScreen>
