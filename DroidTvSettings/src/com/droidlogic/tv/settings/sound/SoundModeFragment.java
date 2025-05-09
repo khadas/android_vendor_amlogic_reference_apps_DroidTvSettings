@@ -121,9 +121,9 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
             boolean isDualEffectOff = (mode == DroidAudioEffect.DUAL_EFFECT_MODE_OFF ? true : false);
             final ListPreference soundModePref = (ListPreference) findPreference(TV_SOUND_MODE_STYLE);
             int soundMode = mDroidAudioEffect.getSoundMode();
-            if (isBasicProcessingOff && isDualEffectOff && (soundMode != DroidAudioEffect.HPEQ_SOUND_MODE_STANDARD)) {
-                mDroidAudioEffect.setSoundMode(DroidAudioEffect.HPEQ_SOUND_MODE_STANDARD);
-                soundMode = DroidAudioEffect.HPEQ_SOUND_MODE_STANDARD;
+            if (isBasicProcessingOff && isDualEffectOff && (soundMode != DroidAudioEffect.COMMON_SOUND_MODE_STANDARD)) {
+                mDroidAudioEffect.setSoundMode(DroidAudioEffect.COMMON_SOUND_MODE_STANDARD);
+                soundMode = DroidAudioEffect.COMMON_SOUND_MODE_STANDARD;
             }
             soundModePref.setValue(soundMode + "");
 
@@ -190,14 +190,20 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
         //if all effect is off, then hide sound mode and sound processing UI
         final TwoStatePreference autoSoundModePref = (TwoStatePreference) findPreference(TV_AUTO_SOUND_MODE);
         final ListPreference soundModePref = (ListPreference) findPreference(TV_SOUND_MODE_STYLE);
+        soundModePref.setOnPreferenceChangeListener(this);
+        final Preference soundProcessingPref = (Preference)findPreference(TV_SOUND_MODE_PROCESSING);
+
+        if (mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_AI_AQ) == 0) {
+            removeDynamicFromSoundModeEntries(soundModePref);
+        }
+
         int mode = mDroidAudioEffect.getSoundMode();
         if (mode < 0) {
             Log.e(TAG, "onCreatePreferences getSoundMode invalid mode:" + mode);
         } else {
-            soundModePref.setValueIndex(mode);
+            soundModePref.setValue(mode + "");
+            Log.w(TAG, "onCreatePreferences setSoundMode:" + mode);
         }
-        soundModePref.setOnPreferenceChangeListener(this);
-        final Preference soundProcessingPref = (Preference)findPreference(TV_SOUND_MODE_PROCESSING);
 
         if (getOnAudioEffectsCount() == 0) {
             soundModePref.setVisible(false);
@@ -215,10 +221,13 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
             Log.d(TAG, "onCreatePreferences() All Effects are disabled, hide [Sound Mode]");
         }
 
-        //TBD: AI AQ control, engineer mode UI, currently hide it's UI
-        autoSoundModePref.setVisible(false);
+        //TBD: engineer mode UI, currently hide it's UI
         final Preference engineerPref = (Preference) findPreference(KEY_ENGINEER_MODE);
         engineerPref.setVisible(false);
+
+        autoSoundModePref.setVisible(false);
+
+        mAdvanced_sound_settings_pref = (Preference)findPreference(KEY_ADVANCE_SOUND);
 
         Preference resetPref = findPreference("key_audio_reset");
         if (resetPref != null) {
@@ -247,7 +256,7 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
 
     @Override
     public boolean onPreferenceTreeClick(Preference preference) {
-        Log.d(TAG, "[onPreferenceTreeClick] preference.getKey() = " + preference.getKey());
+        Log.i(TAG, "[onPreferenceTreeClick] preference.getKey() = " + preference.getKey());
            String key = preference.getKey();
         if (TextUtils.equals(key, TV_AUTO_SOUND_MODE)) {
             final TwoStatePreference autoSoundModePref = (TwoStatePreference) findPreference(TV_AUTO_SOUND_MODE);
@@ -256,9 +265,11 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
             if (autoSoundModePref.isChecked()) {
                 soundModePref.setVisible(false);
                 soundProcessingPref.setVisible(false);
+                mDroidAudioEffect.setAISoundModeEnable(true);
             } else {
                 soundModePref.setVisible(true);
                 soundProcessingPref.setVisible(true);
+                mDroidAudioEffect.setAISoundModeEnable(false);
             }
         }
         return super.onPreferenceTreeClick(preference);
@@ -270,7 +281,12 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
                 + ", newValue = " + newValue);
         final int selection = Integer.parseInt((String)newValue);
         if (TextUtils.equals(preference.getKey(), TV_SOUND_MODE_STYLE)) {
-            mDroidAudioEffect.setSoundMode(selection);
+            if (selection == DroidAudioEffect.COMMON_SOUND_MODE_DYNAMIC) {
+                mDroidAudioEffect.setAISoundModeEnable(true);
+            } else {
+                mDroidAudioEffect.setAISoundModeEnable(false);
+                mDroidAudioEffect.setSoundMode(selection);
+            }
         }
         return true;
     }
@@ -278,6 +294,41 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
     @Override
     public int getMetricsCategory() {
         return 0;
+    }
+
+    private void removeDynamicFromSoundModeEntries(ListPreference pref) {
+        String[] entry = getArrayString(R.array.tv_sound_mode_entries);
+        String[] entryValue = getArrayString(R.array.tv_sound_mode_entry_values);
+        List<String> entryList = new ArrayList<>(Arrays.asList(entry));
+        List<String> entryValueList = new ArrayList<>(Arrays.asList(entryValue));
+        entryList.remove("Dynamic");
+        entryValueList.remove("0");
+        pref.setEntries(entryList.toArray(new String[]{}));
+        pref.setEntryValues(entryValueList.toArray(new String[]{}));
+        Log.i(TAG, "Removed Dynamic from Sound Mode entries");
+    }
+
+    private String getSoundModeEntryString(int mode) {
+        switch (mode) {
+            case DroidAudioEffect.COMMON_SOUND_MODE_DYNAMIC:
+                return "Dynamic";
+            case DroidAudioEffect.COMMON_SOUND_MODE_STANDARD:
+                return "Standard";
+            case DroidAudioEffect.COMMON_SOUND_MODE_MUSIC:
+                return "Music";
+            case DroidAudioEffect.COMMON_SOUND_MODE_NEWS:
+                return "News";
+            case DroidAudioEffect.COMMON_SOUND_MODE_MOVIE:
+                return "Movie";
+            case DroidAudioEffect.COMMON_SOUND_MODE_GAME:
+                return "Game";
+            case DroidAudioEffect.COMMON_SOUND_MODE_CUSTOM:
+                return "Night";
+            case DroidAudioEffect.COMMON_SOUND_MODE_NIGHT:
+                return "User";
+            default:
+                return "Standard";
+        }
     }
 
     private int getOnAudioEffectsCount() {

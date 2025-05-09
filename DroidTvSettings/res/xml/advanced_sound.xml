@@ -112,4 +112,8 @@
         android:min="-15"
         android:max="15"
         android:title="DE Gain (dB)" />
+    <Preference
+        android:key="key_audio_microphone"
+        android:fragment="com.droidlogic.tv.settings.soundeffect.KaraMicManagerFragment"
+        android:title="@string/title_karamic_manager" />
 </PreferenceScreen>

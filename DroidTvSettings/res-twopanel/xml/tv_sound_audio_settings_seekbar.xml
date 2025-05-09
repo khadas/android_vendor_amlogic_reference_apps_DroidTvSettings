@@ -30,7 +30,7 @@
         android:id="@+id/id_seek_bar_audio_delay_speaker"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:max="200"
+        android:max="260"
         android:layout_marginTop="@dimen/pq_seekbar_item_marginTop"
         android:layout_marginBottom="@dimen/pq_seekbar_item_marginBottom"
         />
@@ -48,7 +48,7 @@
         android:id="@+id/id_seek_bar_audio_delay_spdif"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:max="200"
+        android:max="260"
         android:layout_marginTop="@dimen/pq_seekbar_item_marginTop"
         android:layout_marginBottom="@dimen/pq_seekbar_item_marginBottom"
         />
@@ -66,7 +66,7 @@
         android:id="@+id/id_seek_bar_audio_delay_headphone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:max="200"
+        android:max="260"
         android:layout_marginTop="@dimen/pq_seekbar_item_marginTop"
         android:layout_marginBottom="@dimen/pq_seekbar_item_marginBottom"
         />

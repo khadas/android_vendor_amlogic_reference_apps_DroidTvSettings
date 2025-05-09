@@ -98,6 +98,7 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
     static final String KEY_AC4_OUTPUT_SWITCH                               = "key_ac4_output_switch";
     static final String KEY_DOLBY_DOWN_MIX_SWITCH                           = "key_dolby_down_mix";
     static final String KEY_DOLBY_DRC_LINE_LEVEL                            = "key_drc_line_mode";
+    //OTT leveler control when OTT MS12 config with "X"
     static final String KEY_DAP_2_4_LEVELER_SETTING                         = "key_dap_2_4_leveler_setting";
     static final String KEY_DAP_2_4_LEVELER_AMOUNT                          = "key_dap_2_4_leveler_amount";
 
@@ -110,6 +111,7 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
     private static final String KEY_DTSHD_DRCMODE_PASSTHROUGH               = "dtshd_drc_mode";
     private static final String KEY_DTS_X_DRCMODE                           = "dtsx_drc_mode";
     private static final String KEY_DTSDRCCUSTOMMODE_PASSTHROUGH            = "dtsdrc_custom_mode";
+    private static final String KEY_GLOBAL_MIC                              = "key_audio_microphone";
 
     public static final String DRC_OFF                                      = "off";
     public static final String DRC_LINE                                     = "line";
@@ -174,6 +176,9 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
     private ListPreference mDtsHDDrcModePref;
     private ListPreference mDtsDrcCustomModePref;
     private ListPreference mDtsXDrcModePref;
+
+    //Global mic
+    private Preference mGlobalMicPref;
 
     private PreferenceCategory mSupportedFormatsPreferenceCategory;
     private PreferenceCategory mUnsupportedFormatsPreferenceCategory;
@@ -388,6 +393,13 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             aiDePref.setVisible(false);
             aiDeGainPref.setVisible(false);
             Log.i(TAG, "onCreatePreference: hide AIDE UI!");
+        }
+
+        //Global mic
+        mGlobalMicPref = findPreference(KEY_GLOBAL_MIC);
+        if (mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_GLOBAL_MIC_DEVICE_TYPE_CONFIG) == 0) {
+            mGlobalMicPref.setVisible(false);
+            Log.i(TAG, "hide global mic setting UI");
         }
     }
 
