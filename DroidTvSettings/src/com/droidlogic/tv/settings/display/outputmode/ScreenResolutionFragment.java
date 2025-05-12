@@ -38,6 +38,7 @@ import com.droidlogic.tv.settings.SettingsPreferenceFragment;
 import com.droidlogic.tv.settings.sliceprovider.manager.DisplayCapabilityManager;
 import com.droidlogic.tv.settings.sliceprovider.ueventobserver.SetModeUEventObserver;
 import com.droidlogic.tv.settings.SettingsConstant;
+import com.droidlogic.tv.settings.util.DroidUtils;
 
 public class ScreenResolutionFragment extends SettingsPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
@@ -60,6 +61,7 @@ public class ScreenResolutionFragment extends SettingsPreferenceFragment impleme
     private Preference mHdrPriorityPref;
     private Preference mHdrPolicyPref;
     private Preference mGraphicsPriorityPref;
+    private Preference mResetPref;
 
     private static final String HDMI_OUTPUT_MODE = "dummy_l";
 
@@ -140,6 +142,7 @@ public class ScreenResolutionFragment extends SettingsPreferenceFragment impleme
         mHdrPriorityPref = findPreference(KEY_HDR_PRIORITY);
         mHdrPolicyPref = findPreference(KEY_HDR_POLICY);
         mGraphicsPriorityPref = findPreference(KEY_DOLBYVISION_PRIORITY);
+        mResetPref = findPreference(DEVICE_DISPLAY_RESET);
         updateScreenResolutionDisplay();
     }
 
@@ -293,6 +296,7 @@ public class ScreenResolutionFragment extends SettingsPreferenceFragment impleme
             getPreferenceScreen().removePreference(mHdrPriorityPref);
             getPreferenceScreen().removePreference(mHdrPolicyPref);
         }
+        mResetPref.setVisible(!DroidUtils.hasBdsUiMode());
     }
 
     /**
