@@ -53,11 +53,13 @@ public class DisplayFragment extends SettingsPreferenceFragment implements Prefe
     private static final String KEY_GAME_CONTENT_TYPE  = "game_content_type";
     private static final String DEVICE_DISPLAY_QMS_STATE = "device_display_qms_state";
     private static final String PREF_HDMI_DIAGNOSIS_KEY  = "hdmi_diagnosis_key";
+    private static final String HDMI_RX_DIAGNOSIS_KEY  = "hdmi_rx_diagnosis_key";
     private static final String PREF_HDMI_DEBUG_KEY      = "hdmi_debug_key";
 
     private Preference mDisplayModeMultiTimingPref;
     private SwitchPreference mQmsDisablePref;
     private SwitchPreference mDiagnosisPref;
+    private SwitchPreference mHdmiRxDiagnosisPref;
     private ListPreference mAllmPref;
     private SystemControlManager mSystemControlManager;
     private DisplayCapabilityManager mDisplayCapabilityManager;
@@ -124,6 +126,12 @@ public class DisplayFragment extends SettingsPreferenceFragment implements Prefe
         mDiagnosisPref.setOnPreferenceChangeListener(this);
         mDiagnosisPref.setChecked(mHdmiOptionsContentManager.getHdmiDiagnosisEnabled());
         mDiagnosisPref.setVisible(SettingsConstant.isDevelopmentSettingsEnabled(getContext()));
+
+        mHdmiRxDiagnosisPref = findPreference(HDMI_RX_DIAGNOSIS_KEY);
+        mHdmiRxDiagnosisPref.setOnPreferenceChangeListener(this);
+        mHdmiRxDiagnosisPref.setChecked(mHdmiOptionsContentManager.getHdmiRxDiagnosisEnabled());
+        mHdmiRxDiagnosisPref.setVisible(SettingsConstant.isDevelopmentSettingsEnabled(getContext()));
+
         /*
         final Preference PREF_HDMI_DEBUG = findPreference(PREF_HDMI_DEBUG_KEY);
         PREF_HDMI_DEBUG.setVisible(SettingsConstant.isDevelopmentSettingsEnabled(getContext()));
@@ -150,6 +158,8 @@ public class DisplayFragment extends SettingsPreferenceFragment implements Prefe
             mDisplayCapabilityManager.setQmsState((boolean) newValue);
         } else if (TextUtils.equals(preference.getKey(), PREF_HDMI_DIAGNOSIS_KEY)) {
             mHdmiOptionsContentManager.setHdmiDiagnosisEnabled((boolean) newValue);
+        } else if (TextUtils.equals(preference.getKey(), HDMI_RX_DIAGNOSIS_KEY)) {
+            mHdmiOptionsContentManager.setHdmiRxDiagnosisEnabled((boolean) newValue);
         }
         return true;
     }

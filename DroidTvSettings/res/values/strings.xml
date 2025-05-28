@@ -2848,6 +2848,7 @@
     <string name="hdmi_config_title">HDMI debug</string>
     <string name="hdmi_diagnosis_key">hdmi_diagnosis_key</string>
     <string name="hdmi_diagnosis_title">HDMI diagnosis</string>
+    <string name="hdmi_rx_diagnosis_title">HDMI RX diagnosis info</string>
     <string name="overscan_config_no_data_item_key">overscan_config_no_data_item_key</string>
     <string name="overscan_config_no_data_item_title">No data</string>
     <string name="overscan_config_over_scan_item_key">overscan_config_over_scan_item_key</string>

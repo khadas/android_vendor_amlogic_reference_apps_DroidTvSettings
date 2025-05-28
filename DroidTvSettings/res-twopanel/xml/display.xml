@@ -67,4 +67,8 @@
             android:key="hdmi_diagnosis_key"
             android:persistent="false"
             android:title="@string/hdmi_diagnosis_title"/>
+        <SwitchPreference
+            android:key="hdmi_rx_diagnosis_key"
+            android:persistent="true"
+            android:title="@string/hdmi_rx_diagnosis_title" />
 </PreferenceScreen>
