@@ -58,10 +58,12 @@ public class AudioOptionsManager {
     }
 
     public boolean isAudioSupportMs12System() {
-        boolean isSupportMs12 = mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_DAP)
-                                    != DroidAudioEffect.EFFECT_CONFIG_DAP_MS12_N;
+        boolean isSupportMs12 = mDroidAudioManager.getDroidAudioConfig(DroidAudioManager.DROID_AUDIO_CONFIG_ID_IS_SUPPORT_MS12)
+                                    == DroidAudioManager.DROID_AUDIO_CONFIG_ID_IS_SUPPORT_MS12;
         Log.d(TAG, "get prepareArgs existingName: " + isSupportMs12);
         return isSupportMs12;
+
+
     }
 
     public boolean isDolbyMATEnabled() {
