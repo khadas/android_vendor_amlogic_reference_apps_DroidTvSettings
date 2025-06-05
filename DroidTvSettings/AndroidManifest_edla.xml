@@ -338,28 +338,8 @@
             </intent-filter>
         </provider>
 
-        <activity
-             android:theme="@android:style/Theme.NoTitleBar"
-             android:name="com.droidlogic.tv.settings.sliceprovider.accessories.BluetoothActionActivity"
-             android:exported="false" />
-
-        <provider
-            android:authorities="com.google.android.tv.btservices.settings.sliceprovider"
-            android:name="com.droidlogic.tv.settings.sliceprovider.accessories.ConnectedDevicesSliceProvider"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
-                <category android:name="android.app.slice.category.SLICE"/>
-            </intent-filter>
-        </provider>
-
         <receiver
             android:name="com.droidlogic.tv.settings.sliceprovider.broadcastreceiver.HdrSliceBroadcastReceiver"
-            android:exported="false">
-        </receiver>
-
-        <receiver
-            android:name="com.droidlogic.tv.settings.sliceprovider.accessories.ConnectedDevicesSliceBroadcastReceiver"
             android:exported="false">
         </receiver>
 
