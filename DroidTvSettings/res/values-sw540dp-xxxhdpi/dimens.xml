@@ -30,8 +30,11 @@
     <dimen name="lb_preference_item_icon_margin_end">12dp</dimen>
     <dimen name="lb_preference_item_primary_text_margin_bottom">1.5dp</dimen>
 
-    <dimen name="lb_preference_item_text_space_top">10.5dp</dimen>
-    <dimen name="lb_preference_item_text_space_bottom">9.75dp</dimen>
+    <dimen name="lb_preference_item_text_space_top">9dp</dimen>
+    <dimen name="lb_preference_item_text_space_bottom">9dp</dimen>
 
     <dimen name="lb_settings_pane_width">270dp</dimen>
+    <dimen name="tp_preference_width">255dp</dimen>
+    <dimen name="tp_preference_min_height">45dp</dimen>
+    <dimen name="tp_preference_item_margin_bottom">9dp</dimen>
 </resources>
