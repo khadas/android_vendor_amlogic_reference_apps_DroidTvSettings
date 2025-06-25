@@ -203,10 +203,6 @@
              android:excludeFromRecents="true"
              android:label="@string/settings_app_name_gtv"
              android:exported="true">
-             <intent-filter>
-                 <action android:name="com.android.tv.action.VIEW_INPUTS" />
-                 <category android:name="android.intent.category.DEFAULT" />
-             </intent-filter>
         </activity>
         <activity
             android:name=".wifi.HotSpotActivity"

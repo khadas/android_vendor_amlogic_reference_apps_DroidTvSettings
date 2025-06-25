@@ -53,6 +53,7 @@ public class TvSourceActivity extends TvSettingsActivity {
             Intent intent =  new Intent();
             intent.setClassName(packageName, activityName);
             startActivity(intent);
+            finish();
         } catch (ActivityNotFoundException e) {
             Log.e(TAG, "start Activity Error not found: " + activityName);
             return;

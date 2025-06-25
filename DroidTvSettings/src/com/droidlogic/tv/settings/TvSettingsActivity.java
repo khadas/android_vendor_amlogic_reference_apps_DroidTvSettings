@@ -77,6 +77,7 @@ public abstract class TvSettingsActivity extends FragmentActivity {
     SharedPreferences mSharedPreferences;
 
     private boolean mReportedStartupLatency;
+    private boolean mReceiverRegistered = false;
 
     public Fragment getVisibleFragment() {
         FragmentManager fragmentManager = getSupportFragmentManager();
@@ -200,15 +201,21 @@ public abstract class TvSettingsActivity extends FragmentActivity {
         }
     };
     public void registerSomeReceivers() {
-        IntentFilter intentFilter = new IntentFilter();
-        intentFilter.addAction(INTENT_ACTION_FINISH_FRAGMENT);
-        intentFilter.addAction(STOP_MENU_TIME_COUNTING);
-        intentFilter.addAction(Intent.ACTION_CLOSE_SYSTEM_DIALOGS);
-        registerReceiver(mReceiver, intentFilter, Context.RECEIVER_NOT_EXPORTED);
+        if (!mReceiverRegistered) {
+            IntentFilter intentFilter = new IntentFilter();
+            intentFilter.addAction(INTENT_ACTION_FINISH_FRAGMENT);
+            intentFilter.addAction(STOP_MENU_TIME_COUNTING);
+            intentFilter.addAction(Intent.ACTION_CLOSE_SYSTEM_DIALOGS);
+            registerReceiver(mReceiver, intentFilter, Context.RECEIVER_NOT_EXPORTED);
+            mReceiverRegistered = true;
+        }
     }
 
     public void unregisterSomeReceivers() {
-        unregisterReceiver(mReceiver);
+        if (mReceiverRegistered) {
+            unregisterReceiver(mReceiver);
+            mReceiverRegistered = false;
+        }
     }
 
     @Override
