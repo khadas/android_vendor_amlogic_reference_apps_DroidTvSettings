@@ -31,6 +31,7 @@ import android.transition.Transition;
 import android.transition.TransitionManager;
 import android.util.Log;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.window.OnBackInvokedCallback;
@@ -182,6 +183,9 @@ public abstract class TvSettingsActivity extends FragmentActivity {
             if (mStartMode == MODE_LIVE_TV) {
                 startShowActivityTimer();
             }
+        }
+        if (mStartMode == MODE_LIVE_TV) {
+            hideNavKey();
         }
     }
 
@@ -456,4 +460,13 @@ public abstract class TvSettingsActivity extends FragmentActivity {
             sendBroadcast(intent);
         }
     };
+
+    private void hideNavKey() {
+        //for new api versions.
+        View decorView = getWindow().getDecorView();
+        int uiOptions = View.SYSTEM_UI_FLAG_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+        decorView.setSystemUiVisibility(uiOptions);
+    }
 }
