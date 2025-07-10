@@ -91,6 +91,7 @@
         <item>TV</item>
     </string-array>
 
+    <string name="main_fragment_slice_uri" translatable="false">*</string>
     <string name="channels_and_inputs_slice_uri" translatable="false"></string>
     <string name="cec_settings_slice_uri" translatable="false">content://com.google.android.tv.settings.displaysound.hdmi.sliceprovider/switch_cec</string>
     <string name="match_content_slice_uri" translatable="false">content://com.google.android.tv.settings.hdr.sliceprovider/match_content</string>
