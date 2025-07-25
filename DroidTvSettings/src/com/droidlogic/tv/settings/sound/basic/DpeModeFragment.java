@@ -1097,6 +1097,7 @@ public class DpeModeFragment extends SettingsPreferenceFragment implements Prefe
                     mSeekBarLimiterRatio.setVisible(true);
                     mSeekBarLimiterThreshold.setVisible(true);
                     mSeekBarLimiterPostGain.setVisible(true);
+                    updateLimiterParam(true);
                 } else {
                     mDroidAudioEffect.setDpeParam(DroidAudioEffect.DPE_CMD_LIMITER, DroidAudioEffect.EFFECT_CONFIG_OFF);
                     mSeekBarLimiterAttackTime.setVisible(false);
