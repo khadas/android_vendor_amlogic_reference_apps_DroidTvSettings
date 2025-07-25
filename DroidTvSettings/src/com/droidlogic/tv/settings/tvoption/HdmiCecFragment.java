@@ -16,6 +16,8 @@ import android.content.Context;
 import android.content.ContentResolver;
 import android.content.ComponentName;
 import android.hardware.hdmi.HdmiDeviceInfo;
+import android.media.tv.TvInputInfo;
+import android.media.tv.TvInputManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
@@ -81,6 +83,10 @@ public class HdmiCecFragment extends SettingsPreferenceFragment implements Prefe
     private static final int MSG_ENABLE_EARC_SWITCH = 2;
     private static final int MSG_ENABLE_ARC_EARC_SWITCH = 3;
     private static final int MSG_ENABLE_SONUDBAR_MODE_SWITCH = 4;
+
+    private static final int DEVICE_ID_SPDIF    = 15;
+    private static final int DEVICE_ID_AUX      = 17;
+    private static final int DEVICE_ID_ARC      = 18;
 
     private static final int TIME_DELAYED = 2000;//ms
 
@@ -469,6 +475,31 @@ public class HdmiCecFragment extends SettingsPreferenceFragment implements Prefe
                     if (mProgress != null && mProgress.isShowing() && mHdmiCecManager.isHdmiControlEnabled()) {
                         mProgress.dismiss();
                     }
+                    TvInputManager tvInputManager = getContext().getSystemService(TvInputManager.class);
+                    List<TvInputInfo> inputList = tvInputManager.getTvInputList();
+                    Set<String> hiddenIds =
+                            TvInputInfo.TvInputSettings.getHiddenTvInputIds(getContext(), 0);
+                    for (TvInputInfo inputInfo : inputList) {
+                        int index = inputInfo.getId().indexOf("HW");
+                        if (index != -1) {
+                            String address = inputInfo.getId().substring(index + 2);
+                            int deviceId;
+                            try {
+                                deviceId = Integer.parseInt(address);
+                            } catch (NumberFormatException e) {
+                                continue;
+                            }
+                            if (deviceId == DEVICE_ID_SPDIF || deviceId == DEVICE_ID_AUX || deviceId == DEVICE_ID_ARC) {
+                                if (mSoundbarModePref.isChecked() && hiddenIds.contains(inputInfo.getId())) {
+                                    hiddenIds.remove(inputInfo.getId());
+                                } else if (!mSoundbarModePref.isChecked() && !hiddenIds.contains(inputInfo.getId())) {
+                                    hiddenIds.add(inputInfo.getId());
+                                }
+                            }
+                        }
+                    }
+                    TvInputInfo.TvInputSettings.putHiddenTvInputs(getContext(), hiddenIds, 0);
+
                     if (mDroidAudioManager.isSoundBarModeEnabled() && !mHdmiCecManager.isHdmiControlEnabled()) {
                         mCecSwitchPref.setChecked(true);
                         sendMsgEnableCECSwitch();
