@@ -272,6 +272,11 @@
     <!-- Name of the E_AC3_JOC surround sound format that is displayed to the user
         [CHAR LIMIT=50] -->
     <string name="surround_sound_format_e_ac3_joc">Dolby Atmos with Dolby Digital Plus</string>
+    <!-- Title for DE Gain section [CHAR LIMIT=50]-->
+    <string name="ai_de_gain_off_summary">Off</string>
+    <string name="ai_de_gain_comfort_summary">Comfort: Increase dialog quality and clarity</string>
+    <string name="ai_de_gain_focus_summary">Focus: Ensure dialog louder and clear</string>
+    <string name="ai_de_gain_isolate_summary">Isolate: Enhance dialog and duck background</string>
 
     <!-- An informational message displayed in the surround sound settings, explaining to the
         user that the auto setting may sometimes cause issues. [CHAR LIMIT=135]-->

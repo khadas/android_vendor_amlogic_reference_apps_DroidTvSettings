@@ -374,27 +374,15 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         }
 
         //AI DE
-        final SwitchPreference aiDePref = (SwitchPreference)findPreference(KEY_AI_DE);
-        final SeekBarPreference aiDeGainPref = (SeekBarPreference)findPreference(KEY_AI_DE_GAIN);
-        aiDeGainPref.setAdjustable(true);
-        aiDeGainPref.setMin(-15);
-        aiDeGainPref.setMax(15);
+        final ListPreference aiDeGainPref = (ListPreference)findPreference(KEY_AI_DE_GAIN);
         aiDeGainPref.setOnPreferenceChangeListener(this);
-        aiDeGainPref.setSeekBarIncrement(1);
-        aiDeGainPref.setValue(mDroidAudioManager.getAiDeGain());
+        aiDeGainPref.setSummary("");
         if (mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_AI_DE) == 1) {
-            if (mDroidAudioManager.isAiDeEnabled()) {
-                aiDePref.setChecked(true);
-                aiDePref.setVisible(true);
-                aiDeGainPref.setVisible(true);
-                Log.i(TAG, "onCreatePreference: AIDE is Enabled!");
-            } else {
-                aiDePref.setChecked(false);
-                aiDeGainPref.setVisible(false);
-                Log.i(TAG, "onCreatePreference: AIDE is Disabled!");
-            }
+            int mode = mDroidAudioManager.getAiDeGain();
+            aiDeGainPref.setValueIndex(mode);
+            aiDeGainPref.setVisible(true);
+            Log.i(TAG, "onCreatePreference: AIDE is displayed!");
         } else {
-            aiDePref.setVisible(false);
             aiDeGainPref.setVisible(false);
             Log.i(TAG, "onCreatePreference: hide AIDE UI!");
         }
@@ -419,10 +407,8 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
-        if (TextUtils.equals(preference.getKey(), KEY_AI_DE_GAIN)) {
-            final int selection = Integer.parseInt(newValue.toString());
-            mDroidAudioManager.setAiDeGain(selection);
-        } else if (TextUtils.equals(preference.getKey(), KEY_SURROUND_PASSTHROUGH)) {
+        Log.i(TAG, "[onPreferenceChange] - preference.getKey() = " + preference.getKey() + ", newValue = " + newValue);
+        if (TextUtils.equals(preference.getKey(), KEY_SURROUND_PASSTHROUGH)) {
             final String selection = (String) newValue;
             switch (selection) {
                 case VAL_SURROUND_SOUND_AUTO:
@@ -551,6 +537,21 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             refreshLevelerOtt();
        }  else if (TextUtils.equals(preference.getKey(), KEY_DAP_2_4_LEVELER_AMOUNT)) {
             mDroidAudioManager.setSoundLevelerAmount((int)newValue);
+       } else if (TextUtils.equals(preference.getKey(), KEY_AI_DE_GAIN)) {
+            final int selection = Integer.parseInt(newValue.toString());
+            int mode = selection;
+            if (mode == DroidAudioManager.AI_DE_MODE_OFF) {
+                mDroidAudioManager.setAiDeGain(mode);
+                if (mDroidAudioManager.isAiDeEnabled()) {
+                    mDroidAudioManager.setAiDeEnabled(false);
+                }
+            } else {
+                if (!mDroidAudioManager.isAiDeEnabled()) {
+                    mDroidAudioManager.setAiDeEnabled(true);
+                }
+                mDroidAudioManager.setAiDeGain(mode);
+            }
+            Log.w(TAG, "Change AI DE Gain selection:" + selection + ", mode:" + mode);
        }
 
         return true;
@@ -564,17 +565,6 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             createUiDialog(AUDIO_ONLY_INT);
         } else if (key.equals(KEY_SPDIF_OUTPUT_SWITCH)) {
             mDroidAudioManager.setSoundSpdifEnabled(mSpdifSwitchPref.isChecked());
-        } else if (key.equals(KEY_AI_DE)) {
-            final SwitchPreference aiDePref = (SwitchPreference)findPreference(KEY_AI_DE);
-            final SeekBarPreference aiDeGainPref = (SeekBarPreference)findPreference(KEY_AI_DE_GAIN);
-            mDroidAudioManager.setAiDeEnabled(aiDePref.isChecked());
-            if (aiDePref.isChecked()) {
-                int gain = mDroidAudioManager.getAiDeGain();
-                aiDeGainPref.setValue(gain);
-                aiDeGainPref.setVisible(true);
-            } else {
-                aiDeGainPref.setVisible(false);
-            }
         }
         return super.onPreferenceTreeClick(preference);
     }

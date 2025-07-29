@@ -102,16 +102,13 @@
         android:title="@string/device_sound_dts_sound"
         android:dialogTitle="@string/device_sound_dts_drcscale"
         android:summary="%s" />
-    <SwitchPreference
-        android:key="key_ai_de"
-        android:persistent="false"
-        android:title="AI Dialog Enhancement"/>
-    <SeekBarPreference
+    <ListPreference
         android:key="key_ai_de_gain"
         android:persistent="false"
-        android:min="-15"
-        android:max="15"
-        android:title="DE Gain (dB)" />
+        android:entries="@array/ai_de_gain_entries"
+        android:entryValues="@array/ai_de_gain_entry_values"
+        android:title="AI Dialog Intelligence"
+        android:summary="%s" />
     <Preference
         android:key="key_audio_microphone"
         android:fragment="com.droidlogic.tv.settings.soundeffect.KaraMicManagerFragment"
