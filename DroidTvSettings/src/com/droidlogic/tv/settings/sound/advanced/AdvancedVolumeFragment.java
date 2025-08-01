@@ -248,6 +248,10 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
         if (!isSupportMs12AndPassthrough()) {
             removePassthroughFromFormatEntries(surroundPref);
         }
+        if (SettingsConstant.isSoundbarFeature() && mDroidAudioManager.isSoundBarModeEnabled()) {
+            surroundPref.setVisible(false);
+            Log.i(TAG, "hide Select formats setting UI in soundbar mode");
+        }
         // DroidLogic start
         /*
         String surroundPassthroughSetting = getSurroundPassthroughSetting(getContext());

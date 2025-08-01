@@ -244,11 +244,11 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
         mAdvanced_sound_settings_pref = (Preference)findPreference(KEY_ADVANCE_SOUND);
         // if SoundBarModeEnabled is true,hide some UI for SoundBarMode
         if (SettingsConstant.isSoundbarFeature() && mDroidAudioManager.isSoundBarModeEnabled()) {
-            logDebug(TAG, false, "SoundBarModeEnabled is true, hide some UI for SoundBarMode");
+            logDebug(TAG, false, "SoundBarModeEnabled is true, hide Output Device UI for SoundBarMode");
 
             final Preference audioOutputDevPref = (Preference)findPreference(KEY_AUDIO_DEVICES_ROUTING);
             audioOutputDevPref.setVisible(false);
-            mAdvanced_sound_settings_pref.setVisible(false);
+            //mAdvanced_sound_settings_pref.setVisible(false);
         }
 
         mNeedFreshUI = false;
