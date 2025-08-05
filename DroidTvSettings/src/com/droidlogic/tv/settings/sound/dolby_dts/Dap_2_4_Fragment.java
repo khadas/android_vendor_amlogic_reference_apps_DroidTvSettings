@@ -66,6 +66,7 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
     private int mSoundMode;
     private boolean mIsTv;
     private boolean mNeedFreshUI = false;
+    private boolean mIsNeedResetUserSettings = false;
 
     public static Dap_2_4_Fragment newInstance() {
         return new Dap_2_4_Fragment();
@@ -342,7 +343,6 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
-        boolean isNeedRefresh = false;
         switch (preference.getKey()) {
             case KEY_DAP_2_4_SURROUND_VIRTUALIZER_MODE:
                 final int mode = Integer.parseInt((String)newValue);
@@ -355,33 +355,28 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
                 } else if (mode == 2) {
                     mSuvPref.setSummary("AUTO");
                 }
-                isNeedRefresh = true;
                 break;
             case KEY_DAP_2_4_SURROUND_VIRTUALIZER_BOOST:
                 updateSoundModeOnUser();
                 mDroidAudioEffect.setDapParam(DroidAudioEffect.DAP_SUBCMD_2_4_SURROUND_VIRTUALIZER_BOOST, (int)newValue);
-                isNeedRefresh = true;
                 break;
             case KEY_AC4_OUTPUT_SWITCH:
                 final int selection_1 = Integer.parseInt((String)newValue);
                 updateSoundModeOnUser();
                 setDialogEnhancer(selection_1);
-                isNeedRefresh = true;
                 break;
             case KEY_DAP_2_4_LEVELER_SETTING:
                 final int setting = Integer.parseInt((String)newValue);
                 updateSoundModeOnUser();
                 mDroidAudioEffect.setDapParam(DroidAudioEffect.DAP_CMD_2_4_LEVELER, setting);
-                isNeedRefresh = true;
                 break;
             case KEY_DAP_2_4_LEVELER_AMOUNT:
                 updateSoundModeOnUser();
                 mDroidAudioEffect.setDapParam(DroidAudioEffect.DAP_SUBCMD_2_4_LEVELER_AMOUNT, (int)newValue);
-                isNeedRefresh = true;
                 break;
         }
 
-        if (isNeedRefresh) {
+        if (mIsNeedResetUserSettings) {
             refresh_params_on_mode_change();
         }
         return true;
@@ -391,7 +386,10 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
         mSoundMode = mDroidAudioEffect.getDapParam(DroidAudioEffect.DAP_CMD_2_4_PROFILE);
         if (mSoundMode != DroidAudioEffect.DAP_2_4_PROFILE_USER_SELECTABLE) {
             mDroidAudioEffect.setSoundMode(DroidAudioEffect.COMMON_SOUND_MODE_CUSTOM);
+            mIsNeedResetUserSettings = true;
             Log.d(TAG, "Change sound mode to CUSTOM! because user adjust Customized UI");
+        } else {
+             mIsNeedResetUserSettings = false;
         }
     }
 
