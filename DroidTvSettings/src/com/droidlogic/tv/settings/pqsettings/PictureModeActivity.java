@@ -52,6 +52,7 @@ public class PictureModeActivity extends TvSettingsActivity {
             Log.e(TAG, "start Activity Error not found: " + activityName);
             return;
         }
+        finish();
     }
 
 }
