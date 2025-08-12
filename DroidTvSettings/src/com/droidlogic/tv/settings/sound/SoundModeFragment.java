@@ -333,7 +333,7 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
 
     private int getOnAudioEffectsCount() {
         int count = 0;
-        for (int id = DroidAudioEffect.EFFECT_CONFIG_HPEQ; id <= DroidAudioEffect.EFFECT_CONFIG_VIRTUALX; id++) {
+        for (int id = DroidAudioEffect.EFFECT_CONFIG_HPEQ; id <= DroidAudioEffect.EFFECT_CONFIG_DBX; id++) {
             if (mDroidAudioEffect.isAudioEffectEnabled(id)) {
                 count++;
             }

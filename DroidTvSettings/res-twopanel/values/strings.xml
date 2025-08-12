@@ -2238,6 +2238,7 @@
     <string name="title_auto_sound_mode">Auto Sound Mode</string>
     <string name="tv_sound_mode">Sound Mode</string>
     <string name="tv_sound_processing">Sound Processing</string>
+    <string name="tv_sound_effect_dbx"> DBX Setting</string>
     <string name="tv_title_equalizer_effect"> Equalizer Control</string>
     <string name="tv_audio_effect_band1">Band 1:</string>
     <string name="tv_audio_effect_band2">Band 2:</string>
@@ -2360,6 +2361,13 @@
     <string name="title_dpe_limiter_ratio">Limiter Ratio</string>
     <string name="title_dpe_limiter_threshold">Limiter Threshold</string>
     <string name="title_dpe_limiter_postgain">Limiter Post Gain</string>
+
+    <!-- DBX settings title-->
+    <string name="tv_dbx_effect">DBX Settings</string>
+    <string name="tv_dbx_soundmode">SoundMode</string>
+    <string name="tv_dbx_sonic">TotalSonic</string>
+    <string name="tv_dbx_volume">TotalVolume</string>
+    <string name="tv_dbx_surround">TotalSurround</string>
 
     <!-- debug audio UI title-->
     <string name="title_quick_setting">Quick Setting</string>

@@ -72,5 +72,9 @@
             android:fragment="com.droidlogic.tv.settings.soundeffect.BalanceSeekBarFragment"
             android:key="balance_effect_settings"
             android:title="@string/tv_balance_effect" />
+        <Preference
+            android:fragment="com.droidlogic.tv.settings.soundeffect.DbxSettingFragment"
+            android:key="dbx_effect_settings"
+            android:title="@string/tv_sound_effect_dbx" />
     </PreferenceCategory>
 </PreferenceScreen>

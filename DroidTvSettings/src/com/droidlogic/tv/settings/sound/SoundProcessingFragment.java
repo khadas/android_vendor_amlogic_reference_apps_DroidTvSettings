@@ -80,6 +80,7 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
     private static final String KEY_DPE                                     = "key_dpe_audio_effect";
     private static final String KEY_DUAL_EFFECTS_CATEGORY                   = "key_dolby_dts_effects_category";
     private static final String KEY_BASIC_EFFECTS_CATEGORY                  = "key_basic_effects_category";
+    private static final String KEY_DBX_SETTING                             = "dbx_effect_settings";
 
     private TwoStatePreference mDualEffectProcessing;
     private ListPreference mDualEffectPref;
@@ -322,6 +323,13 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
             balance.setSummary(getShowString(R.string.tv_balance_effect, mDroidAudioEffect.getBalance()));
         } else {
             balance.setVisible(false);
+        }
+
+        final Preference dbx = (Preference) findPreference(KEY_DBX_SETTING);
+        if (mDroidAudioEffect.isAudioEffectEnabled(DroidAudioEffect.EFFECT_ID_DBX)) {
+            dbx.setVisible(true);
+        } else {
+            dbx.setVisible(false);
         }
 
         if (onBasicEffectsCount == 0) {
