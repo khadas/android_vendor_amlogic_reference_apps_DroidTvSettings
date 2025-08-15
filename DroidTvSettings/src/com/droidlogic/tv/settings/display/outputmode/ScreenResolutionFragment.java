@@ -45,6 +45,7 @@ public class ScreenResolutionFragment extends SettingsPreferenceFragment impleme
     private static final String TAG = "ScreenResolutionFragment";
     private static final String KEY_COLOR_FORMAT = "color_format_key";
     private static final String KEY_DISPLAYMODE = "displaymode_setting";
+    private static final String KEY_DISPLAY_MODE_EXTERNAL = "display_mode_external_setting";
     private static final String KEY_BEST_RESOLUTION = "best_resolution";
     private static final String KEY_BEST_DOLBYVISION = "best_dolbyvision";
     private static final String KEY_DOLBYVISION = "dolby_vision";
@@ -56,6 +57,7 @@ public class ScreenResolutionFragment extends SettingsPreferenceFragment impleme
     private Preference mBestResolutionPref;
     private Preference mBestDolbyVisionPref;
     private Preference mDisplayModePref;
+    private Preference mDisplayModeExternalPref;
     private Preference mColorFormat;
     private Preference mDolbyVisionPref;
     private Preference mHdrPriorityPref;
@@ -137,6 +139,7 @@ public class ScreenResolutionFragment extends SettingsPreferenceFragment impleme
         mBestResolutionPref.setOnPreferenceChangeListener(this);
         mBestDolbyVisionPref.setOnPreferenceChangeListener(this);
         mDisplayModePref = findPreference(KEY_DISPLAYMODE);
+        mDisplayModeExternalPref = findPreference(KEY_DISPLAY_MODE_EXTERNAL);
         mColorFormat = findPreference(KEY_COLOR_FORMAT);
         mDolbyVisionPref = findPreference(KEY_DOLBYVISION);
         mHdrPriorityPref = findPreference(KEY_HDR_PRIORITY);
@@ -288,6 +291,10 @@ public class ScreenResolutionFragment extends SettingsPreferenceFragment impleme
         }
         if (mDisplayCapabilityManager.getSystemPreferredDisplayMode()) {
             removeResolutionPreference();
+        }
+
+        if (!DroidUtils.hasBdsUiMode()) {
+            getPreferenceScreen().removePreference(mDisplayModeExternalPref);
         }
 
         // The Preference hides the HDR priority and HDR policy when the

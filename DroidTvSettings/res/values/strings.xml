@@ -2055,6 +2055,8 @@
     <string name="dtvkit_pip">Enable DTVKit PIP Feature</string>
     <string name="device_outputmode">Screen resolution</string>
     <string name="device_displaymode">Display Mode</string>
+    <string name="display_mode_external_setting_title">External display resolution</string>
+    <string name="display_mode_external_display_device_title">Display device</string>
     <string name="device_display_mode_title">Resolution</string>
     <string name="device_display_0_title">Display 0</string>
     <string name="device_display_1_title">Display 1</string>
