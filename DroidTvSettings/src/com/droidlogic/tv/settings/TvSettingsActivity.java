@@ -100,7 +100,7 @@ public abstract class TvSettingsActivity extends FragmentActivity {
         getWindow().addSystemFlags(SYSTEM_FLAG_HIDE_NON_SYSTEM_OVERLAY_WINDOWS);
 
         getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
-                OnBackInvokedDispatcher.PRIORITY_OVERLAY, () -> {
+                OnBackInvokedDispatcher.PRIORITY_DEFAULT, () -> {
                     FragmentManager fm = getSupportFragmentManager();
                     Fragment current = getVisibleFragment();
 
@@ -112,10 +112,10 @@ public abstract class TvSettingsActivity extends FragmentActivity {
                             + ", childBackStack=" + childBackStack);
 
                     if (current != null && current.getChildFragmentManager().getBackStackEntryCount() > 0) {
-                        current.getChildFragmentManager().popBackStack(); // Handle nested fragment fallbacks
+                        current.getChildFragmentManager().popBackStackImmediate(); // Handle nested fragment fallbacks
                         Log.i(TAG, "registerOnBackInvokedCallback pop child backstack");
                     } else if (fm.getBackStackEntryCount() > 0) {
-                        fm.popBackStack(); // Handles fragment fallbacks for activities
+                        fm.popBackStackImmediate(); // Handles fragment fallbacks for activities
                         Log.i(TAG, "registerOnBackInvokedCallback pop activity backstack");
                     } else {
                         Log.i(TAG, "registerOnBackInvokedCallback finish");
