@@ -31,7 +31,7 @@ public interface ScrollAdapterCustomSize extends ScrollAdapter {
      * 100pixels of unfocused one.  ScrollAdapterView will assign more or less
      * space to the focused item and animate the growing/shrinking.<p>
      * NOTE: {@link ScrollAdapterView} does not actually scale the View or change
-     * it's width or height,  the view itself is responsible doing the scale in
+     * its width or height,  the view itself is responsible doing the scale in
      * {@link ScrollAdapterTransform} or {@link ScrollAdapterView.OnScrollListener}
      */
     int getSelectItemSize(int adapterIndex, View view);

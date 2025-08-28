@@ -145,7 +145,7 @@ public class DisplayFragment extends SettingsPreferenceFragment implements Prefe
             if (allmmode == 0) {
                 /* set allmmode to 0 is not really disable the allm mode
                    the VSIF still contain the allm mode info (0), and it still
-                   will conflit with Dolby Vision.
+                   will conflict with Dolby Vision.
                    so amlogic add a new value -1 to readily disable disable allm
                    mode, not only driver info, but also VSIF info
                 */

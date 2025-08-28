@@ -87,7 +87,9 @@ public abstract class BaseSettingsFragment extends LeanbackSettingsFragmentCompa
         return false;
     }
 
-    /** Navigate back to the previous fragment **/
+    /**
+     * Navigate back to the previous fragment
+     */
     public void navigateBack() {
         FragmentManager fragmentManager = getChildFragmentManager();
         if (fragmentManager.getBackStackEntryCount() > 0) {

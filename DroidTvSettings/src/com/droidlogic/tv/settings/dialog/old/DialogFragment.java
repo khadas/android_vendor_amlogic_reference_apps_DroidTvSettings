@@ -128,7 +128,7 @@ public class DialogFragment extends Fragment implements ActionAdapter.Listener, 
 
     /**
      * Capable of returning {@link Activity} prior to this Fragment being
-     * attached to it's parent Activity.  Useful for getting the parent
+     * attached to its parent Activity.  Useful for getting the parent
      * Activity prior to {@link #onAttach(Activity)} being called.
      * @return parent {@link Activity}
      */

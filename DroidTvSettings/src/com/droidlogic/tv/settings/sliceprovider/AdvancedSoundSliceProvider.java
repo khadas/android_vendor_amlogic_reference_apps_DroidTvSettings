@@ -232,7 +232,7 @@ public class AdvancedSoundSliceProvider extends MediaSliceProvider {
                 .setEnabled(isManualMode)
                 .addSwitch(
                     generateEnableUnsupportedSoundDialogPendingIntent(
-                        MediaSliceConstants.SHOW_UNSUPPORTED_FORMAT_CHNAGE_WARNING),
+                        MediaSliceConstants.SHOW_UNSUPPORTED_FORMAT_CHANGE_WARNING),
                     allSoundFormatStatuses.get(formatId)));
       }
     }

@@ -42,10 +42,10 @@ public class MediaSliceConstants {
   public static final String ACTION_HDMI_DIAGNOSIS_ENABLED =
           "android.setting.intent.action.ACTION_HDMI_DIAGNOSIS_ENABLED";
 
-  public static final String SHOW_RESOLUTION_CHNAGE_WARNING =
-      "com.google.android.chromecast.chromecastservice.sliceprovider.SHOW_RESOLUTION_CHNAGE_WARNING";
-  public static final String SHOW_UNSUPPORTED_FORMAT_CHNAGE_WARNING =
-      "com.google.android.chromecast.chromecastservice.sliceprovider.SHOW_UNSUPPORTED_FORMAT_CHNAGE_WARNING";
+  public static final String SHOW_RESOLUTION_CHANGE_WARNING =
+      "com.google.android.chromecast.chromecastservice.sliceprovider.SHOW_RESOLUTION_CHANGE_WARNING";
+  public static final String SHOW_UNSUPPORTED_FORMAT_CHANGE_WARNING =
+      "com.google.android.chromecast.chromecastservice.sliceprovider.SHOW_UNSUPPORTED_FORMAT_CHANGE_WARNING";
 
   public static final String SHOW_AUDIO_AV_SYNC_TUNING_WARNING =
           "com.google.android.chromecast.chromecastservice.sliceprovider.SHOW_AUDIO_AV_SYNC_TUNING_WARNING";

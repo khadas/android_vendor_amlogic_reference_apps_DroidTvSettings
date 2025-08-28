@@ -65,7 +65,7 @@ public class SoundParameterSettingManager {
     public static final int DEBUG_AUDIO_UI_ON                   = 1;
     public static final int DEBUG_AUDIO_UI_OFF                  = 0;
 
-    public static final String DB_ID_DOLBY_DRC_DEBUG            = "db_id_dobly_drc_debug";
+    public static final String DB_ID_DOLBY_DRC_DEBUG            = "db_id_dolby_drc_debug";
     public static final String DB_ID_DTS_DRC_DEBUG              = "db_id_dts_drc_debug";
     public static final String DB_ID_FORCE_DDP_DEBUG            = "db_id_force_ddp_debug";
     public static final String DB_ID_AUDIO_LATENCY_DEBUG        = "db_id_audio_latency_debug";

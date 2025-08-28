@@ -180,7 +180,7 @@ public class ScrollController {
          * 4.  size of expanded view of "transition to"<p>
          * Among the four parts: 2,3,4 are after scroll position.<p>
          * 3,4 are included in mExpandedSize when {@link #mSelectedTakesMoreSpace} is true<p>
-         * */
+         */
         private int mExpandedSize;
         /** extra space used before the scroll position */
         private int mExtraSpaceLow;

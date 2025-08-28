@@ -240,7 +240,7 @@
                 android:exported="true"
                 android:theme="@style/DialogActivityTranslucentTheme">
             <intent-filter>
-                <action android:name="com.droidlogic.tv.settings.sliceprovider.SHOW_RESOLUTION_CHNAGE_WARNING"/>
+                <action android:name="com.droidlogic.tv.settings.sliceprovider.SHOW_RESOLUTION_CHANGE_WARNING"/>
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
         </activity>
@@ -252,7 +252,7 @@
                 android:exported="false"
                 android:theme="@style/DialogActivityTranslucentTheme">
             <intent-filter>
-                <action android:name="com.droidlogic.googletv.settings.sliceprovider.SHOW_UNSUPPORTED_FORMAT_CHNAGE_WARNING"/>
+                <action android:name="com.droidlogic.googletv.settings.sliceprovider.SHOW_UNSUPPORTED_FORMAT_CHANGE_WARNING"/>
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
         </activity>

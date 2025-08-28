@@ -261,11 +261,11 @@ public class ActionAdapter extends BaseAdapter implements ScrollAdapter,
         boolean hasFocus = (mainPosition == 0.0);
         if (hasFocus) {
             if (view != null) {
-                changeFocus(view, true /* hasFocus */, true /* shouldAniamte */);
+                changeFocus(view, true /* hasFocus */, true /* shouldAnimate */);
                 mSelectedView = view;
             }
         } else if (mSelectedView != null) {
-            changeFocus(mSelectedView, false /* hasFocus */, true /* shouldAniamte */);
+            changeFocus(mSelectedView, false /* hasFocus */, true /* shouldAnimate */);
             mSelectedView = null;
         }
     }

@@ -68,7 +68,7 @@ public abstract class PinDialogFragment extends SafeDismissDialogFragment
 
     /**
      * PIN code dialog for unlock content.
-     * Only difference between {@code PIN_DIALOG_TYPE_UNLOCK_CHANNEL} is it's title.
+     * Only difference between {@code PIN_DIALOG_TYPE_UNLOCK_CHANNEL} is its title.
      */
     public static final int PIN_DIALOG_TYPE_UNLOCK_PROGRAM = 1;
 

@@ -240,7 +240,7 @@ public class HdrSliceProvider extends MediaSliceProvider {
                             .addRadioButton(
                                     generatePendingIntent(
                                             getContext(),
-                                            MediaSliceConstants.SHOW_RESOLUTION_CHNAGE_WARNING,
+                                            MediaSliceConstants.SHOW_RESOLUTION_CHANGE_WARNING,
                                             AdjustResolutionDialogActivity.class),
                                     currentMode.equals(hdmiModes[i]),
                                     getContext().getString(R.string.hdr_resolution_radio_group_name)));

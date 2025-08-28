@@ -26,7 +26,7 @@ import java.util.List;
 
 /**
  * A replacement of BufferedInputStream (no multiple thread): <p>
- * - use list of byte array (chunks) instead of keep growing a single byte array (more efficent)
+ * - use list of byte array (chunks) instead of keep growing a single byte array (more efficient)
  *   <br>
  * - support overriding the markLimit passed in mark() call (The value that BitmapFactory
  *   uses 1024 is too small for detecting bitmap bounds and reset()) <br>

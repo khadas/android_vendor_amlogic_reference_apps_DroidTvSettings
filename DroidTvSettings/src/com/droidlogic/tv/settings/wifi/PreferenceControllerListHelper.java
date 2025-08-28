@@ -90,7 +90,7 @@ public class PreferenceControllerListHelper {
      * doesn't exist in filter.
      *
      * @param filter The filter. This list will be unchanged.
-     * @param input  This list will be filtered into a sublist and element is kept
+     * @param input  This list will be filtered into a sub-list and element is kept
      *               IFF the controller key is not used by anything from {@param filter}.
      */
     @NonNull
