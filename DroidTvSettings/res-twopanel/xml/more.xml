@@ -40,6 +40,11 @@
         android:key="key_sound_effects"
         android:title="@string/device_sound" />
     <Preference
+        android:fragment="com.droidlogic.tv.settings.sound.mpeg.MpegSystemFragment"
+        android:icon="@drawable/ic_mpeg_system"
+        android:key="key_mpeg_system"
+        android:title="@string/mpeg_system_title" />
+    <Preference
         android:fragment="com.droidlogic.tv.settings.wifi.HotSpotFragment"
         android:icon="@drawable/ic_network"
         android:key="wifi_hotspot"

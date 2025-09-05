@@ -109,6 +109,34 @@
                 <action android:name="android.intent.action.MAIN" />
               </intent-filter>
         </activity>
+        <activity
+                android:name=".sound.mpeg.MpegSystemActivity"
+                android:theme="@style/TvSettingsActivityTheme"
+                android:configChanges="keyboard|keyboardHidden|navigation"
+                android:excludeFromRecents="true"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.setting.intent.action.MPEG_SYSTEM_SETTING"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+                android:name=".sound.mpeg.MpegViewActivity"
+                android:theme="@style/TvSettingsActivityTheme"
+                android:configChanges="keyboard|keyboardHidden|navigation"
+                android:excludeFromRecents="true"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.setting.intent.action.MPEG_VIEW_SETTING"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+                android:name=".sound.mpeg.ResetAllActivity"
+                android:configChanges="keyboard|keyboardHidden|navigation"
+                android:excludeFromRecents="true"
+                android:theme="@style/TvSettingsActivityTheme"
+                android:exported="true" />
         <activity android:configChanges="keyboard|keyboardHidden|navigation"
              android:excludeFromRecents="true"
              android:exported="true"

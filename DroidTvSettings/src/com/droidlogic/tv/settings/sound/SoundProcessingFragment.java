@@ -397,9 +397,9 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
             entryValueList.remove(entryValue[DroidAudioEffect.DUAL_EFFECT_MODE_AUTO]);
             entryValueList.remove(entryValue[DroidAudioEffect.DUAL_EFFECT_MODE_DTS]);
             isDualEffectVisible = false;
-            mDualEffectPref.setTitle("Dolby Audio Processing");
+            mDualEffectPref.setTitle("Dolby Audio Processing");//mode
             //Only DTS sound on, Using DualEffectProcessing UI to replace DualEffect UI
-            mDualEffectProcessing.setTitle("Dolby Audio Processing");
+            mDualEffectProcessing.setTitle("Dolby Audio Processing");//switch
             mVirtualxPref.setVisible(false);
             mDualEffectProcessing.setVisible(true);
             mDualEffectPref.setVisible(isDualEffectVisible);

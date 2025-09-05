@@ -23,6 +23,11 @@
         android:title="@string/title_key_quick_setting_audio"
         android:fragment="com.droidlogic.tv.settings.soundeffect.SoundModeFragment"/>
     <Preference
+        android:fragment="com.droidlogic.tv.settings.sound.mpeg.MpegSystemFragment"
+        android:icon="@drawable/ic_mpeg_system"
+        android:key="key_mpeg_system"
+        android:title="@string/mpeg_system_title" />
+    <Preference
         android:icon="@drawable/ic_settings_display"
         android:key="key_quick_setting_picture_mode"
         android:title="@string/title_key_quick_setting_picture_mode"/>

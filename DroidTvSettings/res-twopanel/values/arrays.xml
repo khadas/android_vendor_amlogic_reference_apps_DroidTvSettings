@@ -1057,6 +1057,110 @@
         <item>7</item>
     </string-array>
 
+    <!--mpeg array-->
+    <string-array name="mpeg_system_audio_language_entries">
+        <item>English</item>
+        <item>German</item>
+        <item>French</item>
+        <item>Norwegian</item>
+        <item>Chinese</item>
+        <item>Spanish</item>
+        <item>Italian</item>
+        <item>Korean</item>
+        <item>Russian</item>
+        <item>Japanese</item>
+        <item>Swedish</item>
+        <item>Portuguese</item>
+    </string-array>
+    <string-array name="mpeg_system_audio_language_entry_values" translatable="false">
+        <item>eng</item>
+        <item>ger</item>
+        <item>fre</item>
+        <item>nor</item>
+        <item>chi</item>
+        <item>spa</item>
+        <item>ita</item>
+        <item>kor</item>
+        <item>rus</item>
+        <item>jpn</item>
+        <item>swe</item>
+        <item>por</item>
+    </string-array>
+
+    <string-array name="mpeg_system_label_language_entries">
+        <item>English</item>
+        <item>German</item>
+        <item>Italian</item>
+        <item>Spanish</item>
+        <item>Chinese</item>
+        <item>Korean</item>
+        <item>Japanese</item>
+        <item>French</item>
+        <item>Portuguese</item>
+    </string-array>
+    <string-array name="mpeg_system_label_language_entry_values" translatable="false">
+        <item>eng</item>
+        <item>ger</item>
+        <item>ita</item>
+        <item>spa</item>
+        <item>chi</item>
+        <item>kor</item>
+        <item>jpn</item>
+        <item>fre</item>
+        <item>por</item>
+    </string-array>
+
+    <string-array name="mpeg_system_accessibility_mode_entries">
+        <item>None</item>
+        <item>Visual impaired</item>
+        <item>Light hearing impaired</item>
+        <item>Heavy hearing impaired</item>
+        <item>Visual and hearing impaired</item>
+    </string-array>
+    <string-array name="mpeg_system_accessibility_mode_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+
+    <string-array name="mpeg_system_target_device_entries">
+        <item>AVR</item>
+        <item>TV</item>
+        <item>Mobile</item>
+        <item>Decoder default</item>
+    </string-array>
+    <string-array name="mpeg_system_target_device_entry_values" translatable="false">
+        <item>-31.0</item>
+        <item>-24.0</item>
+        <item>-16.0</item>
+        <item>-128.0</item>
+    </string-array>
+
+    <string-array name="mpeg_system_drc_mode_entries">
+        <item>Default</item>
+        <item>Off</item>
+        <item>None</item>
+        <item>Late night</item>
+        <item>Noisy environment</item>
+        <item>Limited playback range</item>
+        <item>Low playback level</item>
+        <item>Dialog enhancement</item>
+        <item>General compression</item>
+    </string-array>
+    <string-array name="mpeg_system_drc_mode_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+    </string-array>
+
     <string-array name="tv_dtv_type_entries">
         <item>DTMB</item>
         <item>DVB-C</item>
