@@ -806,6 +806,7 @@ public class DpeModeFragment extends SettingsPreferenceFragment implements Prefe
     // limiter param
     private void updateLimiterParam(boolean param) {
         boolean enable = param;
+        int value = 0;
         mSeekBarLimiterAttackTime.setVisible(enable);
         mSeekBarLimiterReleaseTime.setVisible(enable);
         mSeekBarLimiterRatio.setVisible(enable);
@@ -824,11 +825,29 @@ public class DpeModeFragment extends SettingsPreferenceFragment implements Prefe
         mSeekBarLimiterThreshold.setTitle(enable ? getShowString(R.string.title_dpe_limiter_threshold) : "");
         mSeekBarLimiterPostGain.setTitle(enable ? getShowString(R.string.title_dpe_limiter_postgain) : "");
 
-        mSeekBarLimiterAttackTime.setValue(mDroidAudioEffect.getDpeParam(DroidAudioEffect.DPE_SUBCMD_LIMITER_ATTACKTIME));
-        mSeekBarLimiterReleaseTime.setValue(mDroidAudioEffect.getDpeParam(DroidAudioEffect.DPE_SUBCMD_LIMITER_RELEASETIME));
-        mSeekBarLimiterRatio.setValue(mDroidAudioEffect.getDpeParam(DroidAudioEffect.DPE_SUBCMD_LIMITER_RATIO));
-        mSeekBarLimiterThreshold.setValue(mDroidAudioEffect.getDpeParam(DroidAudioEffect.DPE_SUBCMD_LIMITER_THRESHOLD));
-        mSeekBarLimiterPostGain.setValue(mDroidAudioEffect.getDpeParam(DroidAudioEffect.DPE_SUBCMD_LIMITER_POSTGAIN));
+        value = mDroidAudioEffect.getDpeParam(DroidAudioEffect.DPE_SUBCMD_LIMITER_ATTACKTIME);
+        mSeekBarLimiterAttackTime.setValue(value);
+        mDroidAudioEffect.setDpeParam(DroidAudioEffect.DPE_SUBCMD_LIMITER_ATTACKTIME, value);
+
+        value = mDroidAudioEffect.getDpeParam(DroidAudioEffect.DPE_SUBCMD_LIMITER_RELEASETIME);
+        mSeekBarLimiterReleaseTime.setValue(value);
+        mDroidAudioEffect.setDpeParam(DroidAudioEffect.DPE_SUBCMD_LIMITER_RELEASETIME, value);
+
+        value = mDroidAudioEffect.getDpeParam(DroidAudioEffect.DPE_SUBCMD_LIMITER_RATIO);
+        mSeekBarLimiterRatio.setValue(value);
+        mDroidAudioEffect.setDpeParam(DroidAudioEffect.DPE_SUBCMD_LIMITER_RATIO, value);
+
+        value = mDroidAudioEffect.getDpeParam(DroidAudioEffect.DPE_SUBCMD_LIMITER_THRESHOLD);
+        mSeekBarLimiterThreshold.setValue(value);
+        mDroidAudioEffect.setDpeParam(DroidAudioEffect.DPE_SUBCMD_LIMITER_THRESHOLD, value);
+
+        value = mDroidAudioEffect.getDpeParam(DroidAudioEffect.DPE_SUBCMD_LIMITER_POSTGAIN);
+        mSeekBarLimiterPostGain.setValue(value);
+        mDroidAudioEffect.setDpeParam(DroidAudioEffect.DPE_SUBCMD_LIMITER_POSTGAIN, value);
+
+        value = mDroidAudioEffect.getDpeParam(DroidAudioEffect.DPE_CMD_INPUTGAIN);
+        mInputgainPref.setValue(value);
+        mDroidAudioEffect.setDpeParam(DroidAudioEffect.DPE_CMD_INPUTGAIN, value);
     }
 
 
