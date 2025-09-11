@@ -46,6 +46,7 @@ import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.media.AudioFormat;
 import android.media.AudioDeviceCallback;
+import android.util.Log;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -98,6 +99,38 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
     private static final int UI_LOAD_TIMEOUT = 50;//100ms
     private static final int LOAD_UI = 0;
     private static final int AUDIO_ONLY_INT = 0;
+    private static final int MSG_UNMUTE_AUDIO = 1001;
+    private static final int MSG_SET_EFFECT_MODE = 1002;
+    private boolean mIsMutedByUs = false;
+    private int mEffectModeSelection = 0;
+
+    private final Runnable mUnmuteRunnable = new Runnable() {
+        @Override
+        public void run() {
+            unMuteAudio();
+        }
+    };
+
+    private void muteAudio() {
+        Log.d(TAG, "muteAudio");
+        AudioManager mAudioManager = (AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
+        if (mAudioManager != null) {
+            boolean isCurMuted = mAudioManager.isStreamMute(AudioManager.STREAM_MUSIC);
+            if (!isCurMuted) {
+                mAudioManager.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_MUTE, 0);
+                mIsMutedByUs = true;
+            }
+        }
+    }
+
+    private void unMuteAudio() {
+        Log.d(TAG, "unmuteAudio");
+        AudioManager mAudioManager = (AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
+        if (mAudioManager != null && mIsMutedByUs) {
+            mAudioManager.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_UNMUTE, 0);
+            mIsMutedByUs = false;
+        }
+    }
 
     Handler myHandler = new Handler() {
         public void handleMessage(Message msg) {
@@ -109,6 +142,15 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
                     } else {
                         myHandler.removeCallbacksAndMessages(null);
                     }
+                    break;
+                case MSG_SET_EFFECT_MODE:
+                    int selection = msg.arg1;
+                    mDroidAudioEffect.setDualEffectMode(selection);
+                    refreshDualEffectPref();
+                    myHandler.sendEmptyMessageDelayed(MSG_UNMUTE_AUDIO, 100);
+                    break;
+                case MSG_UNMUTE_AUDIO:
+                    unMuteAudio();
                     break;
                 default:
                     break;
@@ -136,6 +178,7 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
     public void onCreate(Bundle savedInstanceState) {
         init();
         super.onCreate(savedInstanceState);
+        mAudioManager = (AudioManager) getActivity().getSystemService(Context.AUDIO_SERVICE);
     }
 
     @Override
@@ -192,10 +235,16 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
         logDebug(TAG, false, "[onPreferenceChange] preference.getKey() = " + preference.getKey()
                 + ", newValue = " + newValue);
         final int selection = Integer.parseInt((String)newValue);
+        if (selection == mEffectModeSelection) return true;
         if (TextUtils.equals(preference.getKey(), KEY_DUAL_EFFECT)) {
-            mDroidAudioEffect.setDualEffectMode(selection);
-            refreshDualEffectPref();
+            myHandler.removeMessages(MSG_SET_EFFECT_MODE);
+            myHandler.removeMessages(MSG_UNMUTE_AUDIO);
+            muteAudio();
+            Message msg = myHandler.obtainMessage(MSG_SET_EFFECT_MODE);
+            msg.arg1 = selection;
+            myHandler.sendMessageDelayed(msg, 50);
         }
+        mEffectModeSelection = selection;
         return true;
     }
 
@@ -310,9 +359,8 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
         }  else {
             newMode = DroidAudioEffect.DUAL_EFFECT_MODE_OFF;
         }
-
         mDroidAudioEffect.setDualEffectMode(newMode);
-
+        mEffectModeSelection = newMode;
         logDebug(TAG, true,"checkDualEffectProcessing() newMode: " + newMode + " oldMode:" + curMode);
     }
 
