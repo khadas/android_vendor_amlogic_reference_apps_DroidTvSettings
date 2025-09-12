@@ -16,19 +16,14 @@
 
 package com.droidlogic.tv.settings.wifi;
 
-import android.app.AlertDialog;
 import android.content.Context;
-import androidx.annotation.VisibleForTesting;
-import androidx.preference.PreferenceViewHolder;
-import android.text.Editable;
 import android.text.InputType;
-import android.text.TextUtils;
-import android.text.TextWatcher;
 import android.util.AttributeSet;
 import android.util.Log;
-import android.view.View;
-import android.widget.EditText;
 import android.widget.TextView;
+
+import androidx.annotation.VisibleForTesting;
+import androidx.preference.PreferenceViewHolder;
 
 import com.android.settingslib.CustomEditTextPreference;
 
@@ -36,102 +31,39 @@ import com.android.settingslib.CustomEditTextPreference;
  * {@code EditTextPreference} that supports input validation.
  */
 public class ValidatedEditTextPreference extends CustomEditTextPreference {
+    private static final String TAG = "ValidatedEditTextPref";
 
     public interface Validator {
         boolean isTextValid(String value);
     }
 
-    private final EditTextWatcher mTextWatcher = new EditTextWatcher();
     private Validator mValidator;
     private boolean mIsPassword;
     private boolean mIsSummaryPassword;
 
-    public ValidatedEditTextPreference(Context context, AttributeSet attrs,
-            int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
+    public ValidatedEditTextPreference(Context ctx, AttributeSet attrs) {
+        super(ctx, attrs);
     }
 
-    public ValidatedEditTextPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-    }
+    public void setValidator(Validator v) { mValidator = v; }
+    public Validator getValidator() { return mValidator; }
 
-    public ValidatedEditTextPreference(Context context, AttributeSet attrs) {
-        super(context, attrs);
-    }
+    public void setIsPassword(boolean b) { mIsPassword = b; }
+    public boolean isPassword() { return mIsPassword; }
 
-    public ValidatedEditTextPreference(Context context) {
-        super(context);
-    }
-
-    @Override
-    protected void onBindDialogView(View view) {
-        super.onBindDialogView(view);
-        final EditText editText = view.findViewById(android.R.id.edit);
-        if (editText != null && !TextUtils.isEmpty(editText.getText())) {
-            editText.setSelection(editText.getText().length());
-        }
-        if (mValidator != null && editText != null) {
-            editText.removeTextChangedListener(mTextWatcher);
-            if (mIsPassword) {
-                editText.setInputType(
-                        InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
-                editText.setMaxLines(1);
-            }
-            editText.addTextChangedListener(mTextWatcher);
-        }
-    }
+    public void setIsSummaryPassword(boolean b) { mIsSummaryPassword = b; }
 
     @Override
     public void onBindViewHolder(PreferenceViewHolder holder) {
         super.onBindViewHolder(holder);
-
-        final TextView textView = (TextView) holder.findViewById(android.R.id.summary);
-        if (textView == null) {
-            return;
-        }
-        if (mIsSummaryPassword) {
-            textView.setInputType(
-                    InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        Log.d(TAG, "onBindViewHolder");
+        TextView tv = (TextView) holder.findViewById(android.R.id.summary);
+        if (tv != null) {
+            tv.setInputType(mIsSummaryPassword
+                    ? InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD
+                    : InputType.TYPE_CLASS_TEXT);
         } else {
-            textView.setInputType(InputType.TYPE_CLASS_TEXT);
+            Log.w(TAG, "Summary TextView not found");
         }
     }
-
-    public void setIsPassword(boolean isPassword) {
-        mIsPassword = isPassword;
-    }
-
-    public void setIsSummaryPassword(boolean isPassword) {
-        mIsSummaryPassword = isPassword;
-    }
-
-    @VisibleForTesting(otherwise = VisibleForTesting.NONE)
-    public boolean isPassword() {
-        return mIsPassword;
-    }
-
-    public void setValidator(Validator validator) {
-        mValidator = validator;
-    }
-
-    private class EditTextWatcher implements TextWatcher {
-        @Override
-        public void onTextChanged(CharSequence s, int start, int before, int count) {
-        }
-
-        @Override
-        public void beforeTextChanged(CharSequence s, int start, int before, int count) {
-        }
-
-        @Override
-        public void afterTextChanged(Editable s) {
-            final EditText editText = getEditText();
-            if (mValidator != null && editText != null) {
-                final AlertDialog dialog = (AlertDialog) getDialog();
-                final boolean valid = mValidator.isTextValid(editText.getText().toString());
-                dialog.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(valid);
-            }
-        }
-    }
-
 }

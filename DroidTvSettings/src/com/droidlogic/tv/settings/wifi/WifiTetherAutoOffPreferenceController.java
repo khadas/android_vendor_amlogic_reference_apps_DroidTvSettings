@@ -25,15 +25,19 @@ import androidx.preference.PreferenceScreen;
 import androidx.preference.SwitchPreference;
 import android.util.Log;
 
+import com.droidlogic.tv.settings.R;
+
 public class WifiTetherAutoOffPreferenceController extends BasePreferenceController implements
         Preference.OnPreferenceChangeListener {
     private static final String TAG = "WifiTetherAutoOffPreferenceController";
     private SwitchPreference mSwitchPref;
     private String mPrefKey;
+    private Context mContext;
 
     private final WifiManager mWifiManager;
     public WifiTetherAutoOffPreferenceController(Context context, String preferenceKey) {
         super(context, preferenceKey);
+        mContext = context;
         mWifiManager = context.getSystemService(WifiManager.class);
         mPrefKey = preferenceKey;
     }
@@ -67,7 +71,16 @@ public class WifiTetherAutoOffPreferenceController extends BasePreferenceControl
                 new SoftApConfiguration.Builder(softApConfiguration)
                         .setAutoShutdownEnabled(settingsOn)
                         .build();
-        return mWifiManager.setSoftApConfiguration(newSoftApConfiguration);
+
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                mWifiManager.setSoftApConfiguration(newSoftApConfiguration);
+            }
+        }).start();
+
+        WifiUtils.showWaitDialogOnSoftApChange(mContext, mContext.getString(R.string.soft_ap_status_update));
+        return true;
     }
 
     public void setEnabled(boolean enable) {

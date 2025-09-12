@@ -200,7 +200,7 @@ public class MorePrefFragment extends SettingsPreferenceFragment implements Pref
             powerKeyOnModePref.setVisible(false);
             keyStone.setVisible(false);
         } else {
-            wifiHotspotPref.setVisible(!isHandheld());  //Tablet devices do not display.
+            wifiHotspotPref.setVisible(!isHandheld() && !DroidUtils.hasBdsUiMode());  //Tablet devices do not display.
             if (!DroidLogicUtils.isTv()) {
                 powerKeyOnModePref.setVisible(false);
             }

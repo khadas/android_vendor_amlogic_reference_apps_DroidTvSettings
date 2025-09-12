@@ -16,6 +16,7 @@
 
 package com.droidlogic.tv.settings.wifi;
 
+import android.app.ProgressDialog;
 import android.app.admin.DevicePolicyManager;
 import android.content.ComponentName;
 import android.content.ContentResolver;
@@ -23,9 +24,11 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.net.NetworkCapabilities;
 import android.net.wifi.WifiConfiguration;
+import android.os.Handler;
 import android.provider.Settings;
 import android.text.TextUtils;
 
+import android.view.WindowManager;
 import com.android.settingslib.wifi.AccessPoint;
 
 public class WifiUtils {
@@ -34,6 +37,7 @@ public class WifiUtils {
     private static final int SSID_ASCII_MAX_LENGTH = 32;
     private static final int PASSWORD_MIN_LENGTH = 8;
     private static final int PASSWORD_MAX_LENGTH = 63;
+    private static final int DIALOG_AWAIT_START_MILLIS = 3500;
 
 
     public static boolean isSSIDTooLong(String ssid) {
@@ -109,4 +113,23 @@ public class WifiUtils {
         return (capabilities != null
                 && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL));
     }
+
+    public static void showWaitDialogOnSoftApChange(Context context, String title) {
+        ProgressDialog progress = new ProgressDialog(context);
+        progress.setMessage(title);
+        progress.setIndeterminate(false);
+        progress.getWindow().setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY);
+        if (progress != null && !progress.isShowing()) {
+            progress.show();
+        }
+
+        new Handler().postDelayed(new Runnable() {
+            public void run() {
+                if (progress != null && progress.isShowing()) {
+                    progress.dismiss();
+                }
+            }
+        }, DIALOG_AWAIT_START_MILLIS);
+    }
+
 }

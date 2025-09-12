@@ -53,8 +53,7 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
 
     private static final String KEY_WIFI_ENABLE_HOTSPOT = "hotspot_settings_enable";
     private static final String KEY_WIFI_TETHER_AUTO_OFF = "wifi_tether_auto_turn_off";
-    private static final int DIALOG_AWAIT_START_MILLIS = 3500;
-    private ProgressDialog mProgress;
+
     private WifiTetherEnablePreferenceController mSwitchBarController;
     private WifiTetherSSIDPreferenceController mSSIDPreferenceController;
     private WifiTetherPasswordPreferenceController mPasswordPreferenceController;
@@ -69,6 +68,19 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
     private Context mContext;
     public static HotSpotFragment newInstance() {
         return new HotSpotFragment();
+    }
+
+    @Override
+    public void onDisplayPreferenceDialog(Preference preference) {
+        if (preference instanceof ValidatedEditTextPreference) {
+            Log.d(TAG, "Displaying ValidatedEditTextDialog for key: " + preference.getKey());
+            ValidatedEditTextDialogFragment d =
+                    ValidatedEditTextDialogFragment.newInstance(preference.getKey());
+            d.setPreference((ValidatedEditTextPreference) preference);
+            d.show(getParentFragmentManager(), "ValidatedEditTextDialog");
+        } else {
+            super.onDisplayPreferenceDialog(preference);
+        }
     }
 
     @Override
@@ -121,6 +133,7 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
         Log.d(TAG,"onPrefCheckedChange");
         updateEnabledConfig(enable);
     }
+
     private void updateEnabledConfig(boolean enable) {
         use(WifiTetherSSIDPreferenceController.class)
                 .setEnabled(enable);
@@ -151,31 +164,13 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
             mRestartWifiApAfterConfigChange = true;
             mSwitchBarController.stopTether();
         }
-        showWaitDialogOnSoftApChange();
-        new Handler().post(new Runnable() {
+        new Thread(new Runnable() {
+            @Override
             public void run() {
                 mWifiManager.setSoftApConfiguration(config);
             }
-        });
-
-    }
-
-    private void showWaitDialogOnSoftApChange() {
-        mProgress = new ProgressDialog(getActivity());
-        mProgress.setMessage(getActivity().getString(R.string.soft_ap_status_update));
-        mProgress.setIndeterminate(false);
-        mProgress.getWindow().setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY);
-        if (mProgress != null && !mProgress.isShowing()) {
-            mProgress.show();
-        }
-
-        new Handler().postDelayed(new Runnable() {
-            public void run() {
-                if (mProgress != null && mProgress.isShowing()) {
-                    mProgress.dismiss();
-                }
-            }
-        }, DIALOG_AWAIT_START_MILLIS);
+        }).start();
+        WifiUtils.showWaitDialogOnSoftApChange(mContext, mContext.getString(R.string.soft_ap_status_update));
     }
 
     @Override
@@ -220,11 +215,17 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
     private SoftApConfiguration buildNewConfig() {
         final SoftApConfiguration.Builder configBuilder = new SoftApConfiguration.Builder();
         final int securityType = mSecurityPreferenceController.getSecurityType();
+        Log.i(TAG,"buildNewConfig: " + securityType);
         configBuilder.setSsid(mSSIDPreferenceController.getSSID());
         if (securityType == SoftApConfiguration.SECURITY_TYPE_WPA2_PSK) {
             configBuilder.setPassphrase(
                     mPasswordPreferenceController.getPasswordValidated(securityType),
                     SoftApConfiguration.SECURITY_TYPE_WPA2_PSK);
+        }
+        if (securityType == SoftApConfiguration.SECURITY_TYPE_WPA3_SAE) {
+            configBuilder.setPassphrase(
+                    mPasswordPreferenceController.getPasswordValidated(securityType),
+                    SoftApConfiguration.SECURITY_TYPE_WPA3_SAE);
         }
         configBuilder.setBand(mApBandPreferenceController.getBandIndex());
         return configBuilder.build();

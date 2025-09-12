@@ -20,15 +20,18 @@ package com.droidlogic.tv.settings.wifi;
 import android.content.Context;
 import android.content.res.Resources;
 import android.net.wifi.SoftApConfiguration;
-import android.util.FeatureFlagUtils;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
 import android.util.Log;
 
 import androidx.annotation.VisibleForTesting;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
-import android.util.Log;
 
 import com.droidlogic.tv.settings.R;
+
+import java.util.concurrent.Executors;
 
 public class WifiTetherApBandPreferenceController extends WifiTetherBasePreferenceController {
 
@@ -47,33 +50,43 @@ public class WifiTetherApBandPreferenceController extends WifiTetherBasePreferen
 
     @Override
     public void updateDisplay() {
-        final SoftApConfiguration config = mWifiManager.getSoftApConfiguration();
-        if (config == null) {
-            mBandIndex = SoftApConfiguration.BAND_2GHZ;
-            Log.d(TAG, "Updating band index to BAND_2GHZ because no config");
-        } else if (is5GhzBandSupported()) {
-            mBandIndex = validateSelection(config.getBand());
-            Log.d(TAG, "Updating band index to " + mBandIndex);
-        } else {
-            mWifiManager.setSoftApConfiguration(
-                    new SoftApConfiguration.Builder(config).setBand(SoftApConfiguration.BAND_2GHZ)
-                        .build());
-            mBandIndex = SoftApConfiguration.BAND_2GHZ;
-            Log.d(TAG, "5Ghz not supported, updating band index to 2GHz");
-        }
-        ListPreference preference =
-                (ListPreference) mPreference;
+        ListPreference preference = (ListPreference) mPreference;
         preference.setEntries(mBandSummaries);
         preference.setEntryValues(mBandEntries);
 
+        Executors.newSingleThreadExecutor().execute(() -> {
+            final SoftApConfiguration config = mWifiManager.getSoftApConfiguration();
+            mBandIndex = SoftApConfiguration.BAND_2GHZ;
+
+            if (config == null) {
+                Log.d(TAG, "Updating band index to BAND_2GHZ because no config");
+            } else if (is5GhzBandSupported()) {
+                mBandIndex = validateSelection(config.getBand());
+                Log.d(TAG, "Updating band index to " + mBandIndex);
+            } else {
+                SoftApConfiguration newConfig = new SoftApConfiguration.Builder(config)
+                        .setBand(SoftApConfiguration.BAND_2GHZ)
+                        .build();
+                mWifiManager.setSoftApConfiguration(newConfig);
+                Log.d(TAG, "5Ghz not supported, updating band index to 2GHz");
+            }
+
+            new Handler(Looper.getMainLooper()).post(() -> {
+                updateUiComponents(preference, mBandIndex, config);
+            });
+        });
+    }
+
+    private void updateUiComponents(ListPreference preference, int bandIndex, SoftApConfiguration config) {
         if (!is5GhzBandSupported()) {
             preference.setEnabled(false);
             preference.setSummary(R.string.wifi_ap_choose_2G);
         } else {
-            preference.setValue(Integer.toString(config.getBand()));
+            preference.setValue(Integer.toString(bandIndex));
             preference.setSummary(getConfigSummary());
         }
     }
+
 
     String getConfigSummary() {
         switch (mBandIndex) {

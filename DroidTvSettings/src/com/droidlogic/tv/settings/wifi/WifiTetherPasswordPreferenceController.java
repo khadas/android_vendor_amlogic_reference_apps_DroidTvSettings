@@ -32,8 +32,9 @@ public class WifiTetherPasswordPreferenceController extends WifiTetherBasePrefer
         implements ValidatedEditTextPreference.Validator {
 
     private static final String PREF_KEY = "wifi_tether_network_password";
-
+    private static final String TAG = "WifiTetherPasswordPreferenceController";
     private String mPassword;
+    private int mSecurityType;
     EditTextPreference preference = null;
     private Context mContext;
     private static final int PASSWORD_MIN_LENGTH = 8;
@@ -42,6 +43,7 @@ public class WifiTetherPasswordPreferenceController extends WifiTetherBasePrefer
     public WifiTetherPasswordPreferenceController(Context context,
             OnTetherConfigUpdateListener listener) {
         super(context, listener);
+        mContext = context;
     }
 
     @Override
@@ -52,8 +54,7 @@ public class WifiTetherPasswordPreferenceController extends WifiTetherBasePrefer
     @Override
     public void updateDisplay() {
         if (null != preference) {
-
-        String password = preference.getText();
+            String password = preference.getText();
             if (password != null && !(password.length() >= PASSWORD_MIN_LENGTH && password.length() <= PASSWORD_MAX_LENGTH)) {
                 Toast.makeText(mContext, R.string.wifi_hotspot_password_toast_text, Toast.LENGTH_SHORT).show();
             } else {
@@ -63,15 +64,18 @@ public class WifiTetherPasswordPreferenceController extends WifiTetherBasePrefer
                 }
             }
         }
+        final SoftApConfiguration config = mWifiManager.getSoftApConfiguration();
         if (!isTextValid(mPassword)) {
-            final SoftApConfiguration config = mWifiManager.getSoftApConfiguration();
-            if (config == null || (config.getSecurityType() == SoftApConfiguration.SECURITY_TYPE_WPA2_PSK && TextUtils.isEmpty(config.getPassphrase()))) {
+            if (config == null || (config.getSecurityType() == SoftApConfiguration.SECURITY_TYPE_WPA2_PSK && TextUtils.isEmpty(config.getPassphrase()))
+            || (config.getSecurityType() == SoftApConfiguration.SECURITY_TYPE_WPA3_SAE && TextUtils.isEmpty(config.getPassphrase()))) {
                 mPassword = generateRandomPassword();
             } else {
                 mPassword = config.getPassphrase();
             }
         }
 
+        mSecurityType = config.getSecurityType();
+        Log.d(TAG, "5updateDisplay: " + mPassword);
         ((ValidatedEditTextPreference) mPreference).setValidator(this);
         ((ValidatedEditTextPreference) mPreference).setIsPassword(true);
         ((ValidatedEditTextPreference) mPreference).setIsSummaryPassword(true);
@@ -99,14 +103,13 @@ public class WifiTetherPasswordPreferenceController extends WifiTetherBasePrefer
         // don't actually overwrite unless we get a new config in case it was accidentally toggled.
         if (securityType == SoftApConfiguration.SECURITY_TYPE_OPEN) {
             return "";
-        } else if (!isTextValid(mPassword)) {
-            mPassword = generateRandomPassword();
-            updatePasswordDisplay((EditTextPreference) mPreference);
         }
         return mPassword;
     }
 
     public void updateVisibility(int securityType) {
+        Log.d(TAG, "updateVisibility: " + securityType);
+        mSecurityType = securityType;
         mPreference.setVisible(securityType != SoftApConfiguration.SECURITY_TYPE_OPEN);
     }
 
@@ -124,14 +127,14 @@ public class WifiTetherPasswordPreferenceController extends WifiTetherBasePrefer
     private void updatePasswordDisplay(EditTextPreference preference) {
         ValidatedEditTextPreference pref = (ValidatedEditTextPreference) preference;
         pref.setText(mPassword);
+
         if (!TextUtils.isEmpty(mPassword)) {
             pref.setIsSummaryPassword(true);
             pref.setSummary(mPassword);
-            pref.setVisible(true);
         } else {
             pref.setIsSummaryPassword(false);
             pref.setSummary(R.string.wifi_hotspot_no_password_subtext);
-            pref.setVisible(false);
         }
+        pref.setVisible(mSecurityType != SoftApConfiguration.SECURITY_TYPE_OPEN);
     }
 }

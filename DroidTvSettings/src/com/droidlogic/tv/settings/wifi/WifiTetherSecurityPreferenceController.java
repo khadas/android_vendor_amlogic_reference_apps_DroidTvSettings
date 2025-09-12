@@ -4,6 +4,7 @@ import android.content.res.Resources;
 import android.net.wifi.SoftApConfiguration;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
+import android.util.Log;
 
 import com.droidlogic.tv.settings.R;
 
@@ -28,10 +29,13 @@ public class WifiTetherSecurityPreferenceController extends WifiTetherBasePrefer
     @Override
     public void updateDisplay() {
         final SoftApConfiguration config = mWifiManager.getSoftApConfiguration();
+        Log.d("WifiTetherSecurityPreferenceController", "SoftApConfiguration.getSecurityType: " + config.getSecurityType());
         if (config != null && config.getSecurityType() == SoftApConfiguration.SECURITY_TYPE_OPEN) {
             mSecurityValue = SoftApConfiguration.SECURITY_TYPE_OPEN;
-        } else {
+        } else if (config != null && config.getSecurityType() == SoftApConfiguration.SECURITY_TYPE_WPA2_PSK) {
             mSecurityValue = SoftApConfiguration.SECURITY_TYPE_WPA2_PSK;
+        } else if (config != null && config.getSecurityType() == SoftApConfiguration.SECURITY_TYPE_WPA3_SAE) {
+            mSecurityValue = SoftApConfiguration.SECURITY_TYPE_WPA3_SAE;
         }
 
         final ListPreference preference = (ListPreference) mPreference;
@@ -53,9 +57,12 @@ public class WifiTetherSecurityPreferenceController extends WifiTetherBasePrefer
 
     private String getSummaryForSecurityType(int securityType) {
         if (securityType == SoftApConfiguration.SECURITY_TYPE_OPEN) {
-            return mSecurityEntries[1];
+            return mSecurityEntries[2];
+        }
+        if (securityType == SoftApConfiguration.SECURITY_TYPE_WPA3_SAE) {
+            return mSecurityEntries[0];
         }
         // WPA2 PSK
-        return mSecurityEntries[0];
+        return mSecurityEntries[1];
     }
 }

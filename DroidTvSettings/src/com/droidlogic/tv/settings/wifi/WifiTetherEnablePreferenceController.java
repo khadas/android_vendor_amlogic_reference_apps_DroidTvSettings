@@ -16,6 +16,7 @@
 
 package com.droidlogic.tv.settings.wifi;
 
+import android.app.ProgressDialog;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -25,11 +26,12 @@ import android.net.wifi.WifiManager;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+
 import androidx.preference.SwitchPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 import android.util.Log;
-
+import com.droidlogic.tv.settings.R;
 import static android.net.ConnectivityManager.TETHERING_WIFI;
 
 public class WifiTetherEnablePreferenceController extends BasePreferenceController implements
@@ -101,14 +103,26 @@ public class WifiTetherEnablePreferenceController extends BasePreferenceControll
     void startTether() {
         Log.d(TAG, "startTether");
         mSwitchPref.setEnabled(false);
-        mConnectivityManager.startTethering(TETHERING_WIFI, true /* showProvisioningUi */,
-                mOnStartTetheringCallback, new Handler(Looper.getMainLooper()));
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                mConnectivityManager.startTethering(TETHERING_WIFI, true /* showProvisioningUi */,
+                        mOnStartTetheringCallback, new Handler(Looper.getMainLooper()));
+            }
+        }).start();
     }
 
     void stopTether() {
         Log.d(TAG, "stopTether");
         mSwitchPref.setEnabled(false);
-        mConnectivityManager.stopTethering(TETHERING_WIFI);
+
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                mConnectivityManager.stopTethering(TETHERING_WIFI);
+            }
+        }).start();
+
     }
 
     @Override
@@ -144,6 +158,7 @@ public class WifiTetherEnablePreferenceController extends BasePreferenceControll
         if (settingsOn && !mWifiManager.isWifiApEnabled()) {
             startTether();
         }
+        WifiUtils.showWaitDialogOnSoftApChange(mContext, mContext.getString(R.string.soft_ap_status_update));
         return true;
     }
 
