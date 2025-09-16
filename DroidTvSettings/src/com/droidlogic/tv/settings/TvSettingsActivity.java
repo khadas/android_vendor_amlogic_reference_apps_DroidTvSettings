@@ -111,15 +111,14 @@ public abstract class TvSettingsActivity extends FragmentActivity {
                             + ", activityBackStack=" + activityBackStack
                             + ", childBackStack=" + childBackStack);
 
-                    if (current != null && current.getChildFragmentManager().getBackStackEntryCount() > 0) {
-                        current.getChildFragmentManager().popBackStackImmediate(); // Handle nested fragment fallbacks
-                        Log.i(TAG, "registerOnBackInvokedCallback pop child backstack");
-                    } else if (fm.getBackStackEntryCount() > 0) {
-                        fm.popBackStackImmediate(); // Handles fragment fallbacks for activities
+                    if (fm.getBackStackEntryCount() > 0) {
+                        fm.popBackStackImmediate();
                         Log.i(TAG, "registerOnBackInvokedCallback pop activity backstack");
-                    } else {
+                    } else if (current == null || (current.getChildFragmentManager().getBackStackEntryCount() == 0)) {
                         Log.i(TAG, "registerOnBackInvokedCallback finish");
                         finish();
+                    } else {
+                        Log.i(TAG, "registerOnBackInvokedCallback skip (child back handled by fragment)");
                     }
                 });
 
