@@ -31,6 +31,7 @@ import com.droidlogic.app.SystemControlManager;
 import com.droidlogic.tv.settings.R;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -49,19 +50,22 @@ public class HdmiRxDiagnosisWindowHelper {
     private TextView mPhyInfoPref, mHdcpInfoPref,mSCDCInfoPref;
     private TextView mAVIInfoframePref, mVSIFInfoframePref, mEMPInfoframePref, mSPDInfoframePref;
 
-    private final Map<String, Integer> HdmiRxDiagnosisViewMap = new HashMap<String, Integer>() {{
-        put("hdmi basic info", R.id.hdmi_basic_info_text_id);
-        put("hdmi video info", R.id.hdmi_video_info_text_id);
-        put("hdmi audio info", R.id.hdmi_audio_info_text_id);
-        put("phy info", R.id.phy_info_text_id);
-        put("hdcp info", R.id.hdcp_info_text_id);
-        put("scdc info", R.id.scdc_info_text_id);
-        put("avi info-frame", R.id.avi_infoframe_text_id);
-        put("vsif info-frame", R.id.vsif_infoframe_text_id);
-        put("emp info-frame", R.id.emp_infoframe_text_id);
-        put("spd info-frame", R.id.spd_infoframe_text_id);
+    private static final Map<String, Integer> HDMI_RX_DIAGNOSIS_VIEW_MAP;
 
-    }};
+    static {
+        Map<String, Integer> map = new HashMap<>();
+        map.put("hdmi basic info", R.id.hdmi_basic_info_text_id);
+        map.put("hdmi video info", R.id.hdmi_video_info_text_id);
+        map.put("hdmi audio info", R.id.hdmi_audio_info_text_id);
+        map.put("phy info", R.id.phy_info_text_id);
+        map.put("hdcp info", R.id.hdcp_info_text_id);
+        map.put("scdc info", R.id.scdc_info_text_id);
+        map.put("avi info-frame", R.id.avi_infoframe_text_id);
+        map.put("vsif info-frame", R.id.vsif_infoframe_text_id);
+        map.put("emp info-frame", R.id.emp_infoframe_text_id);
+        map.put("spd info-frame", R.id.spd_infoframe_text_id);
+        HDMI_RX_DIAGNOSIS_VIEW_MAP = Collections.unmodifiableMap(map);
+    }
 
     public synchronized static HdmiRxDiagnosisWindowHelper getInstance() {
         if (mInstance == null) {
@@ -108,7 +112,7 @@ public class HdmiRxDiagnosisWindowHelper {
             return;
         }
 
-        for (Map.Entry<String, Integer> entry : HdmiRxDiagnosisViewMap.entrySet()) {
+        for (Map.Entry<String, Integer> entry : HDMI_RX_DIAGNOSIS_VIEW_MAP.entrySet()) {
             String key = entry.getKey().toLowerCase();
             TextView textView = mOverlayView.findViewById(entry.getValue());
             String value = infoMap.getOrDefault(key, "N/A");
