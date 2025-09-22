@@ -424,9 +424,6 @@ public class HdmiCecFragment extends SettingsPreferenceFragment implements Prefe
             Log.d(TAG, "arcEnabled:" + arcEnabled + ",earcEnabled:" + earcEnabled);
             mArcEarcModeAutoPref.setChecked(earcEnabled);
             mArcEarcModeARCPref.setChecked(!earcEnabled);
-        } else {
-            mArcEarcModeAutoPref.setChecked(true);
-            mArcEarcModeARCPref.setChecked(false);
         }
         mSoundbarModePref.setChecked(mDroidAudioManager.isSoundBarModeEnabled());
     }
