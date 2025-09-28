@@ -347,7 +347,8 @@ public class AudioDeviceRoutingFragment extends SettingsPreferenceFragment imple
 
     private boolean isConnectedDev(int index) {
         if (index == UI_INDEX_DEVICE_OUT_SPDIF) {
-            if (!mSystemControl.getPropertyBoolean(DroidAudioManager.PROP_AUDIO_OUTPUT_SPDIF_SUPPORT, true)) {
+            if (!mSystemControl.getPropertyBoolean(DroidAudioManager.PROP_AUDIO_OUTPUT_SPDIF_SUPPORT, true) ||
+                mSystemControl.getPropertyBoolean(DroidAudioManager.PROP_AUDIO_OUTPUT_SPDIF_COEXIST, true)) {
                 return false;
             }
         }
@@ -366,6 +367,9 @@ public class AudioDeviceRoutingFragment extends SettingsPreferenceFragment imple
             }
             return false;
         } else {
+            if (index == UI_INDEX_DEVICE_OUT_AUTO) {
+                return false;
+            }
             return true;
         }
     }
