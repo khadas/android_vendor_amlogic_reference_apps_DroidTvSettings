@@ -36,6 +36,8 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import com.droidlogic.tv.settings.R;
 import com.droidlogic.tv.settings.SettingsPreferenceFragment;
+import com.droidlogic.tv.settings.sound.mpeg.MpegViewFragment.UI_EVENT_TYPE;
+
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -584,49 +586,70 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
                 }
             }
 
-            /*
-            // Corrected azimuth values (FYI LiveTV reverses when parsing XML)
-            if ("azimuthProp".equals(propName)) {
-                //currVal = -currVal;
-                displayValue = -displayValue;
-            }
-             */
-
             int scale = 10;
+            boolean isAzimuth = "azimuthProp".equals(propName);
+            boolean isElevation = "elevationProp".equals(propName);
+            float stepSize = 0f;
+            if (isAzimuth) {
+                stepSize = 1.5f;
+            } else if (isElevation) {
+                stepSize = 3f;
+            }
+
+            if (isAzimuth || isElevation) {
+                float minSteps = (float) Math.ceil(minVal / stepSize);
+                float maxSteps = (float) Math.floor(maxVal / stepSize);
+                minVal = minSteps * stepSize;
+                maxVal = maxSteps * stepSize;
+            }
 
             SeekBarPreference audioElementSwitchSeekBar = new SeekBarPreference(getContext());
             audioElementSwitchSeekBar.setKey("audio_property_" + title);
             audioElementSwitchSeekBar.setTitle(title);
             audioElementSwitchSeekBar.setEnabled(isActionAllowed);
-            audioElementSwitchSeekBar.setMin((int)(minVal/* * scale*/));
-            audioElementSwitchSeekBar.setMax((int)(maxVal/* * scale*/));
-            audioElementSwitchSeekBar.setSeekBarIncrement(1);
-            audioElementSwitchSeekBar.setValue((int)(displayValue/* * scale*/));
-            audioElementSwitchSeekBar.setShowSeekBarValue(true);
+            if (isAzimuth || isElevation) {
+                int increment = Math.round(stepSize * scale);
+                float dispMin = isAzimuth ? (-maxVal) : minVal;
+                float dispMax = isAzimuth ? (-minVal) : maxVal;
+                float dispValue = isAzimuth ? (-displayValue) : displayValue;
+                int scaledMin = Math.round(dispMin * scale);
+                int scaledMax = Math.round(dispMax * scale);
+                int scaledValue = Math.round(dispValue * scale);
+                if (scaledValue < scaledMin) scaledValue = scaledMin;
+                if (scaledValue > scaledMax) scaledValue = scaledMax;
+                audioElementSwitchSeekBar.setMin(scaledMin);
+                audioElementSwitchSeekBar.setMax(scaledMax);
+                audioElementSwitchSeekBar.setSeekBarIncrement(increment);
+                audioElementSwitchSeekBar.setValue(scaledValue);
+            } else {
+                audioElementSwitchSeekBar.setMin((int) (minVal));
+                audioElementSwitchSeekBar.setMax((int) (maxVal));
+                audioElementSwitchSeekBar.setSeekBarIncrement(1);
+                audioElementSwitchSeekBar.setValue((int) (displayValue));
+            }
+            Log.d(TAG, "correction value: min = " + minVal + ", max = " + maxVal + ", stepSize = " + stepSize);
 
-            String minText = String.format(Locale.US, "%.1f", minVal);
-            String maxText = String.format(Locale.US, "%.1f", maxVal);
+            final float minBound = isAzimuth ? (-maxVal) : minVal;
+            final float maxBound = isAzimuth ? (-minVal) : maxVal;
 
-            //seekBar.setSummary(minText + " ~ " + maxText + " | " + currentValue);
-            audioElementSwitchSeekBar.setSummary(String.format(Locale.US, "Current value: %.1f", displayValue));
+            audioElementSwitchSeekBar.setShowSeekBarValue(false);
+            float shownValue = isAzimuth ? (-displayValue) : displayValue;
+            audioElementSwitchSeekBar.setSummary(String.format(Locale.US, "Range：%.1f ~ %.1f  |  Current value：%.1f", minBound, maxBound, shownValue));
 
             audioElementSwitchSeekBar.setOnPreferenceChangeListener((pref, newValue) -> {
-                //float floatValue = ((Number) newValue).floatValue() / scale;
-                float floatValue = ((Number) newValue).floatValue();
+                float progress = ((Number) newValue).floatValue();
+                float floatValue = (isAzimuth || isElevation) ? (progress / scale) : progress;
 
-                float saveValue = floatValue;
-                if ("azimuthProp".equals(propName)) {
-                    //The azimuth is reversed when displayed, but the actual value is stored
-                    saveValue = -floatValue;
-                }
+                float actualValue = isAzimuth ? (-floatValue) : floatValue;
+
                 // Save to SharedPreferences
-                saveValueToCache(cacheKey, saveValue);
+                saveValueToCache(cacheKey, actualValue);
                 // Send an event
-                String eventXml = generateXmlEvent(eventType, idValue, floatValue);
+                String eventXml = generateXmlEvent(eventType, idValue, actualValue);
                 Log.d(TAG, "Sending MPEG-H event: " + eventXml);
                 mManager.sendActionEvent(eventXml);
 
-                String currentChangedValue = String.format(Locale.US, "Current value: %.1f", floatValue);
+                String currentChangedValue = String.format(Locale.US, "Range：%.1f ~ %.1f  |  Current value：%.1f", minBound, maxBound, floatValue);
                 audioElementSwitchSeekBar.setSummary(currentChangedValue);
 
                 return true;

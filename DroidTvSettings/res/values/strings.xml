@@ -2146,6 +2146,11 @@
     <string name="mpeg_system_accessibility_mode_title">Accessibility mode</string>
     <string name="mpeg_system_target_device_title">Target device</string>
     <string name="mpeg_system_drc_mode_title">Dynamic range control</string>
+    <string name="mpeg_system_drc_boost_factor_title">DRC boost factor</string>
+    <string name="mpeg_system_drc_attenuation_factor_title">DRC attenuation factor</string>
+    <string name="mpeg_system_seekbar_value_title">value</string>
+    <string name="mpeg_system_drc_album_mode_title">DRC album mode</string>
+    <string name="mpeg_system_drc_album_mode_summary">Enable/Disable album mode</string>
     <string name="mpeg_system_reset_title">Reset</string>
 
     <string name="mpeg_view_title">MPEG-H audio</string>
@@ -2153,7 +2158,7 @@
     <string name="mpeg_ui_subtitle">Audio experience</string>
     <string name="mpeg_preset_subtitle">Preset selection</string>
     <string name="mpeg_prominence_level">Prominence</string>
-    <string name="mpeg_level">Level</string>
+    <string name="mpeg_level">Prominence level</string>
 <!--    <string name="position_left_right">Position: left | right</string>
     <string name="position_down_up">Position: down | pp</string>-->
     <string name="position_left_right">Azimuth</string>

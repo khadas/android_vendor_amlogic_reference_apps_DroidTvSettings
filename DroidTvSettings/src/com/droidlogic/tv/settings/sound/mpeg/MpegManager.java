@@ -46,6 +46,7 @@ public class MpegManager {
     public static final String SYSTEM_SETTINGS_DEFAULT_TARGET_DEVICE = "-31.0";
 
     private static final String PROP_MPEGH_ASI_UPDATE = "persist.vendor.media.audio.mpegh.asi_update";
+    private static final String INVALID_UUID = "00000000-0000-0000-0000-000000000000";
 
     /**
      * The callback interface → UI updates the interface by implementing this interface
@@ -83,10 +84,19 @@ public class MpegManager {
         Document parsedDoc = null;
         if (initialXml != null && !initialXml.isEmpty()) {
             parsedDoc = parseAudioSceneXml(initialXml);
-            mCurrentUuid = parsedDoc.getDocumentElement().getAttribute("uuid");
-            Log.d(TAG, "CurrentUuid: " + mCurrentUuid);
-            Log.d(TAG, "getXmlSceneInfo: \n" + initialXml);
-
+            if (parsedDoc != null) {
+                String uuid = parsedDoc.getDocumentElement().getAttribute("uuid");
+                if (uuid != null && !uuid.isEmpty() && !INVALID_UUID.equals(uuid)) {
+                    mCurrentUuid = uuid;
+                    Log.d(TAG, "CurrentUuid: " + mCurrentUuid);
+                    Log.d(TAG, "getXmlSceneInfo: \n" + initialXml);
+                } else {
+                    Log.w(TAG, "requestInitialAudioScene: invalid uuid, skip return");
+                    parsedDoc = null;
+                }
+            } else {
+                Log.w(TAG, "Failed to parse XML,parsedDoc is null");
+            }
         } else {
             Log.w(TAG, "requestInitialAudioScene: Mpeg-H manager xml is null");
         }
@@ -100,8 +110,15 @@ public class MpegManager {
         Log.d(TAG, "processXmlAndNotify: \n" + xml);
         Document parsedDoc = parseAudioSceneXml(xml);
         if (parsedDoc != null && mParsedListener != null) {
-            mCurrentUuid = parsedDoc.getDocumentElement().getAttribute("uuid");
-            mParsedListener.onParsedSceneUpdated(parsedDoc, mCurrentUuid);
+            String uuid = parsedDoc.getDocumentElement().getAttribute("uuid");
+            if (uuid != null && !uuid.isEmpty() && !INVALID_UUID.equals(uuid)) {
+                mCurrentUuid = uuid;
+                mParsedListener.onParsedSceneUpdated(parsedDoc, mCurrentUuid);
+            } else {
+                Log.w(TAG, "processXmlAndNotify: invalid uuid, skip callback");
+            }
+        } else if (parsedDoc == null) {
+            Log.w(TAG, "Failed to parse XML,parsedDoc is null");
         }
     }
 
@@ -247,5 +264,74 @@ public class MpegManager {
         Log.d(TAG, "setDrcMode, prefValue:" + prefValue);
         mNativeManager.setSystemConfig(
                 MpeghNativeManager.SYSTEM_CMD_DRC_SELECTED, prefValue);
+    }
+
+    public int getDrcBoostFactor() {
+        String drcMode = mNativeManager.getSystemConfig(
+                MpeghNativeManager.SYSTEM_CMD_DRC_BOOST);
+        if (drcMode == null || drcMode.trim().isEmpty()) {
+            Log.d(TAG, "DrcBoostFactor is null");
+            return 0;
+        }
+        Log.d(TAG, "DrcBoostFactor:" +drcMode);
+        try {
+            double value = Double.parseDouble(drcMode);
+            return (int) Math.round(value * 100);
+        } catch (NumberFormatException e) {
+            Log.e(TAG, "Failed to parse DrcBoostFactor: " + drcMode, e);
+            return 0;
+        }
+    }
+
+    public void setDrcBoostFactor(int prefValue) {
+        String formattedValue = String.format("%.2f", prefValue / 100.0);
+        Log.d(TAG, "setDrcBoostFactor, prefValue:" + prefValue +
+                " formattedValue:" + formattedValue);
+        mNativeManager.setSystemConfig(
+                MpeghNativeManager.SYSTEM_CMD_DRC_BOOST, formattedValue);
+    }
+
+    public int getDrcAttenuationFactor() {
+        String drcMode = mNativeManager.getSystemConfig(
+                MpeghNativeManager.SYSTEM_CMD_DRC_COMPRESS);
+        if (drcMode == null || drcMode.trim().isEmpty()) {
+            Log.d(TAG, "DCAttenuationFactor is null");
+            return 0;
+        }
+        Log.d(TAG, "DCAttenuationFactor:" +drcMode);
+        try {
+            double value = Double.parseDouble(drcMode);
+            return (int) Math.round(value * 100);
+        } catch (NumberFormatException e) {
+            Log.e(TAG, "Failed to parse DCAttenuationFactor: " + drcMode, e);
+            return 0;
+        }
+    }
+
+    public void setDrcAttenuationFactor(int prefValue) {
+        String formattedValue = String.format("%.2f", prefValue / 100.0);
+        Log.d(TAG, "setDRCAttenuationFactor, prefValue:" + prefValue +
+                " formattedValue:" + formattedValue);
+        mNativeManager.setSystemConfig(
+                MpeghNativeManager.SYSTEM_CMD_DRC_COMPRESS, formattedValue);
+    }
+
+    public boolean isDrcAlbumModeEnabled() {
+        String drcAlbumMode = mNativeManager.getSystemConfig(
+                MpeghNativeManager.SYSTEM_CMD_ALBUM_MODE);
+        if (drcAlbumMode == null || drcAlbumMode.trim().isEmpty()) {
+            Log.d(TAG, "DCAttenuationFactor is null");
+            return false;
+        }
+        Log.d(TAG, "DCAttenuationFactor:" +drcAlbumMode);
+        return "true".equalsIgnoreCase(drcAlbumMode.trim());
+    }
+
+    public void setDrcAlbumModeEnabled(boolean prefValue) {
+        String stringValue = String.valueOf(prefValue);
+        Log.d(TAG, "setDrcAlbumModeEnabled, prefValue:" + prefValue +
+                " stringValue:" + stringValue);
+        mNativeManager.setSystemConfig(
+                MpeghNativeManager.SYSTEM_CMD_ALBUM_MODE, stringValue);
     }
 }

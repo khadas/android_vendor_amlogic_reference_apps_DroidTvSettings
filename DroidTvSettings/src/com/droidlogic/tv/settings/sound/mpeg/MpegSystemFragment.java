@@ -22,6 +22,7 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
+import androidx.preference.TwoStatePreference;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 
@@ -41,6 +42,9 @@ public class MpegSystemFragment extends SettingsPreferenceFragment implements Pr
     private static final String ACCESSIBILITY_MODE_KEY = "mpeg_system_accessibility_mode";
     private static final String TARGET_DEVICE_KEY = "mpeg_system_target_device";
     private static final String DRC_MODE_KEY = "mpeg_system_drc_mode";
+    private static final String DRC_BOOST_FACTOR_KEY = "mpeg_system_drc_boost_factor";
+    private static final String DRC_ATTENUATION_FACTOR_KEY = "mpeg_system_drc_attenuation_factor";
+    private static final String DRC_ALBUM_MODE_KEY = "mpeg_system_drc_album_mode";
     private static final String RESET_KEY = "mpeg_system_reset";
 
     private ListPreference mAudioLanguagePref;
@@ -48,6 +52,9 @@ public class MpegSystemFragment extends SettingsPreferenceFragment implements Pr
     private ListPreference mAccessibilityModePref;
     private ListPreference mTargetDevicePref;
     private ListPreference mDrcModePref;
+    private Preference mDrcBoostFactorPref;
+    private Preference mDrcAttenuationFactorPref;
+    private TwoStatePreference mEnableDrcAlbumModePref;
 
     private ActivityResultLauncher<Intent> resetLauncher;
 
@@ -82,6 +89,16 @@ public class MpegSystemFragment extends SettingsPreferenceFragment implements Pr
         mDrcModePref.setOnPreferenceChangeListener(this);
         mDrcModePref.setValue(mMpegManager.getDrcMode());
 
+        mDrcBoostFactorPref = (Preference) findPreference(DRC_BOOST_FACTOR_KEY);
+        mDrcBoostFactorPref.setSummary(mMpegManager.getDrcBoostFactor() + "%");
+
+        mDrcAttenuationFactorPref = (Preference) findPreference(DRC_ATTENUATION_FACTOR_KEY);
+        mDrcAttenuationFactorPref.setSummary(mMpegManager.getDrcAttenuationFactor() + "%");
+
+        mEnableDrcAlbumModePref = (TwoStatePreference) findPreference(DRC_ALBUM_MODE_KEY);
+        mEnableDrcAlbumModePref.setOnPreferenceChangeListener(this);
+        mEnableDrcAlbumModePref.setChecked(mMpegManager.isDrcAlbumModeEnabled());
+
         resetLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
@@ -102,6 +119,8 @@ public class MpegSystemFragment extends SettingsPreferenceFragment implements Pr
         mAccessibilityModePref.setValue(mMpegManager.getAccessibilityMode());
         mTargetDevicePref.setValue(mMpegManager.getTargetDevice());
         mDrcModePref.setValue(mMpegManager.getDrcMode());
+        mDrcBoostFactorPref.setSummary(mMpegManager.getDrcBoostFactor() + "%");
+        mDrcAttenuationFactorPref.setSummary(mMpegManager.getDrcAttenuationFactor() + "%");
     }
 
     @Override
@@ -131,6 +150,8 @@ public class MpegSystemFragment extends SettingsPreferenceFragment implements Pr
             mMpegManager.setTargetDevice((String) newValue);
         } else if (TextUtils.equals(preference.getKey(), DRC_MODE_KEY)) {
             mMpegManager.setDrcMode((String) newValue);
+        } else if (TextUtils.equals(preference.getKey(), DRC_ALBUM_MODE_KEY)) {
+            mMpegManager.setDrcAlbumModeEnabled((boolean) newValue);
         }
         return true;
     }

@@ -59,6 +59,23 @@
             android:title="@string/mpeg_system_drc_mode_title"
             android:summary="%s"/>
     <Preference
+            android:fragment="com.droidlogic.tv.settings.sound.mpeg.AdjustDRCBoostFactorFragment"
+            android:key="mpeg_system_drc_boost_factor"
+            android:persistent="false"
+            android:title="@string/mpeg_system_drc_boost_factor_title"
+            android:summary="%s" />
+    <Preference
+            android:fragment="com.droidlogic.tv.settings.sound.mpeg.AdjustDRCAttenuationFactorFragment"
+            android:key="mpeg_system_drc_attenuation_factor"
+            android:persistent="false"
+            android:title="@string/mpeg_system_drc_attenuation_factor_title"
+            android:summary="%s" />
+    <SwitchPreference
+            android:key="mpeg_system_drc_album_mode"
+            android:persistent="true"
+            android:title="@string/mpeg_system_drc_album_mode_title"
+            android:summary="@string/mpeg_system_drc_album_mode_summary" />
+    <Preference
             android:key="mpeg_system_reset"
             android:title="@string/mpeg_system_reset_title"/>
 </PreferenceScreen>
