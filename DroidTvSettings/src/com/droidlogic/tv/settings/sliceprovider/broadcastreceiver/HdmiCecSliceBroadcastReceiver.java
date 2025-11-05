@@ -7,6 +7,9 @@ import android.app.ProgressDialog;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.media.AudioDeviceAttributes;
+import android.media.AudioDeviceInfo;
+import android.media.AudioManager;
 import android.os.Handler;
 import android.os.Message;
 import android.provider.Settings;
@@ -21,6 +24,7 @@ import static com.droidlogic.tv.settings.util.DroidUtils.logDebug;
 public class HdmiCecSliceBroadcastReceiver extends BroadcastReceiver {
     private static final String TAG = HdmiCecSliceBroadcastReceiver.class.getSimpleName();
     private ProgressDialog mProgress;
+    private AudioManager mAudioManager;
     private static final int MSG_ENABLE_CEC_SWITCH = 0;
     private static final int TIME_DELAYED = 2000;
 
@@ -47,6 +51,13 @@ public class HdmiCecSliceBroadcastReceiver extends BroadcastReceiver {
         switch (action) {
             case MediaSliceConstants.ACTION_HDMI_SWITCH_CEC_CHANGED:
                 getHdmiCecContentManager(context).setHdmiCecEnabled(isChecked);
+                mAudioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
+                AudioDeviceAttributes device = new AudioDeviceAttributes(
+                    AudioDeviceAttributes.ROLE_OUTPUT, AudioDeviceInfo.TYPE_HDMI, "");
+                mAudioManager.setDeviceVolumeBehavior(device,
+                                                        isChecked
+                                                        ? AudioManager.DEVICE_VOLUME_BEHAVIOR_FULL
+                                                        : AudioManager.DEVICE_VOLUME_BEHAVIOR_VARIABLE);
                 mProgress = new ProgressDialog(context);
                 mProgress.setMessage(context.getString(R.string.cec_status_update));
                 mProgress.setIndeterminate(false);

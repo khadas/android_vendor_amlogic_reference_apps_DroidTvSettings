@@ -63,6 +63,7 @@ public class HdmiCecContentSliceProvider extends MediaSliceProvider {
         if (!HdmiCecContentManager.isInit()) {
             mHdmiCecContentManager = HdmiCecContentManager.getHdmiCecContentManager(getContext());
         }
+        boolean hdmiCecEnabled = mHdmiCecContentManager.isHdmiControlEnabled();
 
         psb.addPreference(
                 new RowBuilder()
@@ -75,7 +76,7 @@ public class HdmiCecContentSliceProvider extends MediaSliceProvider {
                                         getContext(),
                                         MediaSliceConstants.ACTION_HDMI_SWITCH_CEC_CHANGED,
                                         HdmiCecSliceBroadcastReceiver.class),
-                                mHdmiCecContentManager.isHdmiControlEnabled()));
+                                hdmiCecEnabled));
 
 
         int volumePassthroughMode = getContext().getResources().
@@ -96,7 +97,8 @@ public class HdmiCecContentSliceProvider extends MediaSliceProvider {
                                             getContext(),
                                             MediaSliceConstants.ACTION_HDMI_VOLUME_CONTROL_CHANGED,
                                             HdmiCecSliceBroadcastReceiver.class),
-                                    mHdmiCecContentManager.getVolumeControlStatus()));
+                                    mHdmiCecContentManager.getVolumeControlStatus())
+                            .setEnabled(hdmiCecEnabled));
         }
         if (SettingsConstant.isSoundbarFeature()) {
             psb.addPreference(
@@ -111,7 +113,8 @@ public class HdmiCecContentSliceProvider extends MediaSliceProvider {
                                             getContext(),
                                             MediaSliceConstants.ACTION_HDMI_SOUNDBAR_MODE_CONTROL_CHANGED,
                                             HdmiCecSliceBroadcastReceiver.class),
-                                    mHdmiCecContentManager.getSoundbarModeStatus()));
+                                    mHdmiCecContentManager.getSoundbarModeStatus())
+                            .setEnabled(hdmiCecEnabled));
         }
         if (!mHdmiCecContentManager.isTvDevice() && mHasAutoPatch) {
             psb.addPreference(
@@ -126,7 +129,8 @@ public class HdmiCecContentSliceProvider extends MediaSliceProvider {
                                             getContext(),
                                             MediaSliceConstants.ACTION_SET_MENU_LANGUAGE_CHANGED,
                                             HdmiCecSliceBroadcastReceiver.class),
-                                    mHdmiCecContentManager.isSetMenuLanguageEnabled()));
+                                    mHdmiCecContentManager.isSetMenuLanguageEnabled())
+                            .setEnabled(hdmiCecEnabled));
         }
         return psb.build();
     }
