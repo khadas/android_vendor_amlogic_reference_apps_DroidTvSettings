@@ -383,6 +383,7 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
         //check dual effect change and refresh the setting when UI fresh
 
         int mode = mDroidAudioEffect.getDualEffectMode();
+        mEffectModeSelection = mode;
 
         if (!isVXOn && !isDapOn) {
             entryList.remove(entry[DroidAudioEffect.DUAL_EFFECT_MODE_AUTO]);
