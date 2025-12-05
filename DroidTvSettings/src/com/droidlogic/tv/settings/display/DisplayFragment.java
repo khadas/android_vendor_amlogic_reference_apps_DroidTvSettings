@@ -132,10 +132,8 @@ public class DisplayFragment extends SettingsPreferenceFragment implements Prefe
         mHdmiRxDiagnosisPref.setChecked(mHdmiOptionsContentManager.getHdmiRxDiagnosisEnabled());
         mHdmiRxDiagnosisPref.setVisible(SettingsConstant.isDevelopmentSettingsEnabled(getContext()));
 
-        /*
         final Preference PREF_HDMI_DEBUG = findPreference(PREF_HDMI_DEBUG_KEY);
         PREF_HDMI_DEBUG.setVisible(SettingsConstant.isDevelopmentSettingsEnabled(getContext()));
-        */
     }
 
     @Override

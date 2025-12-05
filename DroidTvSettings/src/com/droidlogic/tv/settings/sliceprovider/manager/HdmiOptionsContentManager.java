@@ -20,9 +20,17 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+import android.widget.Toast;
 
 import com.droidlogic.app.SystemControlManager;
 import com.droidlogic.tv.settings.display.HdmiRxDiagnosisWindowHelper;
+
+import java.io.File;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import static com.droidlogic.tv.settings.util.DroidUtils.logDebug;
 
@@ -33,6 +41,7 @@ public class HdmiOptionsContentManager {
     private static volatile HdmiOptionsContentManager mHdmiOptionsContentManager;
     private SystemControlManager mSystemControlManager;
     private HdmiRxDiagnosisWindowHelper mHdmiRxDiagnosisWindowHelper;
+    private final ExecutorService mExecutor;
 
     private static final String SAVE_HDMI_DIAGNOSIS = "save_hdmi_diagnosis";
     private static final String PROP_HDMI_DIAGNOSIS_ENABLED =
@@ -46,6 +55,8 @@ public class HdmiOptionsContentManager {
 
     private Handler mHandler;
     private static final int REFRESH_INTERVAL = 500;
+    private static final int HDMITX_ENCP_BIST_RESET_INTERVAL = 5000;
+    private static final int SCREEN_CAP_DELAY_MS = 15000;
 
     public static boolean isInit() {
         return mHdmiOptionsContentManager != null;
@@ -54,6 +65,7 @@ public class HdmiOptionsContentManager {
     private HdmiOptionsContentManager(final Context context) {
         mContext = context;
         mHandler = new Handler(Looper.getMainLooper());
+        mExecutor = Executors.newSingleThreadExecutor();
 
         mSystemControlManager = SystemControlManager.getInstance();
 
@@ -76,9 +88,16 @@ public class HdmiOptionsContentManager {
         if (mHdmiOptionsContentManager != null) {
             synchronized (HdmiOptionsContentManager.class) {
                 if (mHdmiOptionsContentManager != null) {
+                    mHdmiOptionsContentManager.release();
                     mHdmiOptionsContentManager = null;
                 }
             }
+        }
+    }
+
+    private void release() {
+        if (mExecutor != null && !mExecutor.isShutdown()) {
+            mExecutor.shutdown();
         }
     }
 
@@ -127,4 +146,53 @@ public class HdmiOptionsContentManager {
         mHdmiRxDiagnosisWindowHelper.updateData();
     }
 
+    public void setHdmiTxEncpBist() {
+        final String HDMI_TX_ENCP_BIST_CAP_PATH = "/sys/class/amhdmitx/amhdmitx0/debug";
+        final String CAP_VALUE_BIST_AUTO = "bistauto";
+        final String CAP_VALUE_BIST_OFF = "bistoff ";
+        mSystemControlManager.writeSysFs(HDMI_TX_ENCP_BIST_CAP_PATH,CAP_VALUE_BIST_AUTO);
+        mHandler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                mSystemControlManager.writeSysFs(HDMI_TX_ENCP_BIST_CAP_PATH,CAP_VALUE_BIST_OFF);
+            }
+        }, HDMITX_ENCP_BIST_RESET_INTERVAL);
+
+    }
+
+    public void setScreenCap() {
+        mHandler.postDelayed(() -> {
+            mExecutor.execute(() -> {
+                try {
+                    File picturesDir = android.os.Environment.getExternalStoragePublicDirectory(
+                            android.os.Environment.DIRECTORY_PICTURES);
+                    if (!picturesDir.exists()) {
+                        boolean created = picturesDir.mkdirs();
+                        if (!created && !picturesDir.exists()) {
+                            logDebug(TAG, true, "Failed to create directory: "
+                                    + picturesDir.getAbsolutePath());
+                            return;
+                        }
+                    }
+                    //String fileName = "ScreenCap_" + System.currentTimeMillis() + ".png";
+                    SimpleDateFormat sdf = new SimpleDateFormat("HHmmss", Locale.getDefault());
+                    String timestamp = sdf.format(new Date());
+                    String fileName = "ScreenCap_" + timestamp + ".png";
+                    File screenshotFile = new File(picturesDir, fileName);
+                    String filePath = screenshotFile.getAbsolutePath();
+
+                    Process process = Runtime.getRuntime().exec("screencap -p " + filePath);
+                    int exitCode = process.waitFor();
+
+                    if (exitCode == 0) {
+                        mHandler.post(() -> Toast.makeText(mContext, "Screenshot saved to:\n " + filePath, Toast.LENGTH_LONG).show());
+                    } else {
+                        logDebug(TAG, true, "Screenshot failed. Exit code: " + exitCode);
+                    }
+                } catch (Exception e) {
+                    logDebug(TAG, true, "Failed to take screenshot: " + e);
+                }
+            });
+        }, SCREEN_CAP_DELAY_MS);
+    }
 }

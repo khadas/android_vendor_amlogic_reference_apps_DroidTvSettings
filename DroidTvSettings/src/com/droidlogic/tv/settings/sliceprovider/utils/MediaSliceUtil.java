@@ -30,6 +30,8 @@ public class MediaSliceUtil {
             case MediaSliceConstants.PACKET_CONFIG_PATH:
             case MediaSliceConstants.OVERSCAN_CONFIG_PATH:
                 return "content://" + MediaSliceConstants.PACKET_CONFIG + "/" + path;
+            case MediaSliceConstants.HDMI_DEBUG_PATH:
+                return "content://" + MediaSliceConstants.HDMI_OPTION + "/" + path;
             default:
                 throw new IllegalStateException("Unexpected value: " + path);
         }

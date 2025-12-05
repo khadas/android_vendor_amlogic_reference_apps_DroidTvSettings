@@ -40,6 +40,12 @@ public class HdmiOptionsSliceBroadcastReceiver extends BroadcastReceiver {
             case MediaSliceConstants.ACTION_HDMI_DIAGNOSIS_ENABLED:
                 getDisplayHdmiOptionsContentManager(context).setHdmiDiagnosisEnabled(isChecked);
                 break;
+            case MediaSliceConstants.ACTION_HDMI_TX_ENCP_BIST_WARNING:
+                getDisplayHdmiOptionsContentManager(context).setHdmiTxEncpBist();
+                break;
+            case MediaSliceConstants.ACTION_SCREEN_CAP_WARNING:
+                getDisplayHdmiOptionsContentManager(context).setScreenCap();
+                break;
             default:
                 break;
         }

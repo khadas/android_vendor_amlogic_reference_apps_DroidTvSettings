@@ -2895,7 +2895,9 @@
     <string name="overscan_config_key">overscan_config_key</string>
     <string name="overscan_config_title">Overscan config</string>
     <string name="hdmi_debug_key">hdmi_debug_key</string>
-    <string name="hdmi_config_title">HDMI debug</string>
+    <string name="hdmi_debug_title">HDMI debug</string>
+    <string name="hdmi_tx_encp_bist">HDMI TX ENCP BIST</string>
+    <string name="screen_cap">SCREEN CAP</string>
     <string name="hdmi_diagnosis_key">hdmi_diagnosis_key</string>
     <string name="hdmi_diagnosis_title">HDMI diagnosis</string>
     <string name="hdmi_rx_diagnosis_title">HDMI RX diagnosis info</string>

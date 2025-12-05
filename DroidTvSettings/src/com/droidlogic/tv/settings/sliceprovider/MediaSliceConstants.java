@@ -42,6 +42,11 @@ public class MediaSliceConstants {
   public static final String ACTION_HDMI_DIAGNOSIS_ENABLED =
           "android.setting.intent.action.ACTION_HDMI_DIAGNOSIS_ENABLED";
 
+  public static final String ACTION_HDMI_TX_ENCP_BIST_WARNING =
+          "android.setting.intent.action.ACTION_HDMI_TX_ENCP_BIST_WARNING";
+  public static final String ACTION_SCREEN_CAP_WARNING =
+          "android.setting.intent.action.ACTION_SCREEN_CAP_WARNING";
+
   public static final String SHOW_RESOLUTION_CHANGE_WARNING =
       "com.google.android.chromecast.chromecastservice.sliceprovider.SHOW_RESOLUTION_CHANGE_WARNING";
   public static final String SHOW_UNSUPPORTED_FORMAT_CHANGE_WARNING =
@@ -72,6 +77,7 @@ public class MediaSliceConstants {
   public static final String HDR_FORMAT_PREFERENCE_PATH = "hdr_format_preference";
   public static final String COLOR_ATTRIBUTE_PATH = "color_attribute";
   public static final String PACKET_CONFIG_PATH = "packet_config";
+  public static final String HDMI_DEBUG_PATH = "hdmi_debug";
   public static final String OVERSCAN_CONFIG_PATH = "overscan_config";
   public static final String DOLBY_VISION_MODE_PATH = "dolby_vision_mode";
   public static final String ADVANCED_SOUND_SETTINGS_PATH = "advanced_sound_settings";

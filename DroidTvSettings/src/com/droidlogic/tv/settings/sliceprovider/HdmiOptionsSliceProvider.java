@@ -7,10 +7,8 @@ import com.android.tv.twopanelsettings.slices.builders.PreferenceSliceBuilder.Ro
 import com.droidlogic.tv.settings.R;
 import com.droidlogic.tv.settings.SettingsConstant;
 import com.droidlogic.tv.settings.sliceprovider.broadcastreceiver.HdmiOptionsSliceBroadcastReceiver;
-import com.droidlogic.tv.settings.sliceprovider.broadcastreceiver.HdrSliceBroadcastReceiver;
 import com.droidlogic.tv.settings.sliceprovider.manager.DisplayCapabilityManager;
 import com.droidlogic.tv.settings.sliceprovider.manager.HdmiOptionsContentManager;
-import com.droidlogic.tv.settings.sliceprovider.manager.PowerBehaviorContentManager;
 import com.droidlogic.tv.settings.sliceprovider.utils.MediaSliceUtil;
 
 import static com.droidlogic.tv.settings.util.DroidUtils.logDebug;
@@ -36,6 +34,8 @@ public class HdmiOptionsSliceProvider extends MediaSliceProvider {
         switch (MediaSliceUtil.getFirstSegment(sliceUri)) {
             case MediaSliceConstants.HDMI_OPTION_PATH:
                 return createHdmiOptionsSlice(sliceUri);
+            case MediaSliceConstants.HDMI_DEBUG_PATH:
+                return createHdmiDebugSlice(sliceUri);
             default:
                 return null;
         }
@@ -75,6 +75,12 @@ public class HdmiOptionsSliceProvider extends MediaSliceProvider {
                                 MediaSliceUtil.generateTargetSliceUri(MediaSliceConstants.PACKET_CONFIG_PATH)));
         if (SettingsConstant.isDevelopmentSettingsEnabled(getContext())) {
             updateHdmiDiagnosisPref(psb);
+            psb.addPreference(
+                    new RowBuilder()
+                            .setKey(getContext().getString(R.string.hdmi_debug_key))
+                            .setTitle(getContext().getString(R.string.hdmi_debug_title))
+                            .setTargetSliceUri(
+                                    MediaSliceUtil.generateTargetSliceUri(MediaSliceConstants.HDMI_DEBUG_PATH)));
         }
         return psb.build();
     }
@@ -126,6 +132,35 @@ public class HdmiOptionsSliceProvider extends MediaSliceProvider {
                                 mHdmiOptionsContentManager.getHdmiDiagnosisEnabled()
                         )
         );
+    }
+
+    private Slice createHdmiDebugSlice(Uri sliceUri) {
+        final PreferenceSliceBuilder psb = new PreferenceSliceBuilder(getContext(), sliceUri);
+
+        psb.addPreference(
+                new RowBuilder()
+                        .setKey("hdmi_tx_encp_bist_key")
+                        .setTitle(getContext().getString(R.string.hdmi_tx_encp_bist))
+                        .setPendingIntent(
+                                generatePendingIntent(
+                                        getContext(),
+                                        MediaSliceConstants.ACTION_HDMI_TX_ENCP_BIST_WARNING,
+                                        HdmiOptionsSliceBroadcastReceiver.class)
+                        )
+        );
+
+        psb.addPreference(
+                new RowBuilder()
+                        .setKey("screen_cap_key")
+                        .setTitle(getContext().getString(R.string.screen_cap))
+                        .setPendingIntent(
+                                generatePendingIntent(
+                                        getContext(),
+                                        MediaSliceConstants.ACTION_SCREEN_CAP_WARNING,
+                                        HdmiOptionsSliceBroadcastReceiver.class)
+                        )
+        );
+        return psb.build();
     }
 
 }

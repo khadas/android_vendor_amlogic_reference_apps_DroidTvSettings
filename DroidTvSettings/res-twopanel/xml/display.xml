@@ -71,4 +71,8 @@
             android:key="hdmi_rx_diagnosis_key"
             android:persistent="true"
             android:title="@string/hdmi_rx_diagnosis_title" />
+        <Preference
+            android:key="hdmi_debug_key"
+            android:title="@string/hdmi_debug_title"
+            android:fragment="com.droidlogic.tv.settings.display.packetconfig.HdmiDebugFragment"/>
 </PreferenceScreen>
