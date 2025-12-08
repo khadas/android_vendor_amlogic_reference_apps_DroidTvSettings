@@ -49,5 +49,10 @@
         android:key="pq_osd_sharpness_enabled"
         android:persistent="true"
         android:title="@string/pq_osd_sharpness"/>
+    <Preference
+        android:fragment="com.droidlogic.tv.settings.PowerOnModeFragment"
+        android:icon="@drawable/ic_settings_power"
+        android:key="poweronmode_action"
+        android:title="@string/power_on_mode" />
 
 </PreferenceScreen>
