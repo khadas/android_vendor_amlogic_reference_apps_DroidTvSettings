@@ -104,6 +104,8 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
 
     static final String KEY_AI_DE                                           = "key_ai_de";
     static final String KEY_AI_DE_GAIN                                      = "key_ai_de_gain";
+    static final String KEY_AUDIO_LOUDNESS_GAIN                             = "key_audio_loudness_gain";
+    static final String KEY_AUDIO_LOUDNESS_GAIN_SEEK                        = "key_audio_loudness_gain_seek";
     // DroidLogic end
     static final String KEY_SUPPORTED_SURROUND_SOUND                        = "supported_formats";
     static final String KEY_UNSUPPORTED_SURROUND_SOUND                      = "unsupported_formats";
@@ -180,6 +182,10 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
     //Global mic
     private Preference mGlobalMicPref;
 
+    //Loudness
+    private ListPreference mLoudnessPref;
+    private SeekBarPreference mLoudnessGainPrefSeek;
+
     private PreferenceCategory mSupportedFormatsPreferenceCategory;
     private PreferenceCategory mUnsupportedFormatsPreferenceCategory;
 
@@ -228,6 +234,45 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             Log.d(TAG, "drc level=" + level);
         }
         Log.d(TAG, "onResume drcMode" + dolbyDrcMode);
+
+        final ListPreference aiDeGainPref = (ListPreference)findPreference(KEY_AI_DE_GAIN);
+        if (mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_AI_DE) == 1) {
+            if (mDroidAudioManager.isAiDeEnabled()) {
+                int mode = mDroidAudioManager.getAiDeGain();
+                aiDeGainPref.setValueIndex(mode);
+                Log.d(TAG, "onResume: aide is on, set vocal_isolate off");
+                if (mDroidAudioManager.isVocalIsolateEnabled()) {
+                    mDroidAudioManager.setVocalIsolateEnabled(false);
+                }
+            } else {
+                aiDeGainPref.setValueIndex(0);
+            }
+            aiDeGainPref.setVisible(true);
+            Log.i(TAG, "onResume: AIDE is displayed!");
+        } else {
+            aiDeGainPref.setVisible(false);
+            Log.i(TAG, "onResume: hide AIDE UI!");
+        }
+
+        final ListPreference loudnessGainPref = (ListPreference)findPreference(KEY_AUDIO_LOUDNESS_GAIN);
+        if (mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_AI_LOUDNESS) == 1) {
+            if (mDroidAudioManager.isLoudnessEnabled()) {
+                loudnessGainPref.setValueIndex(1);
+                int value = mDroidAudioManager.getLoudnessGain();
+                mLoudnessGainPrefSeek.setValue(value);
+            } else {
+                loudnessGainPref.setValueIndex(0);
+                mLoudnessGainPrefSeek.setValue(0);
+                mLoudnessGainPrefSeek.setVisible(false);
+            }
+            loudnessGainPref.setVisible(true);
+            Log.i(TAG, "onResume: Loudness is displayed!");
+        } else{
+            mLoudnessGainPrefSeek.setVisible(false);
+            loudnessGainPref.setVisible(false);
+            Log.i(TAG, "onResume: hide LOUDNESS UI!");
+        }
+
         super.onResume();
     }
 
@@ -373,18 +418,41 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
             Log.i(TAG, "MS12_Config: " + ms12Config2String(dolbyMs12AudioConfig) + ", OTT_Config:" + ms12Config2String(ottMS12Config) + ", Hide DownMix");
         }
 
-        //AI DE
+        //AIDE
         final ListPreference aiDeGainPref = (ListPreference)findPreference(KEY_AI_DE_GAIN);
         aiDeGainPref.setOnPreferenceChangeListener(this);
-        aiDeGainPref.setSummary("");
         if (mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_AI_DE) == 1) {
             int mode = mDroidAudioManager.getAiDeGain();
             aiDeGainPref.setValueIndex(mode);
             aiDeGainPref.setVisible(true);
-            Log.i(TAG, "onCreatePreference: AIDE is displayed!");
+            Log.i(TAG, "onResume: AIDE is displayed!");
         } else {
             aiDeGainPref.setVisible(false);
-            Log.i(TAG, "onCreatePreference: hide AIDE UI!");
+            Log.i(TAG, "onResume: hide AIDE UI!");
+        }
+
+         //loudness
+        final ListPreference mLoudnessPref = (ListPreference)findPreference(KEY_AUDIO_LOUDNESS_GAIN);
+        mLoudnessPref.setOnPreferenceChangeListener(this);
+        mLoudnessGainPrefSeek = (SeekBarPreference)findPreference(KEY_AUDIO_LOUDNESS_GAIN_SEEK);
+        mLoudnessGainPrefSeek.setOnPreferenceChangeListener(this);
+        mLoudnessGainPrefSeek.setMin(-34);
+        mLoudnessGainPrefSeek.setMax(-14);
+        if (mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_AI_LOUDNESS) == 1) {
+            if (mDroidAudioManager.isLoudnessEnabled()) {
+                mLoudnessPref.setValueIndex(1);
+                int value = mDroidAudioManager.getLoudnessGain();
+                mLoudnessGainPrefSeek.setValue(value);
+            } else {
+                mLoudnessPref.setValueIndex(0);
+                mLoudnessGainPrefSeek.setValue(0);
+                mLoudnessGainPrefSeek.setVisible(false);
+            }
+            mLoudnessPref.setVisible(true);
+            Log.i(TAG, "onCreatePreference: Loudness is displayed!");
+        } else {
+            mLoudnessPref.setVisible(false);
+            mLoudnessGainPrefSeek.setVisible(false);
         }
 
         //Global mic
@@ -546,12 +614,38 @@ public class AdvancedVolumeFragment extends PreferenceControllerFragment impleme
                     mDroidAudioManager.setAiDeEnabled(false);
                 }
             } else {
+                Log.d(TAG, "onPreferenceChange: aide is on, set vocal_isolate off");
+                if (mDroidAudioManager.isVocalIsolateEnabled()) {
+                    mDroidAudioManager.setVocalIsolateEnabled(false);
+                }
                 if (!mDroidAudioManager.isAiDeEnabled()) {
                     mDroidAudioManager.setAiDeEnabled(true);
                 }
                 mDroidAudioManager.setAiDeGain(mode);
             }
             Log.w(TAG, "Change AI DE Gain selection:" + selection + ", mode:" + mode);
+       } else if (TextUtils.equals(preference.getKey(), KEY_AUDIO_LOUDNESS_GAIN)) {
+            final int selection = Integer.parseInt(newValue.toString());
+            int mode = selection;
+            if (mode == 0) {
+                if (mDroidAudioManager.isLoudnessEnabled()) {
+                    mDroidAudioManager.setLoudnessEnabled(false);
+                    mLoudnessGainPrefSeek.setVisible(false);
+                }
+            } else {
+                if (!mDroidAudioManager.isLoudnessEnabled()) {
+                    mDroidAudioManager.setLoudnessEnabled(true);
+                    int seekGain =  mDroidAudioManager.getLoudnessGain();
+                    mLoudnessGainPrefSeek.setValue(seekGain);
+                    mLoudnessGainPrefSeek.setVisible(true);
+                    mDroidAudioManager.setLoudnessGain(seekGain);
+                }
+            }
+            Log.d(TAG, "Change Loudness Gain selection:" + selection + ", mode:" + mode);
+       } else if (TextUtils.equals(preference.getKey(), KEY_AUDIO_LOUDNESS_GAIN_SEEK)) {
+            final int selection = Integer.parseInt(newValue.toString());
+            mDroidAudioManager.setLoudnessGain(selection);
+            Log.w(TAG, "Change Loudness Gain selection:" + selection + ", value:" + selection);
        }
 
         return true;

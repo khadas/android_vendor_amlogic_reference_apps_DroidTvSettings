@@ -311,7 +311,12 @@
     <string name="ai_de_gain_off_summary">Off</string>
     <string name="ai_de_gain_comfort_summary">Comfort: Increase dialog quality and clarity</string>
     <string name="ai_de_gain_focus_summary">Focus: Ensure dialog louder and clear</string>
-    <string name="ai_de_gain_isolate_summary">Isolate: Enhance dialog and duck background</string>
+    <string name="ai_de_gain_isolate_summary">Isolate: Enhance dialog and reduce background</string>
+    <!-- Title for Audio Loudness Gain section [CHAR LIMIT=50]-->
+    <string name="audio_loudness_gain_off_summary">Off</string>
+    <string name="audio_loudness_gain_low_summary">Low</string>
+    <string name="audio_loudness_gain_mid_summary">Medium</string>
+    <string name="audio_loudness_gain_high_summary">High</string>
 
     <string name="match_content_slice_uri" translatable="false" />
     <!-- A category title for the settings related to display. [CHAR LIMIT=50] -->
@@ -2265,10 +2270,10 @@
     <string name="tv_virtual_surround">Virtual Surround</string>
     <string name="title_karamic_manager">Global MIC</string>
     <string name="title_karamic_source">Source</string>
-    <string name="title_karamic_mute">Mute</string>
-    <string name="title_karamic_gain">Gain</string>
-    <string name="title_karamic_reverb">Reverb</string>
-    <string name="title_karamic_reverb_level">Reverb Level</string>
+    <string name="title_karamic_mute">Mic Mute</string>
+    <string name="title_karamic_gain">Mic Volume</string>
+    <string name="title_karamic_reverb">Echo</string>
+    <string name="title_karamic_reverb_level">Echo Level</string>
     <string name="title_tv_dts_virtualx">DTS Audio Setting</string>
     <string name="title_tv_dts_virtualx_truvolumehd">DTS TruVolume HD</string>
     <string name="title_dulal_effect_all">Dolby/DTS</string>

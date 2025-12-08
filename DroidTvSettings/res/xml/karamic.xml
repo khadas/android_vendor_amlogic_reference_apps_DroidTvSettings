@@ -16,7 +16,8 @@
   -->
 
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
-        android:title="@string/title_karamic_manager">
+        android:title="@string/title_karamic_manager"
+        android:summary="%s">
     <ListPreference
         android:entries="@array/tv_karamic_source_entries"
         android:entryValues="@array/tv_karamic_source_entry_values"
@@ -35,9 +36,8 @@
     <SeekBarPreference
         android:key="key_mic_gain"
         android:persistent="false"
-        android:enabled="true"
         android:min="0"
-        android:max="100"
+        android:max="20"
         android:title="@string/title_karamic_gain" />
     <SwitchPreference
         android:key="key_reverb_switch"
@@ -49,4 +49,14 @@
         android:min="0"
         android:max="5"
         android:title="@string/title_karamic_reverb_level" />
+    <SwitchPreference
+        android:key="key_vocal_isolate"
+        android:persistent="false"
+        android:title="Vocal Separation" />
+    <SeekBarPreference
+        android:key="key_vocal_ratio"
+        android:persistent="false"
+        android:min="0"
+        android:max="10"
+        android:title="Vocal Ratio" />
 </PreferenceScreen>

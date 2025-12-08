@@ -74,6 +74,9 @@ public class KaraMicManagerFragment extends SettingsPreferenceFragment implement
     private static final String KEY_MIC_GAIN                            = "key_mic_gain";
     private static final String KEY_REVERB_SWITCH                       = "key_reverb_switch";
     private static final String KEY_REVERB_LEVEL                        = "key_reverb_level";
+    private static final String KEY_VOCAL_ISOLATE                       = "key_vocal_isolate";
+    private static final String KEY_VOCAL_RATIO                         = "key_vocal_ratio";
+
 
     private DroidAudioEffect mDroidAudioEffect = null;
     private DroidAudioManager mDroidAudioManager = null;
@@ -87,6 +90,8 @@ public class KaraMicManagerFragment extends SettingsPreferenceFragment implement
     private SeekBarPreference   mMicGainPref;
     private TwoStatePreference  mMicReverbPref;
     private SeekBarPreference   mMicReverbLevelPref;
+    private TwoStatePreference  mVocalIsolatePref;
+    private SeekBarPreference   mVocalRatioPref;
 
     private int         mSelectedSourcePre = 0;
     private int         mHalMicDeviceType = 0;
@@ -158,10 +163,10 @@ public class KaraMicManagerFragment extends SettingsPreferenceFragment implement
         mMicGainPref.setValue(mDroidAudioManager.getMicGain(currentSource));
         mMicGainPref.setAdjustable(isMicEnabled);
         mMicGainPref.setMin(0);
-        mMicGainPref.setMax(100);
+        mMicGainPref.setMax(20);
         mMicGainPref.setSeekBarIncrement(1);
-        mMicGainPref.setVisible(isMicEnabled);
         mMicGainPref.setEnabled(true);
+        mMicGainPref.setVisible(isMicEnabled);
 
         mMicReverbPref = (TwoStatePreference) findPreference(KEY_REVERB_SWITCH);
         mMicReverbPref.setChecked(mDroidAudioManager.isEnableMicReverb(currentSource));
@@ -175,6 +180,23 @@ public class KaraMicManagerFragment extends SettingsPreferenceFragment implement
         mMicReverbLevelPref.setOnPreferenceChangeListener(this);
         mMicReverbLevelPref.setSeekBarIncrement(1);
         mMicReverbLevelPref.setVisible(isMicEnabled);
+
+        mVocalIsolatePref = (TwoStatePreference) findPreference(KEY_VOCAL_ISOLATE);
+        mVocalIsolatePref.setChecked(mDroidAudioManager.isVocalIsolateEnabled());
+        mVocalIsolatePref.setVisible(isMicEnabled);
+
+        mVocalRatioPref = (SeekBarPreference) findPreference(KEY_VOCAL_RATIO);
+        mVocalRatioPref.setValue(mDroidAudioManager.getVocalRatio());
+        mVocalRatioPref.setAdjustable(true);
+        mVocalRatioPref.setMin(0);
+        mVocalRatioPref.setMax(10);
+        mVocalRatioPref.setOnPreferenceChangeListener(this);
+        mVocalRatioPref.setSeekBarIncrement(1);
+        if (mDroidAudioManager.isVocalIsolateEnabled() && isMicEnabled) {
+            mVocalRatioPref.setVisible(true);
+        } else {
+            mVocalRatioPref.setVisible(false);
+        }
         Log.i(TAG, "onCreatePreferences: mHalMicDeviceType: " + mHalMicDeviceType + ", Source: " + mDroidAudioManager.getMicSource());
     }
 
@@ -186,12 +208,30 @@ public class KaraMicManagerFragment extends SettingsPreferenceFragment implement
         int micSource;
         if (TextUtils.equals(key, KEY_GLOBAL_MIC_SWITCH)) {
             mDroidAudioManager.setGlobalMicEnable(mDroidAudioManager.getMicSource(), mMicSwitchPref.isChecked());
+            boolean isMicEnabled = mDroidAudioManager.getGlobalMicStatus(mDroidAudioManager.getMicSource());
+            if (!isMicEnabled) {
+                mDroidAudioManager.setMicReverb(mDroidAudioManager.getMicSource(), false);
+            }
             refreshAllPrefStatus();
         } else if (TextUtils.equals(preference.getKey(), KEY_MIC_MUTE)) {
             mDroidAudioManager.setMicMute(mDroidAudioManager.getMicSource(), mMicMutePref.isChecked());
             refreshAllPrefStatus();
         } else if (TextUtils.equals(preference.getKey(), KEY_REVERB_SWITCH)) {
             mDroidAudioManager.setMicReverb(mDroidAudioManager.getMicSource(), mMicReverbPref.isChecked());
+            refreshAllPrefStatus();
+        } else if (TextUtils.equals(preference.getKey(), KEY_VOCAL_ISOLATE)) {
+            if (mVocalIsolatePref.isChecked()) {
+                Log.d(TAG, "onPreferenceTreeClick: vocal_isolate is on, set aide off");
+                if (mDroidAudioManager.isAiDeEnabled()) {
+                    mDroidAudioManager.setAiDeEnabled(false);
+                }
+            }
+            mDroidAudioManager.setVocalIsolateEnabled(mVocalIsolatePref.isChecked());
+            if (mDroidAudioManager.isVocalIsolateEnabled()) {
+                int ratio = mDroidAudioManager.getVocalRatio();
+                mDroidAudioManager.setVocalRatio(ratio);
+                mVocalRatioPref.setValue(ratio);
+            }
             refreshAllPrefStatus();
         }
         return super.onPreferenceTreeClick(preference);
@@ -220,6 +260,10 @@ public class KaraMicManagerFragment extends SettingsPreferenceFragment implement
         } else if (TextUtils.equals(preference.getKey(), KEY_REVERB_LEVEL)) {
             int level = (int)newValue;
             mDroidAudioManager.setMicReverbLevel(mDroidAudioManager.getMicSource(), level);
+            refreshAllPrefStatus();
+        } else if (TextUtils.equals(preference.getKey(), KEY_VOCAL_RATIO)) {
+            int ratio = (int)newValue;
+            mDroidAudioManager.setVocalRatio(ratio);
             refreshAllPrefStatus();
         }
 
@@ -302,6 +346,8 @@ public class KaraMicManagerFragment extends SettingsPreferenceFragment implement
             mMicGainPref.setVisible(false);
             mMicReverbPref.setVisible(false);
             mMicReverbLevelPref.setVisible(false);
+            mVocalIsolatePref.setVisible(false);
+            mVocalRatioPref.setVisible(false);
             Log.i(TAG, "refreshAllPrefStatus: source:"  + source );
         } else {
             boolean isMicMute = mDroidAudioManager.isMicMute(source);
@@ -319,6 +365,15 @@ public class KaraMicManagerFragment extends SettingsPreferenceFragment implement
             mMicReverbLevelPref.setValue(level);
             mMicReverbLevelPref.setVisible(isReverb);
 
+            mVocalIsolatePref.setChecked(mDroidAudioManager.isVocalIsolateEnabled());
+            mVocalIsolatePref.setVisible(true);
+            if (mDroidAudioManager.isVocalIsolateEnabled()) {
+                int ratio = mDroidAudioManager.getVocalRatio();
+                mVocalRatioPref.setValue(ratio);
+                mVocalRatioPref.setVisible(true);
+            } else {
+                mVocalRatioPref.setVisible(false);
+            }
             mMicSourcePref.setValueIndex((source == DroidAudioManager.MIC_SOURCE_TYPE_LINE_IN? 0 : 1));
             Log.i(TAG, "refreshAllPrefStatus: source:"  + source + ", mute:" + isMicMute + ", gain:" + gain + ", reverb:" + isReverb + ", level:" + level);
         }

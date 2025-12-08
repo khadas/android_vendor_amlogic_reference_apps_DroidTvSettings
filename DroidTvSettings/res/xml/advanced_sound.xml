@@ -109,6 +109,18 @@
         android:entryValues="@array/ai_de_gain_entry_values"
         android:title="AI Dialog Intelligence"
         android:summary="%s" />
+    <ListPreference
+        android:key="key_audio_loudness_gain"
+        android:persistent="false"
+        android:entries="@array/audio_loudness_gain_entries"
+        android:entryValues="@array/audio_loudness_gain_entry_values"
+        android:title="Audio Dynamic Loudness"
+        android:summary="%s" />
+    <SeekBarPreference
+        android:key="key_audio_loudness_gain_seek"
+        android:persistent="false"
+        android:max="100"
+        android:title="Loudness Gain" />
     <Preference
         android:key="key_audio_microphone"
         android:fragment="com.droidlogic.tv.settings.soundeffect.KaraMicManagerFragment"
