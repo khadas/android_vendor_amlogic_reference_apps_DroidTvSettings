@@ -31,7 +31,6 @@
     <string name="vendor_sample_settings_summary" translatable="false">(The product does not have a tv feature)</string>
     <string name="channels_and_inputs_slice_uri" translatable="false"></string>
 
-    <string name="main_fragment_slice_uri" translatable="false">*</string>
     <string name="cec_settings_slice_uri" translatable="false">content://com.google.android.tv.settings.displaysound.hdmi.sliceprovider/switch_cec</string>
     <string name="match_content_slice_uri" translatable="false">content://com.google.android.tv.settings.hdr.sliceprovider/match_content</string>
     <string name="hdr_and_color_format_slice_uri" translatable="false">content://com.google.android.tv.settings.hdr.sliceprovider/hdr_and_color_format</string>

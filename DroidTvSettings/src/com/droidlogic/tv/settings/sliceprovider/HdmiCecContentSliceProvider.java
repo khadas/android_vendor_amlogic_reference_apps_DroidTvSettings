@@ -40,7 +40,7 @@ public class HdmiCecContentSliceProvider extends MediaSliceProvider {
 
     @Override
     public Slice onBindSlice(final Uri sliceUri) {
-        logDebug(TAG, false, "onBindSlice: " + sliceUri);
+        logDebug(TAG, true, "onBindSlice: " + sliceUri);
         switch (MediaSliceUtil.getFirstSegment(sliceUri)) {
             case MediaSliceConstants.HDMI_CEC_PATH:
                 // fill in Netfilx Esn into general info purposely
@@ -64,6 +64,18 @@ public class HdmiCecContentSliceProvider extends MediaSliceProvider {
             mHdmiCecContentManager = HdmiCecContentManager.getHdmiCecContentManager(getContext());
         }
         boolean hdmiCecEnabled = mHdmiCecContentManager.isHdmiControlEnabled();
+
+        psb.addScreenTitle(
+                new RowBuilder()
+                        .setTitle(getContext().getString(R.string.hdmi_cec_switch_key)));
+
+        psb.setEmbeddedPreference(
+                new RowBuilder()
+                        .setKey(getContext().getString(R.string.hdmi_cec_switch_key))
+                        .setTitle(getContext().getString(R.string.hdmi_cec_switch_key))
+                        .setSubtitle(hdmiCecEnabled ? getContext().getString(R.string.enabled)
+                                : getContext().getString(R.string.disabled))
+                        .setTargetSliceUri(sliceUri.toString()));
 
         psb.addPreference(
                 new RowBuilder()
