@@ -103,6 +103,9 @@ public class WifiTetherPasswordPreferenceController extends WifiTetherBasePrefer
         // don't actually overwrite unless we get a new config in case it was accidentally toggled.
         if (securityType == SoftApConfiguration.SECURITY_TYPE_OPEN) {
             return "";
+        } else if (!isTextValid(mPassword)) {
+            mPassword = generateRandomPassword();
+            updatePasswordDisplay((EditTextPreference) mPreference);
         }
         return mPassword;
     }
