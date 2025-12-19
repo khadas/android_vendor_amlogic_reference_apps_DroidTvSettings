@@ -43,7 +43,10 @@ public class MpegManager {
     public static final String SYSTEM_SETTINGS_DEFAULT_LABEL_LANGUAGE = "eng";
     public static final String SYSTEM_SETTINGS_DEFAULT_ACCESSIBILITY_MODE = "0";
     public static final String SYSTEM_SETTINGS_DEFAULT_DRC_EFFECT = "0";
-    public static final String SYSTEM_SETTINGS_DEFAULT_TARGET_DEVICE = "-31.0";
+    public static final String SYSTEM_SETTINGS_DEFAULT_TARGET_DEVICE = "-128.0";
+    public static final int SYSTEM_SETTINGS_DEFAULT_DRC_BOOST_FACTOR = 0;
+    public static final int SYSTEM_SETTINGS_DEFAULT_DRC_ATTENUATION_FACTOR = 0;
+    public static final boolean SYSTEM_SETTINGS_DEFAULT_DRC_ALBUM_MODE = false;
 
     private static final String PROP_MPEGH_ASI_UPDATE = "persist.vendor.media.audio.mpegh.asi_update";
     private static final String INVALID_UUID = "00000000-0000-0000-0000-000000000000";
@@ -177,6 +180,9 @@ public class MpegManager {
         setAccessibilityMode(SYSTEM_SETTINGS_DEFAULT_ACCESSIBILITY_MODE);
         setTargetDevice(SYSTEM_SETTINGS_DEFAULT_TARGET_DEVICE);
         setDrcMode(SYSTEM_SETTINGS_DEFAULT_DRC_EFFECT);
+        setDrcBoostFactor(SYSTEM_SETTINGS_DEFAULT_DRC_BOOST_FACTOR);
+        setDrcAttenuationFactor(SYSTEM_SETTINGS_DEFAULT_DRC_ATTENUATION_FACTOR);
+        setDrcAlbumModeEnabled(SYSTEM_SETTINGS_DEFAULT_DRC_ALBUM_MODE);
         mNativeManager.setSystemConfig(
                 MpeghNativeManager.SYSTEM_CMD_RESET, "");
     }
@@ -271,7 +277,7 @@ public class MpegManager {
                 MpeghNativeManager.SYSTEM_CMD_DRC_BOOST);
         if (drcMode == null || drcMode.trim().isEmpty()) {
             Log.d(TAG, "DrcBoostFactor is null");
-            return 0;
+            return SYSTEM_SETTINGS_DEFAULT_DRC_BOOST_FACTOR;
         }
         Log.d(TAG, "DrcBoostFactor:" +drcMode);
         try {
@@ -279,7 +285,7 @@ public class MpegManager {
             return (int) Math.round(value * 100);
         } catch (NumberFormatException e) {
             Log.e(TAG, "Failed to parse DrcBoostFactor: " + drcMode, e);
-            return 0;
+            return SYSTEM_SETTINGS_DEFAULT_DRC_BOOST_FACTOR;
         }
     }
 
@@ -296,7 +302,7 @@ public class MpegManager {
                 MpeghNativeManager.SYSTEM_CMD_DRC_COMPRESS);
         if (drcMode == null || drcMode.trim().isEmpty()) {
             Log.d(TAG, "DCAttenuationFactor is null");
-            return 0;
+            return SYSTEM_SETTINGS_DEFAULT_DRC_ATTENUATION_FACTOR;
         }
         Log.d(TAG, "DCAttenuationFactor:" +drcMode);
         try {
@@ -304,7 +310,7 @@ public class MpegManager {
             return (int) Math.round(value * 100);
         } catch (NumberFormatException e) {
             Log.e(TAG, "Failed to parse DCAttenuationFactor: " + drcMode, e);
-            return 0;
+            return SYSTEM_SETTINGS_DEFAULT_DRC_ATTENUATION_FACTOR;
         }
     }
 
@@ -321,7 +327,7 @@ public class MpegManager {
                 MpeghNativeManager.SYSTEM_CMD_ALBUM_MODE);
         if (drcAlbumMode == null || drcAlbumMode.trim().isEmpty()) {
             Log.d(TAG, "DCAttenuationFactor is null");
-            return false;
+            return SYSTEM_SETTINGS_DEFAULT_DRC_ALBUM_MODE;
         }
         Log.d(TAG, "DCAttenuationFactor:" +drcAlbumMode);
         return "true".equalsIgnoreCase(drcAlbumMode.trim());
