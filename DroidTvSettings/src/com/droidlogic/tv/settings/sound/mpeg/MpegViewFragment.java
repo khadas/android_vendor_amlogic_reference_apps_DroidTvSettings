@@ -116,7 +116,7 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
             mMainHandler.post(() -> buildUiFromParsedDoc(doc, uuid, true));
         });
 
-        mUuidPrefs  = getContext().getSharedPreferences(PREFS_UUID, Context.MODE_PRIVATE);
+        mUuidPrefs = getContext().getSharedPreferences(PREFS_UUID, Context.MODE_PRIVATE);
         mCurrentUuid = mUuidPrefs.getString(KEY_LAST_UUID, null);
 
         Document initDoc = mManager.requestInitialAudioScene();
@@ -131,8 +131,7 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
                         Log.d(TAG, "send reset action event");
                         mManager.sendActionEvent(viewResetXml);
                     }
-                }
-        );
+                });
 
     }
 
@@ -143,12 +142,13 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
             return;
         }
         screen.removeAll();
-        boolean  mpegUpdatedFlag = mManager.getMpegUpdatedFlag();
+        boolean mpegUpdatedFlag = mManager.getMpegUpdatedFlag();
         mIsFromCallback = isFromCallback || mManager.getMpegUpdatedFlag();
         Log.d(TAG, "mCurrentUuid: " + mCurrentUuid + ", mIsFromCallback: " + mIsFromCallback
                 + ", mpegUpdatedFlag: " + mpegUpdatedFlag);
 
-        // The update flag is done after reading, and it needs to be returned again to receive the next update
+        // The update flag is done after reading, and it needs to be returned again to
+        // receive the next update
         mManager.setMpegUpdatedFlagDefault();
         if (!uuid.equals(mCurrentUuid)) {
             clearCacheForUuid(mCurrentUuid);
@@ -213,8 +213,8 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
         for (int preset = 0; preset < presetNodes.getLength(); preset++) {
             Node presetNode = presetNodes.item(preset);
             String id = ((Element) presetNode).getAttribute("id");
-            //String title = (String) xpath.evaluate(
-            //        "./customKind/description/text()", presetNode, XPathConstants.STRING);
+            // String title = (String) xpath.evaluate(
+            // "./customKind/description/text()", presetNode, XPathConstants.STRING);
 
             String title = null;
             NodeList descriptionNodes = (NodeList) xpath.evaluate(
@@ -238,8 +238,7 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
             String eventXml = generateXmlEvent(
                     UI_EVENT_TYPE.PRESET_SELECTED,
                     Integer.parseInt(id),
-                    0f
-            );
+                    0f);
 
             presetNodesEntries.add(title);
             presetNodesEntryValues.add(eventXml);
@@ -292,8 +291,8 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
             String nodeType = audioNode.getNodeName();
             Log.d(TAG, "nodeType: " + nodeType);
             String elementId = ((Element) audioNode).getAttribute("id");
-            //String title = (String) xpath.evaluate(
-            //        "./customKind/description/text()", audioNode, XPathConstants.STRING);
+            // String title = (String) xpath.evaluate(
+            // "./customKind/description/text()", audioNode, XPathConstants.STRING);
 
             String title = null;
             NodeList descriptionNodes = (NodeList) xpath.evaluate(
@@ -356,8 +355,8 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
         for (int switchElement = 0; switchElement < optionNodes.getLength(); switchElement++) {
             Node optionNode = optionNodes.item(switchElement);
             String optionId = ((Element) optionNode).getAttribute("id");
-            //String title = (String) xpath.evaluate(
-            //        "./customKind/description/text()", optionNode, XPathConstants.STRING);
+            // String title = (String) xpath.evaluate(
+            // "./customKind/description/text()", optionNode, XPathConstants.STRING);
 
             String title = null;
             NodeList descriptionNodes = (NodeList) xpath.evaluate(
@@ -382,8 +381,7 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
             String eventXml = generateXmlEvent(
                     UI_EVENT_TYPE.AUDIO_ELEMENT_SWITCH_SELECTED,
                     Integer.parseInt(audioSwitchElementId),
-                    Float.parseFloat(optionId)
-            );
+                    Float.parseFloat(optionId));
             Log.d(TAG, "title: " + title);
             entries.add(title);
             entryValues.add(eventXml);
@@ -433,12 +431,13 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
         Log.d(TAG, "add seekbar, audioElement title: ");
         audioElementsCategory.addPreference(audioSwitchElementListPref);
 
-        //processing audioElementSwitch/prominenceLevelProp
+        // processing audioElementSwitch/prominenceLevelProp
         addAudioPropertyForSwitch(audioElementsCategory, switchNode, audioSwitchElementId);
     }
 
     /**
-     * Handle properties under the audioElementSwitch node (e.g. prominenceLevelProp)
+     * Handle properties under the audioElementSwitch node (e.g.
+     * prominenceLevelProp)
      */
     private void addAudioPropertyForSwitch(PreferenceCategory category, Node switchNode, String elementId)
             throws XPathExpressionException {
@@ -447,22 +446,28 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
         Log.d(TAG, "addAudioPropertyForSwitch: switchNode name = " + switchNode.getNodeName());
 
         // prominenceLevelProp
-        NodeList prominenceProps = (NodeList) xpath.evaluate(
-                "./prominenceLevelProp", switchNode, XPathConstants.NODESET);
+        addAudioProperty(
+                category,
+                switchNode,
+                "prominenceLevelProp",
+                UI_EVENT_TYPE.AUDIO_ELEMENT_SWITCH_PROMINENCE_LEVEL_CHANGED,
+                getString(R.string.mpeg_prominence_level));
 
-        Log.d(TAG, "addAudioPropertyForSwitch: prominenceProps length = " + prominenceProps.getLength());
-        if (prominenceProps.getLength() > 0) {
-            Element prop = (Element) prominenceProps.item(0);
-            addAudioProperty(
-                    category,
-                    switchNode,
-                    "prominenceLevelProp",
-                    UI_EVENT_TYPE.AUDIO_ELEMENT_SWITCH_PROMINENCE_LEVEL_CHANGED,
-                    getString(R.string.mpeg_prominence_level)
-            );
-        } else {
-            Log.d(TAG, "addAudioPropertyForSwitch: no prominenceLevelProp found");
-        }
+        // azimuthProp
+        addAudioProperty(
+                category,
+                switchNode,
+                "azimuthProp",
+                UI_EVENT_TYPE.AUDIO_ELEMENT_SWITCH_AZIMUTH_CHANGED,
+                getString(R.string.position_left_right));
+
+        // elevationProp
+        addAudioProperty(
+                category,
+                switchNode,
+                "elevationProp",
+                UI_EVENT_TYPE.AUDIO_ELEMENT_SWITCH_ELEVATION_CHANGED,
+                getString(R.string.position_down_up));
     }
 
     private void addStandardAudioElement(PreferenceCategory audioElementsCategory, Node audioNode)
@@ -474,23 +479,20 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
 
         // Handle volume properties
         addAudioProperty(audioElementsCategory, audioNode, "prominenceLevelProp",
-                isAudioElementSwitch ?
-                        UI_EVENT_TYPE.AUDIO_ELEMENT_SWITCH_PROMINENCE_LEVEL_CHANGED :
-                        UI_EVENT_TYPE.AUDIO_ELEMENT_PROMINENCE_LEVEL_CHANGED,
-                getString(R.string.mpeg_level));
+                isAudioElementSwitch ? UI_EVENT_TYPE.AUDIO_ELEMENT_SWITCH_PROMINENCE_LEVEL_CHANGED
+                        : UI_EVENT_TYPE.AUDIO_ELEMENT_PROMINENCE_LEVEL_CHANGED,
+                getString(R.string.mpeg_prominence_level));
 
         // Handles azimuth attributes
         addAudioProperty(audioElementsCategory, audioNode, "azimuthProp",
-                isAudioElementSwitch ?
-                        UI_EVENT_TYPE.AUDIO_ELEMENT_SWITCH_AZIMUTH_CHANGED :
-                        UI_EVENT_TYPE.AUDIO_ELEMENT_AZIMUTH_CHANGED,
+                isAudioElementSwitch ? UI_EVENT_TYPE.AUDIO_ELEMENT_SWITCH_AZIMUTH_CHANGED
+                        : UI_EVENT_TYPE.AUDIO_ELEMENT_AZIMUTH_CHANGED,
                 getString(R.string.position_left_right));
 
         // Handle elevation attributes
         addAudioProperty(audioElementsCategory, audioNode, "elevationProp",
-                isAudioElementSwitch ?
-                        UI_EVENT_TYPE.AUDIO_ELEMENT_SWITCH_ELEVATION_CHANGED :
-                        UI_EVENT_TYPE.AUDIO_ELEMENT_ELEVATION_CHANGED,
+                isAudioElementSwitch ? UI_EVENT_TYPE.AUDIO_ELEMENT_SWITCH_ELEVATION_CHANGED
+                        : UI_EVENT_TYPE.AUDIO_ELEMENT_ELEVATION_CHANGED,
                 getString(R.string.position_down_up));
 
         // muteProps attributes
@@ -527,8 +529,7 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
                 String eventXml = generateXmlEvent(
                         UI_EVENT_TYPE.AUDIO_ELEMENT_SWITCH_MUTING_CHANGED,
                         idValue,
-                        value
-                );
+                        value);
 
                 mAudioElementSharedPrefs.edit().putBoolean(mutingCacheKey, (Boolean) newValue).commit();
                 mManager.sendActionEvent(eventXml);
@@ -543,7 +544,7 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
      * Common attribute processing methods.
      */
     private void addAudioProperty(PreferenceCategory audioElementsCategory, Node audioNode,
-                                  String propName, UI_EVENT_TYPE eventType, String title)
+            String propName, UI_EVENT_TYPE eventType, String title)
             throws XPathExpressionException {
 
         Log.d(TAG, "addAudioProperty, propName: " + propName + ", title: " + title);
@@ -567,7 +568,6 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
             float minVal = Float.parseFloat(prop.getAttribute("min"));
             float maxVal = Float.parseFloat(prop.getAttribute("max"));
             float currVal = Float.parseFloat(prop.getAttribute("val"));
-
 
             String cacheKey = getAudioPropertyCacheKey(propName, mCurrentUuid, elementId);
             float displayValue;
@@ -615,8 +615,12 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
                 int scaledMin = Math.round(dispMin * scale);
                 int scaledMax = Math.round(dispMax * scale);
                 int scaledValue = Math.round(dispValue * scale);
-                if (scaledValue < scaledMin) scaledValue = scaledMin;
-                if (scaledValue > scaledMax) scaledValue = scaledMax;
+                if (scaledValue < scaledMin) {
+                    scaledValue = scaledMin;
+                }
+                if (scaledValue > scaledMax) {
+                    scaledValue = scaledMax;
+                }
                 audioElementSwitchSeekBar.setMin(scaledMin);
                 audioElementSwitchSeekBar.setMax(scaledMax);
                 audioElementSwitchSeekBar.setSeekBarIncrement(increment);
@@ -633,8 +637,12 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
             final float maxBound = isAzimuth ? (-minVal) : maxVal;
 
             audioElementSwitchSeekBar.setShowSeekBarValue(false);
-            float shownValue = isAzimuth ? (-displayValue) : displayValue;
-            audioElementSwitchSeekBar.setSummary(String.format(Locale.US, "Range：%.1f ~ %.1f  |  Current value：%.1f", minBound, maxBound, shownValue));
+            float shownValue = isAzimuth
+                    ? (displayValue == 0.0f ? 0.0f : -displayValue)
+                    : displayValue;
+            audioElementSwitchSeekBar.setSummary(String.format(Locale.US,
+                    "Range：%.1f ~ %.1f  |  Current value：%.1f",
+                    minBound, maxBound, shownValue));
 
             audioElementSwitchSeekBar.setOnPreferenceChangeListener((pref, newValue) -> {
                 float progress = ((Number) newValue).floatValue();
@@ -649,7 +657,8 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
                 Log.d(TAG, "Sending MPEG-H event: " + eventXml);
                 mManager.sendActionEvent(eventXml);
 
-                String currentChangedValue = String.format(Locale.US, "Range：%.1f ~ %.1f  |  Current value：%.1f", minBound, maxBound, floatValue);
+                String currentChangedValue = String.format(Locale.US, "Range：%.1f ~ %.1f  |  Current value：%.1f",
+                        minBound, maxBound, floatValue);
                 audioElementSwitchSeekBar.setSummary(currentChangedValue);
 
                 return true;
@@ -706,7 +715,7 @@ public class MpegViewFragment extends SettingsPreferenceFragment {
     }
 
     private String generateXmlEvent(UI_EVENT_TYPE type, int paramInt, float paramFloat) {
-        return "<ActionEvent uuid=\"" + mCurrentUuid+ "\"" +
+        return "<ActionEvent uuid=\"" + mCurrentUuid + "\"" +
                 " version=\"" + UIMANAGER_VERSION + "\"" +
                 " actionType=\"" + type.mValue + "\"" +
                 " paramInt=\"" + paramInt + "\"" +
