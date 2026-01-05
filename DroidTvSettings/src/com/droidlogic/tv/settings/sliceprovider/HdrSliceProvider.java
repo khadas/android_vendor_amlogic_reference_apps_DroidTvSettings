@@ -173,9 +173,11 @@ public class HdrSliceProvider extends MediaSliceProvider {
 
         psb.setEmbeddedPreference(
                 new RowBuilder()
+                        .setKey(getContext().getString(R.string.hdr_resolution_title))
                         .setTitle(getContext().getString(R.string.hdr_resolution_title))
                         .setSubtitle(
-                                mDisplayCapabilityManager.getTitleByMode(mDisplayCapabilityManager.getCurrentMode())));
+                                mDisplayCapabilityManager.getTitleByMode(mDisplayCapabilityManager.getCurrentMode()))
+                        .setTargetSliceUri(sliceUri.toString()));
 
         if (!mDisplayCapabilityManager.isCvbsMode()) {
             createAutoBestHdrResolution(psb);
@@ -268,8 +270,10 @@ public class HdrSliceProvider extends MediaSliceProvider {
         if (mDisplayCapabilityManager.getSupportedHdrOutputTypes() == 0) {
             psb.setEmbeddedPreference(
                     new RowBuilder()
+                            .setKey(getContext().getString(R.string.dynamic_range_and_color_format_title))
                             .setTitle(getContext().getString(R.string.dynamic_range_and_color_format_title))
-                            .setSubtitle(hdrFormatToTitle(mDisplayCapabilityManager.getPreferredFormat())));
+                            .setSubtitle(hdrFormatToTitle(mDisplayCapabilityManager.getPreferredFormat()))
+                            .setTargetSliceUri(sliceUri.toString()));
 
             psb.addPreference(
                     new RowBuilder()
@@ -302,8 +306,10 @@ public class HdrSliceProvider extends MediaSliceProvider {
 
             psb.setEmbeddedPreference(
                     new RowBuilder()
+                            .setKey(getContext().getString(R.string.dynamic_range_and_color_format_title))
                             .setTitle(getContext().getString(R.string.dynamic_range_and_color_format_title))
-                            .setSubtitle(subtitle));
+                            .setSubtitle(subtitle)
+                            .setTargetSliceUri(sliceUri.toString()));
 
             psb.addPreference(
                     new RowBuilder()
@@ -326,10 +332,12 @@ public class HdrSliceProvider extends MediaSliceProvider {
 
             psb.setEmbeddedPreference(
                     new RowBuilder()
+                            .setKey(getContext().getString(R.string.dynamic_range_and_color_format_title))
                             .setTitle(getContext().getString(R.string.dynamic_range_and_color_format_title))
                             .setSubtitle(autoColorAttr ?
                                     getContext().getString(R.string.color_format_auto_title)
-                                    : mDisplayCapabilityManager.getTitleByColorAttr(currentColorAttr)));
+                                    : mDisplayCapabilityManager.getTitleByColorAttr(currentColorAttr))
+                            .setTargetSliceUri(sliceUri.toString()));
 
             psb.addPreference(
                     new RowBuilder()

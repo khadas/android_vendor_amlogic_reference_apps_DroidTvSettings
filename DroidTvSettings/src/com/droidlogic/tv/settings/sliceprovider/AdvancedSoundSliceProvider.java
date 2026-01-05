@@ -87,14 +87,16 @@ public class AdvancedSoundSliceProvider extends MediaSliceProvider {
     String surroundPassthroughSetting = mAdvancedSoundManager.getSurroundPassthroughSetting();
 
     psb.setEmbeddedPreference(
-        new RowBuilder()
-            .setTitle(getContext().getString(R.string.surround_sound_switch_title))
-            .addSwitch(
-                generatePendingIntent(
-                    getContext(),
-                    MediaSliceConstants.ACTION_SURROUND_SOUND_ENABLED,
-                    AdvancedSoundSliceBroadcastReceiver.class),
-                !surroundPassthroughSetting.equals(AdvancedSoundManager.VAL_SURROUND_SOUND_NEVER)));
+            new RowBuilder()
+                    .setKey(getContext().getString(R.string.surround_sound_switch_title))
+                    .setTitle(getContext().getString(R.string.surround_sound_switch_title))
+                    .addSwitch(
+                            generatePendingIntent(
+                                    getContext(),
+                                    MediaSliceConstants.ACTION_SURROUND_SOUND_ENABLED,
+                                    AdvancedSoundSliceBroadcastReceiver.class),
+                            !surroundPassthroughSetting.equals(AdvancedSoundManager.VAL_SURROUND_SOUND_NEVER))
+                    .setTargetSliceUri(sliceUri.toString()));
 
     return psb.build();
   }
@@ -105,7 +107,10 @@ public class AdvancedSoundSliceProvider extends MediaSliceProvider {
     psb.addScreenTitle(
         new RowBuilder().setTitle(getContext().getString(R.string.advanced_sound_settings_title)));
     psb.setEmbeddedPreference(
-        new RowBuilder().setTitle(getContext().getString(R.string.advanced_sound_settings_title)));
+            new RowBuilder()
+                    .setKey(getContext().getString(R.string.advanced_sound_settings_title))
+                    .setTitle(getContext().getString(R.string.advanced_sound_settings_title))
+                    .setTargetSliceUri(sliceUri.toString()));
 
     if (!initAdvancedSoundManager(sliceUri)) {
       return psb.build();

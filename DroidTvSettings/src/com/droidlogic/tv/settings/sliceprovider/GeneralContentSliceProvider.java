@@ -45,8 +45,9 @@ public class GeneralContentSliceProvider extends SliceProvider {
     private Slice createNetFlixEsnSlice(Uri sliceUri) {
         final PreferenceSliceBuilder psb = new PreferenceSliceBuilder(getContext(), sliceUri);
 
-        if (!getContext().getPackageManager().hasSystemFeature("droidlogic.software.netflix"))
+        if (!getContext().getPackageManager().hasSystemFeature("droidlogic.software.netflix")) {
             return null;
+        }
 
         if (!GeneralContentManager.isInit()) {
             mGeneralContentManager = GeneralContentManager.getGeneralContentManager(getContext());
@@ -59,11 +60,13 @@ public class GeneralContentSliceProvider extends SliceProvider {
 
         psb.setEmbeddedPreference(
                 new RowBuilder()
+                        .setKey("Netflix Information")
                         .setTitle("Netflix Information")
                         .setSubtitle(getContext().getString(R.string.netflix_esn_title) + ": "
                                 + mGeneralContentManager.getNetflixEsn() + "\n"
                                 + getContext().getString(R.string.hailstorm_ver) + ": "
-                                + mSystemControlManager.getPropertyString("ro.vendor.hailstorm.version", "no")));
+                                + mSystemControlManager.getPropertyString("ro.vendor.hailstorm.version", "no"))
+                        .setTargetSliceUri(sliceUri.toString()));
 
         // force to refresh Netflix ESN next time
         mGeneralContentManager.setNetflixEsn(null);

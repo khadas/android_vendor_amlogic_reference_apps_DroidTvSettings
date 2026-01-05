@@ -58,7 +58,9 @@ public class HdmiOptionsSliceProvider extends MediaSliceProvider {
                         .setTitle(getContext().getString(R.string.hdmi_options_title)));
         psb.setEmbeddedPreference(
                 new RowBuilder()
-                        .setTitle(getContext().getString(R.string.hdmi_options_title)));
+                        .setKey(getContext().getString(R.string.hdmi_options_title))
+                        .setTitle(getContext().getString(R.string.hdmi_options_title))
+                        .setTargetSliceUri(sliceUri.toString()));
 
         if (mDisplayCapabilityManager.isShowColorFormatConverter()) {
             updateColorFormatConvert(psb);

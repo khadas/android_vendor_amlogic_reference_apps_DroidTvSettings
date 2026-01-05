@@ -61,7 +61,9 @@ public class PowerBehaviorSliceProvider extends MediaSliceProvider {
 
         psb.setEmbeddedPreference(
                 new RowBuilder()
-                    .setTitle(getContext().getString(R.string.power_on_behavior)));
+                        .setKey(getContext().getString(R.string.power_on_behavior))
+                        .setTitle(getContext().getString(R.string.power_on_behavior))
+                        .setTargetSliceUri(sliceUri.toString()));
         updatePowerBehaviorDetails(psb);
         return psb.build();
     }

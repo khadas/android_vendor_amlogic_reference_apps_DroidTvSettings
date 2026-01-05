@@ -49,7 +49,9 @@ public class PacketConfigProvider extends MediaSliceProvider {
                         .setTitle(getContext().getString(R.string.packet_config_title)));
         psb.setEmbeddedPreference(
                 new RowBuilder()
-                        .setTitle(getContext().getString(R.string.packet_config_title)));
+                        .setKey(getContext().getString(R.string.packet_config_title))
+                        .setTitle(getContext().getString(R.string.packet_config_title))
+                        .setTargetSliceUri(sliceUri.toString()));
 
         if (!PacketConfigManager.isInit()) {
             mPacketConfigManager = PacketConfigManager.getPacketConfigManager(getContext());

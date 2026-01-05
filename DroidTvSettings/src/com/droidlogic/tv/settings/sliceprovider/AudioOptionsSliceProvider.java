@@ -51,7 +51,9 @@ public class AudioOptionsSliceProvider extends MediaSliceProvider {
                         .setTitle(getContext().getString(R.string.audio_options_title)));
         psb.setEmbeddedPreference(
                 new RowBuilder()
-                        .setTitle(getContext().getString(R.string.audio_options_title)));
+                        .setKey(getContext().getString(R.string.audio_options_title))
+                        .setTitle(getContext().getString(R.string.audio_options_title))
+                        .setTargetSliceUri(sliceUri.toString()));
 
         if (!AudioOptionsManager.isInit()) {
             mAudioOptionsManager = AudioOptionsManager.getAudioOptionsManager(getContext());
@@ -62,11 +64,12 @@ public class AudioOptionsSliceProvider extends MediaSliceProvider {
                     new RowBuilder()
                             .setKey(getContext().getString(R.string.audio_options_dolby_preferred_output_key))
                             .setTitle(getContext().getString(R.string.audio_options_dolby_preferred_output_title))
-                            .setSubtitle(mAudioOptionsManager.isDolbyMATEnabled() ?
-                                    getContext().getString(R.string.audio_options_dolby_mat_title)
+                            .setSubtitle(mAudioOptionsManager.isDolbyMATEnabled()
+                                    ? getContext().getString(R.string.audio_options_dolby_mat_title)
                                     : getContext().getString(R.string.audio_options_dolby_digital_plus_title))
                             .setTargetSliceUri(
-                                    MediaSliceUtil.generateTargetSliceUri(MediaSliceConstants.DOLBY_PREFERRED_OUTPUT_PATH)));
+                                    MediaSliceUtil
+                                            .generateTargetSliceUri(MediaSliceConstants.DOLBY_PREFERRED_OUTPUT_PATH)));
         }
 
         psb.addPreference(
@@ -77,12 +80,9 @@ public class AudioOptionsSliceProvider extends MediaSliceProvider {
                                 generatePendingIntent(
                                         getContext(),
                                         MediaSliceConstants.SHOW_AUDIO_AV_SYNC_TUNING_WARNING,
-                                        AVSyncTuningActivity.class)
-                        )
-        );
+                                        AVSyncTuningActivity.class)));
         return psb.build();
     }
-
 
     private Slice createDolbyPreferredOutputSlice(Uri sliceUri) {
         final PreferenceSliceBuilder psb = new PreferenceSliceBuilder(getContext(), sliceUri);
