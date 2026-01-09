@@ -87,9 +87,9 @@ public class DisplayFragment extends SettingsPreferenceFragment implements Prefe
         &&(SystemProperties.getBoolean("ro.vendor.platform.has.bdsuimode", false) == false);
         final Preference outputmodePref = findPreference(KEY_OUTPUTMODE);
         if (SettingsConstant.needGTVFeature(getContext())) {
-            outputmodePref.setVisible(false);
+            outputmodePref.setEnabled(false);
         } else {
-            outputmodePref.setVisible(SettingsConstant.needScreenResolutionFeture(getContext()) && !tvFlag);
+            outputmodePref.setEnabled(SettingsConstant.needScreenResolutionFeture(getContext()) && !tvFlag);
         }
 
         mDisplayModeMultiTimingPref = findPreference(KEY_DISPLAY_MODE_MULTI_TIMING);
@@ -98,7 +98,7 @@ public class DisplayFragment extends SettingsPreferenceFragment implements Prefe
         }
 
         final Preference screenPositionPref = findPreference(KEY_POSITION);
-        screenPositionPref.setVisible(!tvFlag);
+        screenPositionPref.setEnabled(!tvFlag);
 
         final Preference sdrPref = findPreference(KEY_SDR);
         sdrPref.setVisible(false);
@@ -107,30 +107,30 @@ public class DisplayFragment extends SettingsPreferenceFragment implements Prefe
         hdrPref.setVisible(false);
 
         final Preference dvPref =(Preference) findPreference(KEY_DOLBY_VISION);
-        dvPref.setVisible((SystemProperties.getBoolean("vendor.system.support.dolbyvision", false) == true)
+        dvPref.setEnabled((SystemProperties.getBoolean("vendor.system.support.dolbyvision", false) == true)
             && tvFlag);
 
         mAllmPref = (ListPreference) findPreference(KEY_ALLM_MODE);
         mAllmPref.setOnPreferenceChangeListener(this);
-        mAllmPref.setVisible(SystemProperties.getBoolean("ro.vendor.debug.allm", false));
+        mAllmPref.setEnabled(SystemProperties.getBoolean("ro.vendor.debug.allm", false));
 
         mAllmPref = (ListPreference) findPreference(KEY_GAME_CONTENT_TYPE);
         mAllmPref.setOnPreferenceChangeListener(this);
-        mAllmPref.setVisible(SystemProperties.getBoolean("ro.vendor.debug.allm", false));
+        mAllmPref.setEnabled(SystemProperties.getBoolean("ro.vendor.debug.allm", false));
         mQmsDisablePref = findPreference(DEVICE_DISPLAY_QMS_STATE);
         mQmsDisablePref.setOnPreferenceChangeListener(this);
         mQmsDisablePref.setChecked(mDisplayCapabilityManager.getQmsState());
-        mQmsDisablePref.setVisible(mDisplayCapabilityManager.isShowQmsSwitch());
+        mQmsDisablePref.setEnabled(mDisplayCapabilityManager.isShowQmsSwitch());
 
         mDiagnosisPref = findPreference(PREF_HDMI_DIAGNOSIS_KEY);
         mDiagnosisPref.setOnPreferenceChangeListener(this);
         mDiagnosisPref.setChecked(mHdmiOptionsContentManager.getHdmiDiagnosisEnabled());
-        mDiagnosisPref.setVisible(SettingsConstant.isDevelopmentSettingsEnabled(getContext()));
+        mDiagnosisPref.setEnabled(SettingsConstant.isDevelopmentSettingsEnabled(getContext()));
 
         mHdmiRxDiagnosisPref = findPreference(HDMI_RX_DIAGNOSIS_KEY);
         mHdmiRxDiagnosisPref.setOnPreferenceChangeListener(this);
         mHdmiRxDiagnosisPref.setChecked(mHdmiOptionsContentManager.getHdmiRxDiagnosisEnabled());
-        mHdmiRxDiagnosisPref.setVisible(SettingsConstant.isDevelopmentSettingsEnabled(getContext()));
+        mHdmiRxDiagnosisPref.setEnabled(SettingsConstant.isDevelopmentSettingsEnabled(getContext()));
 
         final Preference PREF_HDMI_DEBUG = findPreference(PREF_HDMI_DEBUG_KEY);
         PREF_HDMI_DEBUG.setVisible(SettingsConstant.isDevelopmentSettingsEnabled(getContext()));
