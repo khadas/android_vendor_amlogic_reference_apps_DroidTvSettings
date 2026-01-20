@@ -2580,6 +2580,8 @@
     <string name="pal">PAL</string>
     <string name="pq_color_temperature">Color Temperature</string>
     <string name="pq_aspect_ratio">Aspect Ratio</string>
+    <string name="pq_sbtm_title">SBTM mode</string>
+    <string name="pq_sbtm_mode_prompt">Current system supported SDTM mode: <xliff:g id="mode">%1$s</xliff:g>. Please select a supported mode.</string>
     <string name="pq_ai_pq">AI PQ</string>
     <string name="pq_ai_pq_sr">AI-PQ/AI-SR</string>
     <string name="ai_sr_enable" translatable="false">Enable AI SR</string>
@@ -2612,6 +2614,7 @@
     <string name="pq_mode_du">down up mode</string>
     <string name="pq_mode_3d_to_2d">3D to 2D</string>
     <string name="pq_custom">Custom Settings</string>
+    <string name="pq_osd_custom">OSD PQ</string>
     <string name="pq_backlight_settings">Backlight Settings</string>
     <string name="pq_picture_advanced">Advanced</string>
     <string name="pq_picture_advanced_dynamic_tone_mapping">Dynamic Tone Mapping</string>

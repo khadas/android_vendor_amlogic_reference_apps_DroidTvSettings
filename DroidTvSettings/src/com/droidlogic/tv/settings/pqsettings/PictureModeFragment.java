@@ -18,6 +18,8 @@ package com.droidlogic.tv.settings.pqsettings;
 
 import android.content.Intent;
 import android.os.Bundle;
+
+import android.widget.Toast;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import android.text.TextUtils;
@@ -31,12 +33,16 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
 
     private static final String TAG = "PictureModeFragment";
     private static final String PQ_AI_PQ = "ai_pq";
+    private static final String PQ_SBTM = "pq_sbtm";
     private static final String PQ_CUSTOM = "pq_custom";
+    private static final String PQ_OSD = "pq_osd_custom";
     private static final String PQ_ASPECT_RATIO = "pq_aspect_ratio";
     private static final String PQ_BACKLIGHT = "pq_backlight";
     private static final String PQ_ALLRESET = "pq_allreset";
 
     private PQSettingsManager mPQSettingsManager;
+
+    private ListPreference mSBTMPref;
 
     public static PictureModeFragment newInstance() {
         return new PictureModeFragment();
@@ -59,6 +65,11 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
             aspectratioPref.setEnabled(false);
         }
 
+        mSBTMPref = (ListPreference) findPreference(PQ_SBTM);
+        mSBTMPref.setValueIndex(mPQSettingsManager.getSBTMStatus());
+        mSBTMPref.setOnPreferenceChangeListener(this);
+        mSBTMPref.setEnabled(mPQSettingsManager.getSBTMSupportMode() != 0);
+
         final Preference aipqPref = (Preference) findPreference(PQ_AI_PQ);
 
         if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_AI_PQ)
@@ -66,6 +77,13 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
             aipqPref.setEnabled(true);
         } else {
             aipqPref.setEnabled(false);
+        }
+
+        final Preference osd_pq = (Preference) findPreference(PQ_OSD);
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_OSD_PICTURE_MODE)) {
+            osd_pq.setEnabled(true);
+        } else {
+            osd_pq.setEnabled(false);
         }
 
         final Preference backlightPref = (Preference) findPreference(PQ_BACKLIGHT);
@@ -105,8 +123,38 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
         if (TextUtils.equals(preference.getKey(), PQ_ASPECT_RATIO)) {
             final int selection = Integer.parseInt((String) newValue);
             mPQSettingsManager.setAspectRatio(selection);
+        } else if (TextUtils.equals(preference.getKey(), PQ_SBTM)) {
+            final int selection = Integer.parseInt((String) newValue);
+            setSBTMtatus(mPQSettingsManager.getSBTMSupportMode(), selection);
+            mSBTMPref.setValueIndex(mPQSettingsManager.getSBTMStatus());
+            return false;
         }
         return true;
+    }
+
+    private void setSBTMtatus(int supportMode, int selection) {
+        if (supportMode > PQSettingsManager.SBTM_SUPPORT_MODE_DR_DM) {
+            mPQSettingsManager.setSBTMStatus(selection);
+            return;
+        }
+        // support: 1 select: 2
+        // support: 2 select: 1
+        if (supportMode == PQSettingsManager.SBTM_SUPPORT_MODE_GR_DM
+            && selection == PQSettingsManager.SBTM_SUPPORT_MODE_DR_DM) {
+            showSBTMErrorToast("grdm");
+            return;
+        }
+        if (supportMode == PQSettingsManager.SBTM_SUPPORT_MODE_DR_DM
+                && selection == PQSettingsManager.SBTM_SUPPORT_MODE_GR_DM) {
+            showSBTMErrorToast("drdm");
+            return;
+        }
+        mPQSettingsManager.setSBTMStatus(selection);
+    }
+
+    private void showSBTMErrorToast(String supportMode) {
+        String errorMessage = getActivity().getString(R.string.pq_sbtm_mode_prompt, supportMode);
+        Toast.makeText(getActivity().getApplication(), errorMessage, Toast.LENGTH_LONG).show();
     }
 
     @Override

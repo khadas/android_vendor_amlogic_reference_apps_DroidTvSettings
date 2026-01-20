@@ -23,12 +23,24 @@
         android:key="pq_custom"
         android:title="@string/pq_custom" />
 
+    <Preference
+        android:fragment="com.droidlogic.tv.settings.pqsettings.AdjustOsdValueFragment"
+        android:key="pq_osd_custom"
+        android:title="@string/pq_osd_custom" />
+
     <ListPreference
         android:key="pq_aspect_ratio"
         android:persistent="false"
         android:entries="@array/pq_aspect_ratio_entries"
         android:entryValues="@array/pq_aspect_ratio_entry_values"
         android:title="@string/pq_aspect_ratio"
+        android:summary="%s" />
+    <ListPreference
+        android:key="pq_sbtm"
+        android:persistent="false"
+        android:entries="@array/pq_sbtm_entries"
+        android:entryValues="@array/pq_sbtm_entry_values"
+        android:title="@string/pq_sbtm_title"
         android:summary="%s" />
     <Preference
         android:key="ai_pq"

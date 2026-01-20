@@ -27,6 +27,9 @@ public class PQSettingsManager {
     public static final String TAG = "PQSettingsManager";
     private final int mSave = 1;
 
+    public static final int SBTM_SUPPORT_MODE_GR_DM = 1;
+    public static final int SBTM_SUPPORT_MODE_DR_DM = 2;
+
     SystemControlManager mSystemControlManager;
     DroidPqManager mDroidPqManager;
     public PQSettingsManager (Context context) {
@@ -81,6 +84,36 @@ public class PQSettingsManager {
     public void setSharpness(int step) {
         logDebug(TAG, false, "setSharpness: " + step);
         mDroidPqManager.setSharpness(getSharpnessStatus() + step, 1);
+    }
+
+    public int getOsdBrightnessStatus () {
+        int value = mDroidPqManager.getOSDBrightness();
+        logDebug(TAG, false, "getOsdBrightnessStatus : " + value);
+        return value;
+    }
+
+    public int getOsdContrastStatus () {
+        int value = mDroidPqManager.getOSDContrast();
+        logDebug(TAG, false, "getOsdContrastStatus : " + value);
+        return value;
+    }
+
+    public int getOsdSaturationStatus () {
+        int value = mDroidPqManager.getOSDSaturation();
+        logDebug(TAG, false, "getOsdSaturationStatus : " + value);
+        return value;
+    }
+
+    public int getOsdSharpnessStatus () {
+        int value = mDroidPqManager.getOsdSharpnessLevel();
+        logDebug(TAG, false, "getOsdSharpnessStatus : " + value);
+        return value;
+    }
+
+    public int getOsdHueStatus () {
+        int value = mDroidPqManager.getOSDHue();
+        logDebug(TAG, false, "getOsdHueStatus : " + value);
+        return value;
     }
 
     public boolean getOsdSharpnessEnabled() {
@@ -148,6 +181,52 @@ public class PQSettingsManager {
         } else {
             return Aspect_Ratio_Mode.ASPEC_RATIO_AUTO.toInt();
         }
+    }
+
+    public int getSBTMStatus() {
+        int SBTMStatus = 0;//mSystemControlManager.GetSBTMMode();
+        logDebug(TAG, true, "SBTMStatus:" + SBTMStatus);
+        return SBTMStatus;
+    }
+
+    public void setSBTMStatus(int state) {
+        //mSystemControlManager.SetSBTMMode(state);
+    }
+
+    public int getSBTMSupportMode() {
+        int SBTMSupportMode = 0;//mSystemControlManager.GetSBTMSupportMode();
+        logDebug(TAG, true, "SBTMSupportMode:" + SBTMSupportMode);
+        return SBTMSupportMode;
+    }
+
+    public void setOsdBrightness(int step) {
+        logDebug(TAG, false, "setOsdBrightness step : " + step);
+        int brightness = mDroidPqManager.getOSDBrightness();
+        mDroidPqManager.setOSDBrightness(brightness + step, 1);
+    }
+
+    public void setOsdContrast(int step) {
+        logDebug(TAG, false, "setOsdContrast step : " + step);
+        int contrast = mDroidPqManager.getOSDContrast();
+        mDroidPqManager.setOSDContrast(contrast + step, 1);
+    }
+
+    public void setOsdSaturation(int step) {
+        logDebug(TAG, false, "setOsdSaturation step : " + step);
+        int saturation = mDroidPqManager.getOSDSaturation();
+        mDroidPqManager.setOSDSaturation(saturation + step, 1);
+    }
+
+    public void setOsdSharpness(int step) {
+        logDebug(TAG, false, "setOsdSharpness step : " + step);
+        int sharpness = mDroidPqManager.getOsdSharpnessLevel();
+        mDroidPqManager.setOsdSharpnessLevel(sharpness + step, 1);
+    }
+
+    public void setOsdHue(int step) {
+        logDebug(TAG, false, "setOsdHue step : " + step);
+        int sharpness = mDroidPqManager.getOSDHue();
+        mDroidPqManager.setOSDHue(sharpness + step, 1);
     }
 
     public void setAspectRatio(int mode) {

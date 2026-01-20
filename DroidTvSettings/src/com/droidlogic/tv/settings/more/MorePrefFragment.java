@@ -213,11 +213,7 @@ public class MorePrefFragment extends SettingsPreferenceFragment implements Pref
         }
 
         TwoStatePreference enableOsdSharpnessPref = (TwoStatePreference) findPreference(KEY_ENABLE_OSD_SHARPNESS);
-        enableOsdSharpnessPref.setOnPreferenceChangeListener(this);
-        enableOsdSharpnessPref.setChecked(mPQSettingsManager.getOsdSharpnessEnabled());
-        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_OSD_SHARPNESS)) {
-            enableOsdSharpnessPref.setEnabled(false);
-        }
+        enableOsdSharpnessPref.setVisible(false);
 
         if (DroidUtils.hasGtvsUiMode()) {
             Log.i(TAG, "hide powerkey_action");

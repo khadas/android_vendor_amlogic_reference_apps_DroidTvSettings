@@ -777,6 +777,19 @@
         <item>3</item>
     </string-array>
 
+
+    <string-array name="pq_sbtm_entries">
+        <item>off</item>
+        <item>grdm</item>
+        <item>drdm</item>
+    </string-array>
+    <string-array name="pq_sbtm_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+
     <string-array name="pq_dnr_entries">
         <item>off</item>
         <item>low</item>
