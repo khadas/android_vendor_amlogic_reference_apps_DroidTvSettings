@@ -218,7 +218,13 @@ public class ScreenResolutionFragment extends SettingsPreferenceFragment impleme
             mColorFormat.setVisible(!isOnDolbyVisionMode);
             mColorFormat.setEnabled(!isOnDolbyVisionMode);
             String currentColorFormat = mDisplayCapabilityManager.getCurrentColorAttribute();
-            mColorFormat.setSummary(mDisplayCapabilityManager.getTitleByColorAttr(currentColorFormat));
+            boolean autoColorAttr = (mDisplayCapabilityManager.isHdrPreference()
+                    && currentColorFormat.contains("8bit"));
+            String colorFormatSummary = autoColorAttr ?
+                    getString(R.string.color_format_auto_title)
+                    : mDisplayCapabilityManager.getTitleByColorAttr(currentColorFormat);
+            Log.i(TAG, "currentColorFormat: " + currentColorFormat + " colorFormatSummary: " + colorFormatSummary);
+            mColorFormat.setSummary(colorFormatSummary);
 
             // dolby vision
             mDolbyVisionPref.setVisible(isOnDolbyVisionMode);

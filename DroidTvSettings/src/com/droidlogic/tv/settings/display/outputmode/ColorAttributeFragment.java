@@ -142,7 +142,7 @@ public class ColorAttributeFragment extends SettingsPreferenceFragment {
         }
         if (actions.size() == 0) {
             actions.add(new Action.Builder().key(DEFAULT_VALUE)
-                .title(DEFAULT_TITLE)
+                .title(getString(R.string.color_format_auto_title))
                 .checked(true).build());
         }
         return actions;
