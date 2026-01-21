@@ -42,10 +42,10 @@ public class MpegManager {
     public static final String SYSTEM_SETTINGS_DEFAULT_AUDIO_LANGUAGE = "eng";
     public static final String SYSTEM_SETTINGS_DEFAULT_LABEL_LANGUAGE = "eng";
     public static final String SYSTEM_SETTINGS_DEFAULT_ACCESSIBILITY_MODE = "0";
-    public static final String SYSTEM_SETTINGS_DEFAULT_DRC_EFFECT = "0";
+    public static final String SYSTEM_SETTINGS_DEFAULT_DRC_EFFECT = "-2";
     public static final String SYSTEM_SETTINGS_DEFAULT_TARGET_DEVICE = "-128.0";
-    public static final int SYSTEM_SETTINGS_DEFAULT_DRC_BOOST_FACTOR = 0;
-    public static final int SYSTEM_SETTINGS_DEFAULT_DRC_ATTENUATION_FACTOR = 0;
+    public static final int SYSTEM_SETTINGS_DEFAULT_DRC_BOOST_FACTOR = 100;
+    public static final int SYSTEM_SETTINGS_DEFAULT_DRC_ATTENUATION_FACTOR = 100;
     public static final boolean SYSTEM_SETTINGS_DEFAULT_DRC_ALBUM_MODE = false;
 
     private static final String PROP_MPEGH_ASI_UPDATE = "persist.vendor.media.audio.mpegh.asi_update";

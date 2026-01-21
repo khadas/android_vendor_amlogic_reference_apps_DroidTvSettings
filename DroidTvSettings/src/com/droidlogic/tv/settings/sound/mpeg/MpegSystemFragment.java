@@ -91,13 +91,16 @@ public class MpegSystemFragment extends SettingsPreferenceFragment implements Pr
 
         mDrcBoostFactorPref = (Preference) findPreference(DRC_BOOST_FACTOR_KEY);
         mDrcBoostFactorPref.setSummary(mMpegManager.getDrcBoostFactor() + "%");
+        mDrcBoostFactorPref.setVisible(false);
 
         mDrcAttenuationFactorPref = (Preference) findPreference(DRC_ATTENUATION_FACTOR_KEY);
         mDrcAttenuationFactorPref.setSummary(mMpegManager.getDrcAttenuationFactor() + "%");
+        mDrcAttenuationFactorPref.setVisible(false);
 
         mEnableDrcAlbumModePref = (TwoStatePreference) findPreference(DRC_ALBUM_MODE_KEY);
         mEnableDrcAlbumModePref.setOnPreferenceChangeListener(this);
         mEnableDrcAlbumModePref.setChecked(mMpegManager.isDrcAlbumModeEnabled());
+        mEnableDrcAlbumModePref.setVisible(false);
 
         resetLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
@@ -121,6 +124,7 @@ public class MpegSystemFragment extends SettingsPreferenceFragment implements Pr
         mDrcModePref.setValue(mMpegManager.getDrcMode());
         mDrcBoostFactorPref.setSummary(mMpegManager.getDrcBoostFactor() + "%");
         mDrcAttenuationFactorPref.setSummary(mMpegManager.getDrcAttenuationFactor() + "%");
+        mEnableDrcAlbumModePref.setChecked(mMpegManager.isDrcAlbumModeEnabled());
     }
 
     @Override
