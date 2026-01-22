@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!--  Copyright (C) 2014 The Android Open Source Project
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2014 The Android Open Source Project
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -12,81 +12,461 @@
      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
      See the License for the specific language governing permissions and
      limitations under the License.
- -->
-
-<resources xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string-array name="sleep_timeout_entries">
-    <item msgid="7643657925154052320">"5 minutos"</item>
-    <item msgid="6144296358870917421">"15 minutos"</item>
-    <item msgid="1532366273541603403">"30 minutos"</item>
-    <item msgid="2085428169229240524">"1 hora"</item>
-    <item msgid="1721833099003792021">"2 horas"</item>
-  </string-array>
-  <string-array name="device_energy_saver_sleep_timeout_entries">
-    <item msgid="6307555102195450269">"15 minutos"</item>
-    <item msgid="258357076819815564">"20 minutos"</item>
-    <item msgid="5804127335928888034">"30 minutos"</item>
-    <item msgid="925893486812178922">"1 hora"</item>
-    <item msgid="5078514399046733929">"4 horas"</item>
-    <item msgid="4734498910045400535">"8 horas"</item>
-    <item msgid="5969796901648455583">"12 horas"</item>
-    <item msgid="5034242362688847963">"24 horas"</item>
-    <item msgid="940743686898651116">"Nunca"</item>
-  </string-array>
-  <string-array name="device_energy_saver_attentive_timeout_entries">
-    <item msgid="3361047879614054539">"4 horas"</item>
-    <item msgid="680279399507109560">"6 horas"</item>
-    <item msgid="8718228763761076871">"8 horas"</item>
-    <item msgid="4952174685842622512">"Nunca"</item>
-  </string-array>
-  <string-array name="captioning_typeface_selector_titles">
-    <item msgid="890926483922346934">"Predeterminado"</item>
-    <item msgid="3343022995357433227">"Sen serifas"</item>
-    <item msgid="5638318073828379963">"Condensada sen serifas"</item>
-    <item msgid="7195810992054707804">"Monoespazado sen serifas"</item>
-    <item msgid="3746382747920668734">"Con serifas"</item>
-    <item msgid="5506326688955062027">"Monoespazado con serifas"</item>
-    <item msgid="8403464187584231231">"Informal"</item>
-    <item msgid="6220546425366299741">"Cursiva"</item>
-    <item msgid="1456504206632415023">"Versaleta"</item>
-  </string-array>
-  <string-array name="captioning_font_size_selector_titles">
-    <item msgid="2544683044075498815">"Moi pequeno"</item>
-    <item msgid="4812733698855185131">"Pequeno"</item>
-    <item msgid="628695363180883207">"Normal"</item>
-    <item msgid="7397980392121949818">"Grande"</item>
-    <item msgid="8774213681644780958">"Moi grande"</item>
-  </string-array>
-  <string-array name="captioning_edge_type_selector_titles">
-    <item msgid="4482240152068132930">"Ningún"</item>
-    <item msgid="8734279541070888851">"Contorno"</item>
-    <item msgid="4018027888850818563">"Sombra"</item>
-    <item msgid="5156498342956725270">"Con relevo"</item>
-    <item msgid="3944101071491815363">"Afundido"</item>
-  </string-array>
-  <string-array name="captioning_opacity_selector_titles">
-    <item msgid="5486561918584724312">"25%"</item>
-    <item msgid="6571958570070138850">"50%"</item>
-    <item msgid="8127599536762217559">"75%"</item>
-    <item msgid="4680121960387090302">"100%"</item>
-  </string-array>
-  <string-array name="font_scale_entries">
-    <item msgid="6953338104484431184">"Pequeno"</item>
-    <item msgid="3988732129988118066">"Predeterminado"</item>
-    <item msgid="366536516474422757">"Grande"</item>
-    <item msgid="2224819763437549790">"O máis grande"</item>
-  </string-array>
-  <string-array name="wifi_peap_phase2_entries">
-    <item msgid="5504589898033185752">"Ningún"</item>
-    <item msgid="7421097083214266845">"MSCHAPV2"</item>
-    <item msgid="1160776373339603784">"GTC"</item>
-  </string-array>
-  <string-array name="wifi_phase2_entries">
-    <item msgid="9208428577430898855">"Ningún"</item>
-    <item msgid="299855611943030840">"PAP"</item>
-    <item msgid="4168234302019013836">"MSCHAP"</item>
-    <item msgid="3665868694672130423">"MSCHAPV2"</item>
-    <item msgid="1778635393795831325">"GTC"</item>
-  </string-array>
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string-array name="surround_sound_entries">
+        <item>@string/surround_sound_auto_summary</item>
+        <item>@string/surround_sound_none_summary</item>
+        <item>@string/surround_sound_passthrough_summary</item>
+    </string-array>
+    <string-array name="surround_sound_entry_values">
+        <item>automático</item>
+        <item>nunca</item>
+        <item>pasar por</item>
+    </string-array>
+    <string-array name="key_ac4_enhancer_switch_entries">
+        <item>@string/key_ac4_enhancer_switch_off</item>
+        <item>@string/key_ac4_enhancer_switch_low</item>
+        <item>@string/key_ac4_enhancer_switch_medium</item>
+        <item>@string/key_ac4_enhancer_switch_high</item>
+    </string-array>
+    <string-array name="key_ac4_enhancer_switch_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="dolby_down_mix_mode_entries">
+        <item>son envolvente</item>
+        <item>son estéreo</item>
+    </string-array>
+    <string-array name="dolby_own_mix_mode_entry_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="ai_de_gain_entries">
+        <item>@string/ai_de_gain_off_summary</item>
+        <item>@string/ai_de_gain_comfort_summary</item>
+        <item>@string/ai_de_gain_focus_summary</item>
+        <item>@string/ai_de_gain_isolate_summary</item>
+    </string-array>
+    <string-array name="ai_de_gain_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="dolby_sounds_entries">
+        <item>LINE</item>
+        <item>RF</item>
+    </string-array>
+    <string-array name="dolby_sounds_entry_values">
+        <item>saída de liña</item>
+        <item>rf</item>
+    </string-array>
+    <string-array name="dap_mode_entries">
+        <item>apagado</item>
+        <item>película</item>
+        <item>música</item>
+        <item>noite</item>
+        <item>usuario</item>
+    </string-array>
+    <string-array name="dap_mode_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="dap_geq_entries">
+        <item>apagado</item>
+        <item>por defecto</item>
+        <item>aberto</item>
+        <item>ricos</item>
+        <item>enfocado</item>
+        <item>usuario</item>
+    </string-array>
+    <string-array name="dap_geq_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string-array name="dap_2_4_surround_virtualizer_mode_entries">
+        <item>OFF (desactiva o virtualizador de altofalantes para todo o contido)</item>
+        <item>ON (activa o Speaker Virtualizer para todo o contido)</item>
+        <item>AUTO (activa só o Speaker Virtualizer para o contido Dolby Atmos)</item>
+    </string-array>
+    <string-array name="dap_2_4_surround_virtualizer_mode_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="dap_2_4_leveler_setting_entries">
+        <item>OFF</item>
+        <item>ON</item>
+        <item>AUTO</item>
+    </string-array>
+    <string-array name="dap_2_4_leveler_setting_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="key_hpeq_band_num_debug_entries">
+        <item>5 bandas</item>
+        <item>7 banda</item>
+        <item>9 banda</item>
+    </string-array>
+    <string-array name="key_hpeq_band_num_debug_entry_values">
+        <item>5</item>
+        <item>7</item>
+        <item>9</item>
+    </string-array>
+    <string-array name="digital_sounds_box_entries">
+        <item>PCM</item>
+        <item>AUTO</item>
+        <item>Manual</item>
+        <item>Pasada</item>
+    </string-array>
+    <string-array name="digital_sounds_box_entry_values">
+        <item>pcm</item>
+        <item>automático</item>
+        <item>manual</item>
+        <item>pasar por</item>
+    </string-array>
+    <string-array name="digital_sounds_tv_entries">
+        <item>PCM</item>
+        <item>AUTO</item>
+        <item>Pasada</item>
+    </string-array>
+    <string-array name="digital_sounds_tv_entry_values">
+        <item>pcm</item>
+        <item>automático</item>
+    </string-array>
+    <string-array name="dts_sounds_entries">
+        <item>ON</item>
+        <item>OFF</item>
+    </string-array>
+    <string-array name="dts_sounds_entry_values">
+        <item>0</item>
+        <item>100</item>
+    </string-array>
+    <string-array name="dtsx_drc_mode_entries">
+        <item>ON</item>
+        <item>OFF</item>
+    </string-array>
+    <string-array name="dtsx_sounds_entry_values">
+        <item>1</item>
+        <item>0</item>
+    </string-array>
+    <string-array name="dts_custom_sounds_entries">
+        <item>0</item>
+        <item>100 %</item>
+    </string-array>
+    <string-array name="dts_custom_sounds_entry_values">
+        <item>0</item>
+        <item>100</item>
+    </string-array>
+    <string-array name="dolby_vision_entries">
+        <item>Dolby Vision DESACTIVADO</item>
+        <item>Dolby Vision Follow Sink</item>
+        <item>Dolby Vision Siga a fonte</item>
+    </string-array>
+    <string-array name="dolby_vision_entry_values">
+        <item>dolby_vision_off</item>
+        <item>dolby_vision_sink</item>
+        <item>dolby_vision_source</item>
+    </string-array>
+    <string-array name="tv_dts_dialog_enhancement_entries">
+        <item>apagado</item>
+        <item>Low</item>
+        <item>Midum</item>
+        <item>High</item>
+    </string-array>
+    <string-array name="tv_dts_dialog_enhancement_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="tv_dts_truvolume_entries">
+        <item>apagado</item>
+        <item>on</item>
+    </string-array>
+    <string-array name="tv_dts_truvolume_entry_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="tv_dts_bass_enhancement_entries">
+        <item>apagado</item>
+        <item>on</item>
+    </string-array>
+    <string-array name="tv_dts_bass_enhancement_entry_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="tv_sound_audio_source_select_entries">
+        <item>ATV</item>
+        <item>DTV</item>
+        <item>AV</item>
+        <item>HDMI</item>
+        <item>MEDIA</item>
+    </string-array>
+    <string-array name="tv_sound_audio_source_select_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="tv_karamic_source_entries">
+        <item>LineIn</item>
+        <item>USB</item>
+    </string-array>
+    <string-array name="tv_karamic_source_entry_values">
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_aspect_ratio_entries">
+        <item>automático</item>
+        <item>4: 3</item>
+        <item>panorama</item>
+        <item>pantalla completa</item>
+        <item>punto por punto</item>
+    </string-array>
+    <string-array name="pq_aspect_ratio_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_ai_pq_entries">
+        <item>apagado</item>
+        <item>baixo</item>
+        <item>medio</item>
+        <item>alto</item>
+    </string-array>
+    <string-array name="pq_ai_pq_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_ai_sr_entries">
+        <item>apagado</item>
+        <item>baixo</item>
+        <item>medio</item>
+        <item>alto</item>
+    </string-array>
+    <string-array name="pq_ai_sr_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_ai_color_entries">
+        <item>apagado</item>
+        <item>baixo</item>
+        <item>medio</item>
+        <item>alto</item>
+    </string-array>
+    <string-array name="pq_ai_color_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_dnr_entries">
+        <item>apagado</item>
+        <item>baixo</item>
+        <item>medio</item>
+        <item>alto</item>
+        <item>automático</item>
+    </string-array>
+    <string-array name="pq_dnr_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_management_entries">
+        <item>apagado</item>
+        <item>baixo</item>
+        <item>medio</item>
+        <item>alto</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_management_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_space_entries">
+        <item>automático</item>
+        <item>srgb/rec.709</item>
+        <item>dci-p3</item>
+        <item>adobe rgb</item>
+        <item>bt.2020</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_space_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_black_stretch_entries">
+        <item>apagado</item>
+        <item>baixo</item>
+        <item>medio</item>
+        <item>alto</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_black_stretch_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dnlp_entries">
+        <item>apagado</item>
+        <item>baixo</item>
+        <item>medio</item>
+        <item>alto</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dnlp_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_sr_entries">
+        <item>apagado</item>
+        <item>estándar</item>
+        <item>mellorar</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_sr_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="tv_sound_mode_entries">
+        <item>Dinámico</item>
+        <item>Estándar</item>
+        <item>Música</item>
+        <item>Novas</item>
+        <item>Película</item>
+        <item>Xogo</item>
+        <item>Noite</item>
+        <item>Usuario</item>
+    </string-array>
+    <string-array name="tv_sound_mode_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+    </string-array>
+    <string-array name="sound_dual_effect_entries">
+        <item>AUTO</item>
+        <item>Modo DTS</item>
+        <item>Modo Dolby</item>
+        <item>OFF</item>
+    </string-array>
+    <string-array name="sound_dual_effect_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="tv_offon_entries">
+        <item>apagado</item>
+        <item>on</item>
+    </string-array>
+    <string-array name="tv_offon_entry_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="tv_sound_output_device_entries">
+        <item>@string/title_tv_sound_output_device_auto</item>
+        <item>@string/title_tv_sound_output_device_speaker</item>
+        <item>@string/title_tv_sound_output_device_spdif</item>
+        <item>@string/title_tv_sound_output_device_hdmi_arc</item>
+        <item>@string/title_tv_sound_output_device_hdmi_out</item>
+        <item>@string/title_tv_sound_output_device_headphone</item>
+        <item>@string/title_tv_sound_output_device_usb</item>
+        <item>@string/title_tv_sound_output_device_bluetooth</item>
+    </string-array>
+    <string-array name="tv_sound_output_device_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+    </string-array>
+    <string-array name="allm_mode_entries">
+        <item>OFF</item>
+        <item>ON</item>
+    </string-array>
+    <string-array name="allm_mode_entry_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="game_content_type_entries">
+        <item>OFF</item>
+        <item>GRAPHICS</item>
+        <item>PHOTO</item>
+        <item>CINEMA</item>
+        <item>GAME</item>
+    </string-array>
+    <string-array name="game_content_type_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="wifi_ap_band_config_full">
+        <item>1</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="wifi_ap_band_summary_full">
+        <item>@string/wifi_ap_choose_2G</item>
+        <item>@string/wifi_ap_choose_5G</item>
+    </string-array>
+    <string-array name="wifi_tether_security">
+        <item>@string/wifi_security_wpa2</item>
+        <item>@string/wifi_security_none</item>
+    </string-array>
+    <string-array name="wifi_tether_security_values">
+        <item>1</item>
+        <item>0</item>
+    </string-array>
+    <string-array name="no_operation_standby_timeout_labels">
+        <item>nunca</item>
+        <item>1 horas</item>
+        <item>2 horas</item>
+        <item>3 horas</item>
+        <item>4 horas</item>
+        <item>8 horas</item>
+    </string-array>
+    <string-array name="scheduled_standby_timeout_labels">
+        <item>nunca</item>
+        <item>10 minutos</item>
+        <item>20 minutos</item>
+        <item>30 minutos</item>
+        <item>60 minutos</item>
+        <item>90 minutos</item>
+        <item>120 minutos</item>
+        <item>240 minutos</item>
+    </string-array>
 </resources>

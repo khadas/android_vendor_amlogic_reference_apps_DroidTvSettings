@@ -4,9 +4,9 @@ import android.content.Context;
 import android.hardware.hdmi.HdmiControlManager;
 import android.content.ContentResolver;
 import android.provider.Settings;
-
 import com.droidlogic.tv.settings.R;
 import static com.droidlogic.tv.settings.util.DroidUtils.logDebug;
+
 import com.droidlogic.app.DroidAudioManager;
 import com.droidlogic.app.DroidAudioEffect;
 
@@ -57,7 +57,7 @@ public class HdmiCecContentManager {
             mDroidAudioManager = DroidAudioManager.getInstance(mContext);
         }
         if (mDroidAudioEffect == null) {
-           mDroidAudioEffect = DroidAudioEffect.getInstance(context);
+            mDroidAudioEffect = DroidAudioEffect.getInstance(context);
         }
     }
 
@@ -95,7 +95,9 @@ public class HdmiCecContentManager {
         boolean cecEnabled = mHdmiControlManager.getHdmiCecEnabled()
                 == HdmiControlManager.HDMI_CEC_CONTROL_ENABLED;
 
-        return cecEnabled ? "Enabled" : "Disabled";
+        return cecEnabled ?
+                mContext.getString(R.string.enabled)
+                : mContext.getString(R.string.disabled);
     }
 
     public boolean getSoundbarModeStatus() {

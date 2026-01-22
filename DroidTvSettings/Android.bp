@@ -76,7 +76,7 @@ android_app {
         "src/**/*.java",
         "src/**/I*.aidl",
     ],
-    resource_dirs: ["res-twopanel"],
+    resource_dirs: ["res"],
     platform_apis: true,
     certificate: "platform",
     system_ext_specific: true,

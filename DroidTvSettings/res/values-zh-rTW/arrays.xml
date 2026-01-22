@@ -1,6 +1,472 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <string-array translatable="false" name="power_saver_auto_whitelist_apps">
-    <item>com.netflix.ninja</item>
-  </string-array>
+<!-- Copyright (C) 2014 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string-array name="surround_sound_entries">
+        <item>@string/surround_sound_auto_summary</item>
+        <item>@string/surround_sound_none_summary</item>
+        <item>@string/surround_sound_passthrough_summary</item>
+    </string-array>
+    <string-array name="surround_sound_entry_values">
+        <item>自動的</item>
+        <item>從不</item>
+        <item>通過</item>
+    </string-array>
+    <string-array name="key_ac4_enhancer_switch_entries">
+        <item>@string/key_ac4_enhancer_switch_off</item>
+        <item>@string/key_ac4_enhancer_switch_low</item>
+        <item>@string/key_ac4_enhancer_switch_medium</item>
+        <item>@string/key_ac4_enhancer_switch_high</item>
+    </string-array>
+    <string-array name="key_ac4_enhancer_switch_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="dolby_down_mix_mode_entries">
+        <item>環繞聲</item>
+        <item>立體聲</item>
+    </string-array>
+    <string-array name="dolby_own_mix_mode_entry_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="ai_de_gain_entries">
+        <item>@string/ai_de_gain_off_summary</item>
+        <item>@string/ai_de_gain_comfort_summary</item>
+        <item>@string/ai_de_gain_focus_summary</item>
+        <item>@string/ai_de_gain_isolate_summary</item>
+    </string-array>
+    <string-array name="ai_de_gain_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="dolby_sounds_entries">
+        <item>LINE</item>
+        <item>RF</item>
+    </string-array>
+    <string-array name="dolby_sounds_entry_values">
+        <item>線路輸出</item>
+        <item>rf</item>
+    </string-array>
+    <string-array name="dap_mode_entries">
+        <item>離開</item>
+        <item>電影</item>
+        <item>音樂</item>
+        <item>夜晚</item>
+        <item>用戶</item>
+    </string-array>
+    <string-array name="dap_mode_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="dap_geq_entries">
+        <item>離開</item>
+        <item>預設</item>
+        <item>打開</item>
+        <item>富有的</item>
+        <item>專注的</item>
+        <item>用戶</item>
+    </string-array>
+    <string-array name="dap_geq_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string-array name="dap_2_4_surround_virtualizer_mode_entries">
+        <item>關閉（禁用所有內容的揚聲器虛擬器）</item>
+        <item>ON（為所有內容啟用揚聲器虛擬器）</item>
+        <item>自動（僅針對杜比全景聲內容啟用揚聲器虛擬器）</item>
+    </string-array>
+    <string-array name="dap_2_4_surround_virtualizer_mode_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="dap_2_4_leveler_setting_entries">
+        <item>OFF</item>
+        <item>ON</item>
+        <item>AUTO</item>
+    </string-array>
+    <string-array name="dap_2_4_leveler_setting_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="key_hpeq_band_num_debug_entries">
+        <item>5頻段</item>
+        <item>7 頻段</item>
+        <item>9 頻段</item>
+    </string-array>
+    <string-array name="key_hpeq_band_num_debug_entry_values">
+        <item>5</item>
+        <item>7</item>
+        <item>9</item>
+    </string-array>
+    <string-array name="digital_sounds_box_entries">
+        <item>PCM</item>
+        <item>AUTO</item>
+        <item>手動的</item>
+        <item>穿越</item>
+    </string-array>
+    <string-array name="digital_sounds_box_entry_values">
+        <item>pcm</item>
+        <item>自動的</item>
+        <item>manual</item>
+        <item>通過</item>
+    </string-array>
+    <string-array name="digital_sounds_tv_entries">
+        <item>PCM</item>
+        <item>AUTO</item>
+        <item>穿越</item>
+    </string-array>
+    <string-array name="digital_sounds_tv_entry_values">
+        <item>pcm</item>
+        <item>自動的</item>
+    </string-array>
+    <string-array name="dts_sounds_entries">
+        <item>ON</item>
+        <item>OFF</item>
+    </string-array>
+    <string-array name="dts_sounds_entry_values">
+        <item>0</item>
+        <item>100</item>
+    </string-array>
+    <string-array name="dtsx_drc_mode_entries">
+        <item>ON</item>
+        <item>OFF</item>
+    </string-array>
+    <string-array name="dtsx_sounds_entry_values">
+        <item>1</item>
+        <item>0</item>
+    </string-array>
+    <string-array name="dts_custom_sounds_entries">
+        <item>0</item>
+        <item>100%</item>
+    </string-array>
+    <string-array name="dts_custom_sounds_entry_values">
+        <item>0</item>
+        <item>100</item>
+    </string-array>
+    <string-array name="dolby_vision_entries">
+        <item>杜比視界關閉</item>
+        <item>杜比視界跟隨接收器</item>
+        <item>杜比視界跟隨源</item>
+    </string-array>
+    <string-array name="dolby_vision_entry_values">
+        <item>dolby_vision_off</item>
+        <item>dolby_vision_sink</item>
+        <item>dolby_vision_source</item>
+    </string-array>
+    <string-array name="tv_dts_dialog_enhancement_entries">
+        <item>離開</item>
+        <item>Low</item>
+        <item>Midum</item>
+        <item>High</item>
+    </string-array>
+    <string-array name="tv_dts_dialog_enhancement_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="tv_dts_truvolume_entries">
+        <item>離開</item>
+        <item>在</item>
+    </string-array>
+    <string-array name="tv_dts_truvolume_entry_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="tv_dts_bass_enhancement_entries">
+        <item>離開</item>
+        <item>在</item>
+    </string-array>
+    <string-array name="tv_dts_bass_enhancement_entry_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="tv_sound_audio_source_select_entries">
+        <item>ATV</item>
+        <item>DTV</item>
+        <item>AV</item>
+        <item>HDMI</item>
+        <item>MEDIA</item>
+    </string-array>
+    <string-array name="tv_sound_audio_source_select_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="tv_karamic_source_entries">
+        <item>線路輸入</item>
+        <item>USB</item>
+    </string-array>
+    <string-array name="tv_karamic_source_entry_values">
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_aspect_ratio_entries">
+        <item>自動的</item>
+        <item>4：3</item>
+        <item>全景</item>
+        <item>全螢幕</item>
+        <item>點對點</item>
+    </string-array>
+    <string-array name="pq_aspect_ratio_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_ai_pq_entries">
+        <item>離開</item>
+        <item>低的</item>
+        <item>中等的</item>
+        <item>高的</item>
+    </string-array>
+    <string-array name="pq_ai_pq_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_ai_sr_entries">
+        <item>離開</item>
+        <item>低的</item>
+        <item>中等的</item>
+        <item>高的</item>
+    </string-array>
+    <string-array name="pq_ai_sr_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_ai_color_entries">
+        <item>離開</item>
+        <item>低的</item>
+        <item>中等的</item>
+        <item>高的</item>
+    </string-array>
+    <string-array name="pq_ai_color_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_dnr_entries">
+        <item>離開</item>
+        <item>低的</item>
+        <item>中等的</item>
+        <item>高的</item>
+        <item>自動的</item>
+    </string-array>
+    <string-array name="pq_dnr_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_management_entries">
+        <item>離開</item>
+        <item>低的</item>
+        <item>中間</item>
+        <item>高的</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_management_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_space_entries">
+        <item>自動的</item>
+        <item>srgb/rec.709</item>
+        <item>DCI-p3</item>
+        <item>土坯RGB</item>
+        <item>2020 年底前</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_space_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_black_stretch_entries">
+        <item>離開</item>
+        <item>低的</item>
+        <item>中間</item>
+        <item>高的</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_black_stretch_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dnlp_entries">
+        <item>離開</item>
+        <item>低的</item>
+        <item>中間</item>
+        <item>高的</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dnlp_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_sr_entries">
+        <item>離開</item>
+        <item>標準</item>
+        <item>提高</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_sr_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="tv_sound_mode_entries">
+        <item>動態的</item>
+        <item>標準</item>
+        <item>音樂</item>
+        <item>消息</item>
+        <item>電影</item>
+        <item>遊戲</item>
+        <item>夜晚</item>
+        <item>用戶</item>
+    </string-array>
+    <string-array name="tv_sound_mode_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+    </string-array>
+    <string-array name="sound_dual_effect_entries">
+        <item>AUTO</item>
+        <item>DTS模式</item>
+        <item>杜比模式</item>
+        <item>OFF</item>
+    </string-array>
+    <string-array name="sound_dual_effect_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="tv_offon_entries">
+        <item>離開</item>
+        <item>在</item>
+    </string-array>
+    <string-array name="tv_offon_entry_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="tv_sound_output_device_entries">
+        <item>@string/title_tv_sound_output_device_auto</item>
+        <item>@string/title_tv_sound_output_device_speaker</item>
+        <item>@string/title_tv_sound_output_device_spdif</item>
+        <item>@string/title_tv_sound_output_device_hdmi_arc</item>
+        <item>@string/title_tv_sound_output_device_hdmi_out</item>
+        <item>@string/title_tv_sound_output_device_headphone</item>
+        <item>@string/title_tv_sound_output_device_usb</item>
+        <item>@string/title_tv_sound_output_device_bluetooth</item>
+    </string-array>
+    <string-array name="tv_sound_output_device_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+    </string-array>
+    <string-array name="allm_mode_entries">
+        <item>OFF</item>
+        <item>ON</item>
+    </string-array>
+    <string-array name="allm_mode_entry_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="game_content_type_entries">
+        <item>OFF</item>
+        <item>GRAPHICS</item>
+        <item>PHOTO</item>
+        <item>CINEMA</item>
+        <item>GAME</item>
+    </string-array>
+    <string-array name="game_content_type_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="wifi_ap_band_config_full">
+        <item>1</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="wifi_ap_band_summary_full">
+        <item>@string/wifi_ap_choose_2G</item>
+        <item>@string/wifi_ap_choose_5G</item>
+    </string-array>
+    <string-array name="wifi_tether_security">
+        <item>@string/wifi_security_wpa2</item>
+        <item>@string/wifi_security_none</item>
+    </string-array>
+    <string-array name="wifi_tether_security_values">
+        <item>1</item>
+        <item>0</item>
+    </string-array>
+    <string-array name="no_operation_standby_timeout_labels">
+        <item>從不</item>
+        <item>1小時</item>
+        <item>2小時</item>
+        <item>3小時</item>
+        <item>4小時</item>
+        <item>8小時</item>
+    </string-array>
+    <string-array name="scheduled_standby_timeout_labels">
+        <item>從不</item>
+        <item>10分鐘</item>
+        <item>20分鐘</item>
+        <item>30分鐘</item>
+        <item>60分鐘</item>
+        <item>90分鐘</item>
+        <item>120分鐘</item>
+        <item>240分鐘</item>
+    </string-array>
 </resources>

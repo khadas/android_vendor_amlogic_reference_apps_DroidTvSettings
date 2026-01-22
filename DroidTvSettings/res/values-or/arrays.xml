@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!--  Copyright (C) 2014 The Android Open Source Project
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2014 The Android Open Source Project
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -12,81 +12,461 @@
      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
      See the License for the specific language governing permissions and
      limitations under the License.
- -->
-
-<resources xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string-array name="sleep_timeout_entries">
-    <item msgid="7643657925154052320">"5 ମିନିଟ୍"</item>
-    <item msgid="6144296358870917421">"15 ମିନିଟ୍"</item>
-    <item msgid="1532366273541603403">"30 ମିନିଟ୍"</item>
-    <item msgid="2085428169229240524">"1 ଘଣ୍ଟା"</item>
-    <item msgid="1721833099003792021">"2 ଘଣ୍ଟା"</item>
-  </string-array>
-  <string-array name="device_energy_saver_sleep_timeout_entries">
-    <item msgid="6307555102195450269">"15 ମିନିଟ"</item>
-    <item msgid="258357076819815564">"20 ମିନିଟ"</item>
-    <item msgid="5804127335928888034">"30 ମିନିଟ"</item>
-    <item msgid="925893486812178922">"1 ଘଣ୍ଟା"</item>
-    <item msgid="5078514399046733929">"4 ଘଣ୍ଟା"</item>
-    <item msgid="4734498910045400535">"8 ଘଣ୍ଟା"</item>
-    <item msgid="5969796901648455583">"12 ଘଣ୍ଟା"</item>
-    <item msgid="5034242362688847963">"24 ଘଣ୍ଟା"</item>
-    <item msgid="940743686898651116">"କେବେ ବି ନୁହେଁ"</item>
-  </string-array>
-  <string-array name="device_energy_saver_attentive_timeout_entries">
-    <item msgid="3361047879614054539">"4 ଘଣ୍ଟା"</item>
-    <item msgid="680279399507109560">"6 ଘଣ୍ଟା"</item>
-    <item msgid="8718228763761076871">"8 ଘଣ୍ଟା"</item>
-    <item msgid="4952174685842622512">"କେବେ ବି ନୁହେଁ"</item>
-  </string-array>
-  <string-array name="captioning_typeface_selector_titles">
-    <item msgid="890926483922346934">"ଡିଫଲ୍ଟ"</item>
-    <item msgid="3343022995357433227">"Sans-serif"</item>
-    <item msgid="5638318073828379963">"Sans-serif condensed"</item>
-    <item msgid="7195810992054707804">"Sans-serif monospace"</item>
-    <item msgid="3746382747920668734">"Serif"</item>
-    <item msgid="5506326688955062027">"Serif ମୋନୋସ୍ପେସ୍"</item>
-    <item msgid="8403464187584231231">"Casual"</item>
-    <item msgid="6220546425366299741">"Cursive"</item>
-    <item msgid="1456504206632415023">"Small capitals"</item>
-  </string-array>
-  <string-array name="captioning_font_size_selector_titles">
-    <item msgid="2544683044075498815">"ଅତି ଛୋଟ"</item>
-    <item msgid="4812733698855185131">"ଛୋଟ"</item>
-    <item msgid="628695363180883207">"ସାଧାରଣ"</item>
-    <item msgid="7397980392121949818">"ବଡ଼"</item>
-    <item msgid="8774213681644780958">"ବହୁତ ବଡ଼"</item>
-  </string-array>
-  <string-array name="captioning_edge_type_selector_titles">
-    <item msgid="4482240152068132930">"କିଛିନାହିଁ"</item>
-    <item msgid="8734279541070888851">"Outline‌"</item>
-    <item msgid="4018027888850818563">"ଡ୍ରପ୍‌ ସେଡୋ"</item>
-    <item msgid="5156498342956725270">"ବଢିଥିବା"</item>
-    <item msgid="3944101071491815363">"ସଂକ୍ଷିପ୍ତ"</item>
-  </string-array>
-  <string-array name="captioning_opacity_selector_titles">
-    <item msgid="5486561918584724312">"25%"</item>
-    <item msgid="6571958570070138850">"50%"</item>
-    <item msgid="8127599536762217559">"75%"</item>
-    <item msgid="4680121960387090302">"100%"</item>
-  </string-array>
-  <string-array name="font_scale_entries">
-    <item msgid="6953338104484431184">"ଛୋଟ"</item>
-    <item msgid="3988732129988118066">"ଡିଫଲ୍ଟ"</item>
-    <item msgid="366536516474422757">"ବଡ଼"</item>
-    <item msgid="2224819763437549790">"ବୃହତ୍ତମ"</item>
-  </string-array>
-  <string-array name="wifi_peap_phase2_entries">
-    <item msgid="5504589898033185752">"କୌଣସିଟି ନୁହେଁ"</item>
-    <item msgid="7421097083214266845">"MSCHAPV2"</item>
-    <item msgid="1160776373339603784">"GTC"</item>
-  </string-array>
-  <string-array name="wifi_phase2_entries">
-    <item msgid="9208428577430898855">"କିଛିନାହିଁ"</item>
-    <item msgid="299855611943030840">"PAP"</item>
-    <item msgid="4168234302019013836">"MSCHAP"</item>
-    <item msgid="3665868694672130423">"MSCHAPV2"</item>
-    <item msgid="1778635393795831325">"GTC"</item>
-  </string-array>
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string-array name="surround_sound_entries">
+        <item>@string/surround_sound_auto_summary</item>
+        <item>@string/surround_sound_none_summary</item>
+        <item>@string/surround_sound_passthrough_summary</item>
+    </string-array>
+    <string-array name="surround_sound_entry_values">
+        <item>ସ୍ୱୟଂଚାଳିତ |</item>
+        <item>କେବେ ନୁହେଁ</item>
+        <item>ଅତିକ୍ରମ କର |</item>
+    </string-array>
+    <string-array name="key_ac4_enhancer_switch_entries">
+        <item>@string/key_ac4_enhancer_switch_off</item>
+        <item>@string/key_ac4_enhancer_switch_low</item>
+        <item>@string/key_ac4_enhancer_switch_medium</item>
+        <item>@string/key_ac4_enhancer_switch_high</item>
+    </string-array>
+    <string-array name="key_ac4_enhancer_switch_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="dolby_down_mix_mode_entries">
+        <item>ଚତୁର୍ଦ୍ଦିଗ ଧ୍ୱନି |</item>
+        <item>ଷ୍ଟେରିଓ ଧ୍ୱନି |</item>
+    </string-array>
+    <string-array name="dolby_own_mix_mode_entry_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="ai_de_gain_entries">
+        <item>@string/ai_de_gain_off_summary</item>
+        <item>@string/ai_de_gain_comfort_summary</item>
+        <item>@string/ai_de_gain_focus_summary</item>
+        <item>@string/ai_de_gain_isolate_summary</item>
+    </string-array>
+    <string-array name="ai_de_gain_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="dolby_sounds_entries">
+        <item>LINE</item>
+        <item>RF</item>
+    </string-array>
+    <string-array name="dolby_sounds_entry_values">
+        <item>ରେଖା ଆଉଟପୁଟ୍</item>
+        <item>rf</item>
+    </string-array>
+    <string-array name="dap_mode_entries">
+        <item>ବନ୍ଦ</item>
+        <item>ଚଳଚ୍ଚିତ୍ର</item>
+        <item>ସଙ୍ଗୀତ</item>
+        <item>ରାତି</item>
+        <item>ଉପଯୋଗକର୍ତ୍ତା |</item>
+    </string-array>
+    <string-array name="dap_mode_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="dap_geq_entries">
+        <item>ବନ୍ଦ</item>
+        <item>ଡିଫଲ୍ଟ |</item>
+        <item>ଖୋଲ |</item>
+        <item>ଧନୀ</item>
+        <item>ଧ୍ୟାନ |</item>
+        <item>ଉପଯୋଗକର୍ତ୍ତା |</item>
+    </string-array>
+    <string-array name="dap_geq_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string-array name="dap_2_4_surround_virtualizer_mode_entries">
+        <item>ବନ୍ଦ (ସମସ୍ତ ବିଷୟବସ୍ତୁ ପାଇଁ ସ୍ପିକର ଭର୍ଚୁଆଲାଇଜରକୁ ଅକ୍ଷମ କରିଥାଏ)</item>
+        <item>ଅନ୍ (ସମସ୍ତ ବିଷୟବସ୍ତୁ ପାଇଁ ସ୍ପିକର ଭର୍ଚୁଆଲାଇଜର୍ ସକ୍ଷମ କରେ)</item>
+        <item>AUTO (କେବଳ ଡଲବି ଆଟମୋସ୍ ବିଷୟବସ୍ତୁ ପାଇଁ ସ୍ପିକର ଭର୍ଚୁଆଲାଇଜର୍ ସକ୍ଷମ କରେ)</item>
+    </string-array>
+    <string-array name="dap_2_4_surround_virtualizer_mode_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="dap_2_4_leveler_setting_entries">
+        <item>OFF</item>
+        <item>ON</item>
+        <item>AUTO</item>
+    </string-array>
+    <string-array name="dap_2_4_leveler_setting_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="key_hpeq_band_num_debug_entries">
+        <item>5 ବ୍ୟାଣ୍ଡ |</item>
+        <item>7 ବ୍ୟାଣ୍ଡ |</item>
+        <item>9 ବ୍ୟାଣ୍ଡ |</item>
+    </string-array>
+    <string-array name="key_hpeq_band_num_debug_entry_values">
+        <item>5</item>
+        <item>7</item>
+        <item>9</item>
+    </string-array>
+    <string-array name="digital_sounds_box_entries">
+        <item>PCM</item>
+        <item>AUTO</item>
+        <item>ମାନୁଆଲ୍ |</item>
+        <item>ପାସ୍</item>
+    </string-array>
+    <string-array name="digital_sounds_box_entry_values">
+        <item>pcm</item>
+        <item>ସ୍ୱୟଂଚାଳିତ |</item>
+        <item>manual</item>
+        <item>ଅତିକ୍ରମ କର |</item>
+    </string-array>
+    <string-array name="digital_sounds_tv_entries">
+        <item>PCM</item>
+        <item>AUTO</item>
+        <item>ପାସ୍</item>
+    </string-array>
+    <string-array name="digital_sounds_tv_entry_values">
+        <item>pcm</item>
+        <item>ସ୍ୱୟଂଚାଳିତ |</item>
+    </string-array>
+    <string-array name="dts_sounds_entries">
+        <item>ON</item>
+        <item>OFF</item>
+    </string-array>
+    <string-array name="dts_sounds_entry_values">
+        <item>0</item>
+        <item>100</item>
+    </string-array>
+    <string-array name="dtsx_drc_mode_entries">
+        <item>ON</item>
+        <item>OFF</item>
+    </string-array>
+    <string-array name="dtsx_sounds_entry_values">
+        <item>1</item>
+        <item>0</item>
+    </string-array>
+    <string-array name="dts_custom_sounds_entries">
+        <item>0</item>
+        <item>100%</item>
+    </string-array>
+    <string-array name="dts_custom_sounds_entry_values">
+        <item>0</item>
+        <item>100</item>
+    </string-array>
+    <string-array name="dolby_vision_entries">
+        <item>ଡଲବି ଭିଜନ୍ ଅଫ୍ |</item>
+        <item>ଡଲବି ଭିଜନ୍ ସିଙ୍କ ଅନୁସରଣ କରନ୍ତୁ |</item>
+        <item>ଡଲବି ଭିଜନ୍ ଉତ୍ସ ଅନୁସରଣ କରନ୍ତୁ |</item>
+    </string-array>
+    <string-array name="dolby_vision_entry_values">
+        <item>dolby_vision_off</item>
+        <item>dolby_vision_sink</item>
+        <item>dolby_vision_source</item>
+    </string-array>
+    <string-array name="tv_dts_dialog_enhancement_entries">
+        <item>ବନ୍ଦ</item>
+        <item>Low</item>
+        <item>Midum</item>
+        <item>High</item>
+    </string-array>
+    <string-array name="tv_dts_dialog_enhancement_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="tv_dts_truvolume_entries">
+        <item>ବନ୍ଦ</item>
+        <item>ଉପରେ</item>
+    </string-array>
+    <string-array name="tv_dts_truvolume_entry_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="tv_dts_bass_enhancement_entries">
+        <item>ବନ୍ଦ</item>
+        <item>ଉପରେ</item>
+    </string-array>
+    <string-array name="tv_dts_bass_enhancement_entry_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="tv_sound_audio_source_select_entries">
+        <item>ATV</item>
+        <item>DTV</item>
+        <item>AV</item>
+        <item>HDMI</item>
+        <item>MEDIA</item>
+    </string-array>
+    <string-array name="tv_sound_audio_source_select_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="tv_karamic_source_entries">
+        <item>LineIn</item>
+        <item>USB</item>
+    </string-array>
+    <string-array name="tv_karamic_source_entry_values">
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_aspect_ratio_entries">
+        <item>ସ୍ୱୟଂଚାଳିତ |</item>
+        <item>4: 3</item>
+        <item>ପାନୋରାମା |</item>
+        <item>ପୂର୍ଣ୍ଣ ପରଦା |</item>
+        <item>ବିନ୍ଦୁ ଦ୍ୱାରା ବିନ୍ଦୁ</item>
+    </string-array>
+    <string-array name="pq_aspect_ratio_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_ai_pq_entries">
+        <item>ବନ୍ଦ</item>
+        <item>ନିମ୍ନ</item>
+        <item>ମଧ୍ୟମ</item>
+        <item>ଉଚ୍ଚ</item>
+    </string-array>
+    <string-array name="pq_ai_pq_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_ai_sr_entries">
+        <item>ବନ୍ଦ</item>
+        <item>ନିମ୍ନ</item>
+        <item>ମଧ୍ୟମ</item>
+        <item>ଉଚ୍ଚ</item>
+    </string-array>
+    <string-array name="pq_ai_sr_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_ai_color_entries">
+        <item>ବନ୍ଦ</item>
+        <item>ନିମ୍ନ</item>
+        <item>ମଧ୍ୟମ</item>
+        <item>ଉଚ୍ଚ</item>
+    </string-array>
+    <string-array name="pq_ai_color_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_dnr_entries">
+        <item>ବନ୍ଦ</item>
+        <item>ନିମ୍ନ</item>
+        <item>ମଧ୍ୟମ</item>
+        <item>ଉଚ୍ଚ</item>
+        <item>ସ୍ୱୟଂଚାଳିତ |</item>
+    </string-array>
+    <string-array name="pq_dnr_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_management_entries">
+        <item>ବନ୍ଦ</item>
+        <item>ନିମ୍ନ</item>
+        <item>ମ middle ି</item>
+        <item>ଉଚ୍ଚ</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_management_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_space_entries">
+        <item>ସ୍ୱୟଂଚାଳିତ |</item>
+        <item>srgb / rec.709</item>
+        <item>dci-p3</item>
+        <item>adobe rgb</item>
+        <item>bt.2020</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_space_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_black_stretch_entries">
+        <item>ବନ୍ଦ</item>
+        <item>ନିମ୍ନ</item>
+        <item>ମ middle ି</item>
+        <item>ଉଚ୍ଚ</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_black_stretch_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dnlp_entries">
+        <item>ବନ୍ଦ</item>
+        <item>ନିମ୍ନ</item>
+        <item>ମ middle ି</item>
+        <item>ଉଚ୍ଚ</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dnlp_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_sr_entries">
+        <item>ବନ୍ଦ</item>
+        <item>ମାନକ</item>
+        <item>ବୃଦ୍ଧି କର |</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_sr_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="tv_sound_mode_entries">
+        <item>ଗତିଶୀଳ |</item>
+        <item>ମାନକ</item>
+        <item>ସଙ୍ଗୀତ</item>
+        <item>ସମ୍ବାଦ</item>
+        <item>ଚଳଚ୍ଚିତ୍ର</item>
+        <item>ଖେଳ</item>
+        <item>ରାତି</item>
+        <item>ଉପଯୋଗକର୍ତ୍ତା |</item>
+    </string-array>
+    <string-array name="tv_sound_mode_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+    </string-array>
+    <string-array name="sound_dual_effect_entries">
+        <item>AUTO</item>
+        <item>DTS ମୋଡ୍ |</item>
+        <item>ଡଲବି ମୋଡ୍ |</item>
+        <item>OFF</item>
+    </string-array>
+    <string-array name="sound_dual_effect_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="tv_offon_entries">
+        <item>ବନ୍ଦ</item>
+        <item>ଉପରେ</item>
+    </string-array>
+    <string-array name="tv_offon_entry_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="tv_sound_output_device_entries">
+        <item>@string/title_tv_sound_output_device_auto</item>
+        <item>@string/title_tv_sound_output_device_speaker</item>
+        <item>@string/title_tv_sound_output_device_spdif</item>
+        <item>@string/title_tv_sound_output_device_hdmi_arc</item>
+        <item>@string/title_tv_sound_output_device_hdmi_out</item>
+        <item>@string/title_tv_sound_output_device_headphone</item>
+        <item>@string/title_tv_sound_output_device_usb</item>
+        <item>@string/title_tv_sound_output_device_bluetooth</item>
+    </string-array>
+    <string-array name="tv_sound_output_device_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+    </string-array>
+    <string-array name="allm_mode_entries">
+        <item>OFF</item>
+        <item>ON</item>
+    </string-array>
+    <string-array name="allm_mode_entry_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="game_content_type_entries">
+        <item>OFF</item>
+        <item>GRAPHICS</item>
+        <item>PHOTO</item>
+        <item>CINEMA</item>
+        <item>GAME</item>
+    </string-array>
+    <string-array name="game_content_type_entry_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="wifi_ap_band_config_full">
+        <item>1</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="wifi_ap_band_summary_full">
+        <item>@string/wifi_ap_choose_2G</item>
+        <item>@string/wifi_ap_choose_5G</item>
+    </string-array>
+    <string-array name="wifi_tether_security">
+        <item>@string/wifi_security_wpa2</item>
+        <item>@string/wifi_security_none</item>
+    </string-array>
+    <string-array name="wifi_tether_security_values">
+        <item>1</item>
+        <item>0</item>
+    </string-array>
+    <string-array name="no_operation_standby_timeout_labels">
+        <item>କେବେ ନୁହେଁ</item>
+        <item>1 ଘଣ୍ଟା |</item>
+        <item>2 ଘଣ୍ଟା |</item>
+        <item>3 ଘଣ୍ଟା |</item>
+        <item>4 ଘଣ୍ଟା |</item>
+        <item>8 ଘଣ୍ଟା |</item>
+    </string-array>
+    <string-array name="scheduled_standby_timeout_labels">
+        <item>କେବେ ନୁହେଁ</item>
+        <item>୧୦ ମିନିଟ୍ |</item>
+        <item>20 ମିନିଟ୍ |</item>
+        <item>30 ମିନିଟ୍ |</item>
+        <item>60 ମିନିଟ୍ |</item>
+        <item>90 ମିନିଟ୍ |</item>
+        <item>120 ମିନିଟ୍ |</item>
+        <item>240 ମିନିଟ୍ |</item>
+    </string-array>
 </resources>
