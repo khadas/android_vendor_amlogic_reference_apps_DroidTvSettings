@@ -24,20 +24,21 @@
     <!-- Text for a radio button that if selected will cause the device to never use a surround
         sound format. [CHAR LIMIT=50] -->
     <string name="surround_sound_none_summary">None: Never use surround sound</string>
- 
     <!-- Title for "Channels & Inputs" settings [CHAR LIMIT=60] -->
     <string name="channels_and_inputs_title">Channels &amp; Inputs</string>
     <!-- Title for "Channels" settings [CHAR LIMIT=60] -->
     <string name="channels_settings_title">Channels</string>
     <string name="vendor_sample_settings_summary" translatable="false">(The product does not have a tv feature)</string>
     <string name="channels_and_inputs_slice_uri" translatable="false"></string>
- 
+
+    <string name="main_fragment_slice_uri" translatable="false">*</string>
     <string name="cec_settings_slice_uri" translatable="false">content://com.google.android.tv.settings.displaysound.hdmi.sliceprovider/switch_cec</string>
     <string name="match_content_slice_uri" translatable="false">content://com.google.android.tv.settings.hdr.sliceprovider/match_content</string>
     <string name="hdr_and_color_format_slice_uri" translatable="false">content://com.google.android.tv.settings.hdr.sliceprovider/hdr_and_color_format</string>
     <string name="resolution_slice_uri" translatable="false">content://com.google.android.tv.settings.hdr.sliceprovider/resolution</string>
     <string name="surround_sound_toggle_slice_uri" translatable="false">content://com.google.android.tv.settings.advancedsound.sliceprovider/surround_sound_toggle</string>
     <string name="audio_ext_uri" translatable="false">content://com.google.android.tv.settings.audioext.sliceprovider/audio_ext</string>
+    <string name="advanced_color_format_slice_uri" translatable="false">content://com.google.android.tv.settings.displayadvanced.sliceprovider/hdmi_option</string>
     <string name="advanced_sound_settings_slice_uri" translatable="false">content://com.google.android.tv.settings.advancedsound.sliceprovider/advanced_sound_settings</string>
     <string name="device_serial_number_slice_uri" translatable="false">content://com.google.android.tv.settings.general.sliceprovider/software_version</string>
     <string name="hw_revison_slice_uri" translatable="false">content://com.google.android.tv.settings.general.sliceprovider/tv_life_time</string>
