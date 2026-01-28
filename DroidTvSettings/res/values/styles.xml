@@ -41,6 +41,14 @@
     <!-- The primary theme used in AndroidManifest allowing overlay. -->
     <style name="TvSettingsActivityTheme" parent="Theme.Settings.Transparent" />
 
+    <style name="Theme.StandbyDialog" parent="Theme.Settings">
+        <item name="android:windowBackground">@color/standby_dialog_background</item>
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+
     <!-- Default Settings theme -->
     <style name="Theme.Settings" parent="@style/Theme.Leanback">
         <item name="android:windowBackground">@color/settings_background</item>

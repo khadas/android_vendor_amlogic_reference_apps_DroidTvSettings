@@ -56,6 +56,10 @@ public class MediaSliceConstants {
           "com.google.android.chromecast.chromecastservice.sliceprovider.SHOW_AUDIO_AV_SYNC_TUNING_WARNING";
   public static final String AUDIO_ADVANCED_DOLBY_MAT = "android.setting.intent.action.AUDIO_ADVANCED_DOLBY_MAT";
   public static final String PACKET_CONFIG_OVERSCAN_CONFIG_ACTION = "android.setting.intent.action.PACKET_CONFIG_OVERSCAN_CONFIG";
+  public static final String ACTION_NO_OPERATION_STANDBY =
+          "com.droidlogic.tv.settings.sliceprovider.NO_OPERATION_STANDBY_CHANGE";
+  public static final String ACTION_SCHEDULED_STANDBY =
+          "com.droidlogic.tv.settings.sliceprovider.SCHEDULED_STANDBY_CHANGE";
 
   public static final String HDR_AUTHORITY = "com.google.android.tv.settings.hdr.sliceprovider";
   public static final String CHANNELS_AND_INPUTS = "com.google.android.tv.settings.vendor.sliceprovider";
@@ -85,10 +89,19 @@ public class MediaSliceConstants {
   public static final String ADVANCED_SOUND_SETTINGS_FORMAT_SELECTION_PATH =
       "advanced_sound_settings_format_selection";
   public static final String GENERAL_INFO_PATH = "general_info";
+  public static final String SOFTWARE_VERSION_PATH = "software_version";
+  public static final String TV_LIFE_TIME_PATH = "tv_life_time";
   public static final String HDMI_CEC_PATH = "switch_cec";
   public static final String AUDIO_EXT_PATH = "audio_ext";
   public static final String HDMI_OPTION_PATH = "hdmi_option";
   public static final String DOLBY_PREFERRED_OUTPUT_PATH = "dolby_preferred_output";
+  public static final String AUTOMATIC_POWER_OFF = "com.droidlogic.tv.settings.automatic_power_off.sliceprovider";
+  public static final String AUTOMATIC_POWER_OFF_PATH = "automatic_power_off";
+  public static final String NO_OPERATION_STANDBY_PATH = "no_operation_standby";
+  public static final String SCHEDULED_STANDBY_PATH = "scheduled_standby";
+
+  public static final Uri ACTION_AUTOMATIC_POWER_OFF_URI =
+          Uri.parse("content://" + AUTOMATIC_POWER_OFF + "/" + AUTOMATIC_POWER_OFF_PATH);
 
   public static final Uri MATCH_CONTENT_URI =
       Uri.parse("content://" + HDR_AUTHORITY + "/" + MATCH_CONTENT_PATH);

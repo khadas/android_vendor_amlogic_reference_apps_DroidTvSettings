@@ -20,6 +20,9 @@
           android:versionCode="1"
           android:versionName="1.0">
     <application android:hasCode="false" />
+    <meta-data
+            android:name="tv.reference_plus_preload_category"
+            android:value="soc_1p_app" />
     <overlay
         android:targetPackage="com.android.tv.settings"
         android:priority="6"

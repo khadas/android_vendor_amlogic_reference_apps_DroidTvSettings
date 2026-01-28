@@ -28,6 +28,10 @@ public class GeneralContentSliceProvider extends SliceProvider {
     public Slice onBindSlice(final Uri sliceUri) {
         Log.d(TAG, "onBindSlice: " + sliceUri);
         switch (MediaSliceUtil.getFirstSegment(sliceUri)) {
+            case MediaSliceConstants.SOFTWARE_VERSION_PATH:
+                return createSoftwareVersionSlice(sliceUri);
+            case MediaSliceConstants.TV_LIFE_TIME_PATH:
+                return createTvLifeTimeSlice(sliceUri);
             case MediaSliceConstants.GENERAL_INFO_PATH:
                 // fill in Netfilx Esn into general info purposely
                 return createNetFlixEsnSlice(sliceUri);
@@ -43,12 +47,37 @@ public class GeneralContentSliceProvider extends SliceProvider {
         super.shutdown();
     }
 
+    private Slice createSoftwareVersionSlice(Uri sliceUri) {
+        final PreferenceSliceBuilder psb = new PreferenceSliceBuilder(getContext(), sliceUri);
+        String buildDate = mSystemControlManager.getPropertyString("ro.build.date", " ");
+        psb.setEmbeddedPreference(
+                new RowBuilder()
+                        .setTitle(getContext().getString(R.string.software_version_title))
+                        .setSubtitle(buildDate));
+        return psb.build();
+    }
+
+    private Slice createTvLifeTimeSlice(Uri sliceUri) {
+        final PreferenceSliceBuilder psb = new PreferenceSliceBuilder(getContext(), sliceUri);
+
+        if (!GeneralContentManager.isInit()) {
+            mGeneralContentManager = GeneralContentManager.getGeneralContentManager(getContext());
+        }
+
+        String tvLifeTime = mGeneralContentManager.getBootUptimeString();
+        Log.d(TAG, "createTvLifeTimeSlice: " + tvLifeTime);
+        psb.setEmbeddedPreference(
+                new RowBuilder()
+                        .setTitle(getContext().getString(R.string.tv_life_time_title))
+                        .setSubtitle(tvLifeTime));
+        return psb.build();
+    }
+
     private Slice createNetFlixEsnSlice(Uri sliceUri) {
         final PreferenceSliceBuilder psb = new PreferenceSliceBuilder(getContext(), sliceUri);
 
-        if (!getContext().getPackageManager().hasSystemFeature("droidlogic.software.netflix")) {
+        if (!getContext().getPackageManager().hasSystemFeature("droidlogic.software.netflix"))
             return null;
-        }
 
         if (!GeneralContentManager.isInit()) {
             mGeneralContentManager = GeneralContentManager.getGeneralContentManager(getContext());
@@ -58,20 +87,19 @@ public class GeneralContentSliceProvider extends SliceProvider {
             mGeneralContentManager.refresh();
             return null;
         }
-        String hailstromString = (DroidLogicUtils.isTv()) ?
-                mSystemControlManager.getPropertyString("ro.product.brand", " ")
-                + "-"
-                + mSystemControlManager.getPropertyString("ro.product.model", " ")
-                + "-"
-                + mSystemControlManager.getPropertyString("ro.vendor.nrdp.validation", " ")
-                :(getContext().getString(R.string.hailstorm_ver) + ": "
-                    + mSystemControlManager.getPropertyString("ro.vendor.hailstorm.version", "no"));
+        String hailstromString = (DroidLogicUtils.isTv())
+                ? mSystemControlManager.getPropertyString("ro.product.brand", " ")
+                        + "-"
+                        + mSystemControlManager.getPropertyString("ro.product.model", " ")
+                        + "-"
+                        + mSystemControlManager.getPropertyString("ro.vendor.nrdp.validation", " ")
+                : (getContext().getString(R.string.hailstorm_ver) + ": "
+                        + mSystemControlManager.getPropertyString("ro.vendor.hailstorm.version", "no"));
         psb.setEmbeddedPreference(
                 new RowBuilder()
                         .setKey("Netflix Information")
-                        .setTitle("Netflix Information")
-                        .setSubtitle(getContext().getString(R.string.netflix_esn_title) + ": "
-                                + mGeneralContentManager.getNetflixEsn() + "\n"
+                        .setTitle(getContext().getString(R.string.netflix_esn_title))
+                        .setSubtitle(mGeneralContentManager.getNetflixEsn() + "\n"
                                 + hailstromString));
 
         // force to refresh Netflix ESN next time

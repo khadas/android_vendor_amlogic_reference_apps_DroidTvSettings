@@ -32,6 +32,9 @@ public class MediaSliceUtil {
                 return "content://" + MediaSliceConstants.PACKET_CONFIG + "/" + path;
             case MediaSliceConstants.HDMI_DEBUG_PATH:
                 return "content://" + MediaSliceConstants.HDMI_OPTION + "/" + path;
+            case MediaSliceConstants.NO_OPERATION_STANDBY_PATH:
+            case MediaSliceConstants.SCHEDULED_STANDBY_PATH:
+                return "content://" + MediaSliceConstants.AUTOMATIC_POWER_OFF + "/" + path;
             default:
                 throw new IllegalStateException("Unexpected value: " + path);
         }

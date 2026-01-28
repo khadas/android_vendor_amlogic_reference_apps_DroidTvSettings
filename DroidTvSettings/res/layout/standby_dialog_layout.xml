@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/standby_dialog_background"
+    android:gravity="center"
+    android:padding="@dimen/standby_dialog_padding_main">
+
+    <LinearLayout
+        android:layout_width="@dimen/standby_dialog_width"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="@dimen/standby_dialog_icon_container_size"
+            android:layout_height="@dimen/standby_dialog_icon_container_size"
+            android:layout_marginBottom="@dimen/standby_dialog_margin_medium"
+            android:background="@drawable/bg_circle_icon">
+
+            <ImageView
+                android:id="@+id/dialog_image"
+                android:layout_width="@dimen/standby_dialog_icon_size"
+                android:layout_height="@dimen/standby_dialog_icon_size"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_info_24dp"
+                android:contentDescription="@null"
+                android:tint="@color/standby_dialog_text_primary" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/dialog_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/standby_dialog_margin_small"
+            android:gravity="center"
+            android:textColor="@color/standby_dialog_text_primary"
+            android:textSize="@dimen/standby_dialog_title_size"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/dialog_message"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/standby_dialog_margin_large"
+            android:gravity="center"
+            android:textColor="@color/standby_dialog_text_secondary"
+            android:textSize="@dimen/standby_dialog_message_size" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/watch_button"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/standby_dialog_btn_height"
+                android:minWidth="100dp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:layout_marginEnd="@dimen/standby_dialog_margin_small"
+                android:background="@drawable/bg_standby_button"
+                android:text="@string/title_standby_now"
+                android:textAllCaps="false"
+                android:textColor="@drawable/selector_button_text_color"
+                android:textSize="@dimen/standby_dialog_btn_text_size"
+                android:textStyle="bold"
+                android:focusable="true" />
+
+            <Button
+                android:id="@+id/cancel_button"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/standby_dialog_btn_height"
+                android:minWidth="100dp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:background="@drawable/bg_standby_button"
+                android:text="@string/title_cancel"
+                android:textAllCaps="false"
+                android:textColor="@drawable/selector_button_text_color"
+                android:textSize="@dimen/standby_dialog_btn_text_size"
+                android:textStyle="bold"
+                android:focusable="true" />
+
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

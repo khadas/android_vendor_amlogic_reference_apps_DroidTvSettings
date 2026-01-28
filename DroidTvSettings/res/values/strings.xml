@@ -775,4 +775,7 @@
     <string name="display_mode_external_setting_title">External display resolution</string>
     <string name="display_mode_external_display_device_title">Display device</string>
 
+    <string name="no_signal_standby_dialog_title">No Signal Standby Notice</string>
+    <string name="no_signal_standby_dialog_message">No signal detected. The system will enter standby mode</string>
+    <string name="title_standby_now">Standby now</string>
 </resources>

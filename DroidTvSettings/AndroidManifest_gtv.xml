@@ -85,6 +85,7 @@
     <uses-permission android:name="com.netflix.ninja.permission.ESN_RESPONSE"/>
     <uses-permission android:name="android.permission.DEVICE_POWER" />
     <uses-permission android:name="com.google.android.tv.permission.FIND_MY_REMOTE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
 
     <application
         android:allowClearUserData="false"
@@ -98,6 +99,9 @@
         android:theme="@style/Theme.Settings"
         android:usesCleartextTraffic="true">
 
+        <meta-data
+            android:name="tv.reference_plus_preload_category"
+            android:value="soc_1p_app;soc_utility" />
          <uses-library android:name="droidlogic.software.core" />
 
         <activity android:name=".more.MorePrefFragmentActivity"
@@ -360,6 +364,39 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name="com.droidlogic.tv.settings.sliceprovider.dialog.StandbyDialogActivity"
+            android:theme="@style/Theme.StandbyDialog"
+            android:launchMode="singleTop"
+            android:excludeFromRecents="true"
+            android:exported="false" />
+
+        <service
+           android:name="com.droidlogic.tv.settings.ScreenStateService"
+           android:exported="true"
+           android:enabled="true"
+           android:foregroundServiceType="dataSync"/>
+
+        <receiver
+           android:name="com.droidlogic.tv.settings.sliceprovider.broadcastreceiver.AutomaticPowerOffSliceBroadcastReceiver"
+           android:exported="true">
+           <intent-filter>
+               <action android:name="com.droidlogic.tv.settings.action.ALARM_NOTIFICATION_NO_SIGNAL" />
+               <action android:name="com.droidlogic.tv.settings.action.ALARM_NOTIFICATION_STANDBY_ON_IDLE" />
+               <action android:name="com.droidlogic.tv.settings.action.ALARM_NOTIFICATION_TIMED_STANDBY_SCHEDULE" />
+           </intent-filter>
+        </receiver>
+
+        <provider
+            android:authorities="com.droidlogic.tv.settings.automatic_power_off.sliceprovider"
+            android:name="com.droidlogic.tv.settings.sliceprovider.AutomaticPowerOffSliceProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.app.slice.category.SLICE"/>
+            </intent-filter>
+        </provider>
+
         <provider
             android:authorities="com.google.android.tv.settings.hdr.sliceprovider"
             android:name="com.droidlogic.tv.settings.sliceprovider.HdrSliceProvider"
@@ -478,8 +515,10 @@
         <receiver android:name="com.droidlogic.tv.settings.BootReceiver"
             android:enabled="true"
             android:exported="true">
-            <intent-filter>
+            <intent-filter android:priority="1000">
+                <action android:name="android.intent.action.SCREEN_ON" />
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.ACTION_SHUTDOWN"/>
             </intent-filter>
         </receiver>
 

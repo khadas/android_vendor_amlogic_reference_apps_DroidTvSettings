@@ -288,4 +288,19 @@
     <dimen name="remote_marginStart">100dp</dimen>
     <!-- DroidLogic end -->
 
+    <!-- Standby Dialog Dimensions -->
+    <dimen name="standby_dialog_width">480dp</dimen>
+    <dimen name="standby_dialog_icon_container_size">64dp</dimen>
+    <dimen name="standby_dialog_icon_size">32dp</dimen>
+    <dimen name="standby_dialog_title_size">28sp</dimen>
+    <dimen name="standby_dialog_message_size">16sp</dimen>
+    <dimen name="standby_dialog_btn_text_size">14sp</dimen>
+    <dimen name="standby_dialog_btn_min_width">100dp</dimen>
+    <dimen name="standby_dialog_btn_height">44dp</dimen>
+    <dimen name="standby_dialog_margin_large">64dp</dimen>
+    <dimen name="standby_dialog_margin_medium">32dp</dimen>
+    <dimen name="standby_dialog_margin_small">24dp</dimen>
+    <dimen name="standby_dialog_padding_main">40dp</dimen>
+
+    <dimen name="preference_icon_offset">12dp</dimen>
 </resources>

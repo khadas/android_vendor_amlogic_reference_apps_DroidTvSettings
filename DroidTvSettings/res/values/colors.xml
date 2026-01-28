@@ -187,4 +187,15 @@
     <color name="av_sync_text_hint_color">#7a8187</color>
     <color name="av_sync_text_lack_color">#FF000000</color>
 
+    <!-- Standby Dialog Styles -->
+    <color name="standby_dialog_background">#FF000000</color>
+    <color name="standby_dialog_text_primary">#FFFFFF</color>
+    <color name="standby_dialog_text_secondary">#B0B0B0</color>
+    <color name="standby_dialog_btn_text_unfocused">#FFFFFF</color>
+    <color name="standby_dialog_btn_text_focused">#000000</color>
+    <color name="standby_dialog_focused_stroke">#4A90E2</color>
+    <color name="standby_dialog_btn_bg_focused">#FFFFFF</color>
+    <color name="standby_dialog_btn_bg_unfocused">#33FFFFFF</color>
+
+    <color name="preference_icon_color">@color/two_panel_preference_icon_color</color>
 </resources>

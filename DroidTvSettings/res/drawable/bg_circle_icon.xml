@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/standby_dialog_btn_bg_unfocused" />
+    <size android:width="@dimen/standby_dialog_btn_height" android:height="@dimen/standby_dialog_btn_height" />
+</shape>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="100dp" />
+            <solid android:color="@color/standby_dialog_btn_bg_focused" />
+            <stroke android:width="2dp" android:color="@color/standby_dialog_focused_stroke" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="100dp" />
+            <solid android:color="@color/standby_dialog_btn_bg_unfocused" />
+        </shape>
+    </item>
+</selector>

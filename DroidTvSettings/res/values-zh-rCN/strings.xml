@@ -587,6 +587,9 @@
     <string name="no_operation_standby_dialog_message">未检测到任何活动。系统将进入待机模式</string>
     <string name="scheduled_standby_dialog_title">预定待机通知</string>
     <string name="scheduled_standby_dialog_message">系统预定进入待机模式</string>
-<string name="status_never">从不</string>
+    <string name="status_never">从不</string>
     <string name="time_minutes">%1$d 分钟</string>
+    <string name="no_signal_standby_dialog_title">无信号自动待机</string>
+    <string name="no_signal_standby_dialog_message">由于没有信号，系统即将进入待机状态</string>
+    <string name="title_standby_now">立即待机</string>
     </resources>
