@@ -9,6 +9,7 @@ import static com.droidlogic.tv.settings.util.DroidUtils.logDebug;
 
 import com.droidlogic.app.DroidAudioManager;
 import com.droidlogic.app.DroidAudioEffect;
+import com.droidlogic.app.HdmiCecManager;
 
 public class HdmiCecContentManager {
     private static final String TAG = HdmiCecContentManager.class.getSimpleName();
@@ -24,6 +25,7 @@ public class HdmiCecContentManager {
     private DroidAudioManager mDroidAudioManager;
     private static DroidAudioEffect mDroidAudioEffect;
     private HdmiControlManager mHdmiControlManager;
+    private HdmiCecManager mHdmiCecManager;
 
     public static boolean isInit() {
         return mHdmiCecContentManager != null;
@@ -53,6 +55,7 @@ public class HdmiCecContentManager {
     private HdmiCecContentManager(final Context context) {
         mContext = context;
         mHdmiControlManager = mContext.getSystemService(HdmiControlManager.class);
+        mHdmiCecManager = new HdmiCecManager(mContext);
         if (mDroidAudioManager == null) {
             mDroidAudioManager = DroidAudioManager.getInstance(mContext);
         }
@@ -70,10 +73,10 @@ public class HdmiCecContentManager {
 
     public void setHdmiCecEnabled(boolean enable) {
         logDebug(TAG, false, "setHdmiCecEnabled cec switch: " + enable);
-
-        mHdmiControlManager.setHdmiCecEnabled(enable
+        mHdmiCecManager.enableHdmiControl(enable);
+        /*mHdmiControlManager.setHdmiCecEnabled(enable
                 ? HdmiControlManager.HDMI_CEC_CONTROL_ENABLED
-                : HdmiControlManager.HDMI_CEC_CONTROL_DISABLED);
+                : HdmiControlManager.HDMI_CEC_CONTROL_DISABLED);*/
     }
 
     public boolean getVolumeControlStatus() {
