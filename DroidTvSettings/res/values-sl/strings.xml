@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Ni zaznane dejavnosti. Sistem bo prešel v stanje pripravljenosti</string>
     <string name="scheduled_standby_dialog_title">Obvestilo o načrtovani pripravljenosti</string>
     <string name="scheduled_standby_dialog_message">Sistem naj bi prešel v stanje pripravljenosti</string>
-<string name="status_never">Nikoli</string>
+    <string name="status_never">Nikoli</string>
     <string name="time_minutes">%1$d minut</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Izklop</string>
+    <string name="native_menu_source">Vir</string>
+    <string name="native_menu_vol_minus">Glas -</string>
+    <string name="native_menu_vol_plus">Glas +</string>
+    <string name="native_menu_ch_minus">Kanal -</string>
+    <string name="native_menu_ch_plus">Kanal +</string>
+    <string name="native_menu_hint">Kratko: Prem., Dolgo: OK</string>
     </resources>

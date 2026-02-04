@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Toimintaa ei havaittu. Järjestelmä siirtyy valmiustilaan</string>
     <string name="scheduled_standby_dialog_title">Ilmoitus ajoitetusta valmiustilasta</string>
     <string name="scheduled_standby_dialog_message">Järjestelmä on ajastettu siirtymään valmiustilaan</string>
-<string name="status_never">Ei koskaan</string>
+    <string name="status_never">Ei koskaan</string>
     <string name="time_minutes">%1$d minuuttia</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Sammuta</string>
+    <string name="native_menu_source">Lähde</string>
+    <string name="native_menu_vol_minus">Ääni -</string>
+    <string name="native_menu_vol_plus">Ääni +</string>
+    <string name="native_menu_ch_minus">Kanava -</string>
+    <string name="native_menu_ch_plus">Kanava +</string>
+    <string name="native_menu_hint">Lyhyt: Siirrä, Pitkä: OK</string>
     </resources>

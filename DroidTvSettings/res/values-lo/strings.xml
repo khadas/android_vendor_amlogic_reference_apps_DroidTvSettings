@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">ບໍ່ພົບການເຄື່ອນໄຫວ. ລະບົບຈະເຂົ້າສູ່ໂຫມດສະແຕນບາຍໃນ</string>
     <string name="scheduled_standby_dialog_title">ປະກາດສະແຕນບາຍຕາມກຳນົດເວລາ</string>
     <string name="scheduled_standby_dialog_message">ລະບົບໄດ້ຖືກກໍານົດໃຫ້ເຂົ້າສູ່ໂຫມດສະແຕນບາຍໃນ</string>
-<string name="status_never">ບໍ່ເຄີຍ</string>
+    <string name="status_never">ບໍ່ເຄີຍ</string>
     <string name="time_minutes">%1$d ນາທີ</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">ປິດ</string>
+    <string name="native_menu_source">ແຫຼ່ງ</string>
+    <string name="native_menu_vol_minus">ສຽງ -</string>
+    <string name="native_menu_vol_plus">ສຽງ +</string>
+    <string name="native_menu_ch_minus">ຊ່ອງ -</string>
+    <string name="native_menu_ch_plus">ຊ່ອງ +</string>
+    <string name="native_menu_hint">ສັ້ນ: ຍ້າຍ, ຍາວ: ຕົກລົງ</string>
     </resources>

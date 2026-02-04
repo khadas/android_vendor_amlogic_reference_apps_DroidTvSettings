@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">කිසිදු ක්‍රියාකාරකමක් අනාවරණය කර ගෙන නොමැත. පද්ධතිය පොරොත්තු මාදිලියට ඇතුළු වනු ඇත</string>
     <string name="scheduled_standby_dialog_title">නියමිත පොරොත්තු නිවේදනය</string>
     <string name="scheduled_standby_dialog_message">පද්ධතිය පොරොත්තු මාදිලියට ඇතුළු වීමට සැලසුම් කර ඇත</string>
-<string name="status_never">කවදාවත් නැහැ</string>
+    <string name="status_never">කවදාවත් නැහැ</string>
     <string name="time_minutes">මිනිත්තු %1$d</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">අක්‍රිය කරන්න</string>
+    <string name="native_menu_source">මූලාශ්‍රය</string>
+    <string name="native_menu_vol_minus">ශබ්දය -</string>
+    <string name="native_menu_vol_plus">ශබ්දය +</string>
+    <string name="native_menu_ch_minus">නාලිකාව -</string>
+    <string name="native_menu_ch_plus">නාලිකාව +</string>
+    <string name="native_menu_hint">කෙටි: චලනය, දිගු: හරි</string>
     </resources>

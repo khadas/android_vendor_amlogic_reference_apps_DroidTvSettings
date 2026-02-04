@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Tegevust ei tuvastatud. Süsteem lülitub ooterežiimi</string>
     <string name="scheduled_standby_dialog_title">Planeeritud ooterežiimi teade</string>
     <string name="scheduled_standby_dialog_message">Süsteem on planeeritud lülituma ooterežiimi</string>
-<string name="status_never">Mitte kunagi</string>
+    <string name="status_never">Mitte kunagi</string>
     <string name="time_minutes">%1$d minutit</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Lülita välja</string>
+    <string name="native_menu_source">Allikas</string>
+    <string name="native_menu_vol_minus">Heli -</string>
+    <string name="native_menu_vol_plus">Heli +</string>
+    <string name="native_menu_ch_minus">Kanal -</string>
+    <string name="native_menu_ch_plus">Kanal +</string>
+    <string name="native_menu_hint">Lühike: Liiguta, Pikk: OK</string>
     </resources>

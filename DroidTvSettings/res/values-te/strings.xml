@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">కార్యాచరణ ఏదీ కనుగొనబడలేదు. సిస్టమ్ స్టాండ్‌బై మోడ్‌లోకి ప్రవేశిస్తుంది</string>
     <string name="scheduled_standby_dialog_title">షెడ్యూల్డ్ స్టాండ్‌బై నోటీసు</string>
     <string name="scheduled_standby_dialog_message">సిస్టమ్ స్టాండ్‌బై మోడ్‌లోకి ప్రవేశించడానికి షెడ్యూల్ చేయబడింది</string>
-<string name="status_never">ఎప్పుడూ</string>
+    <string name="status_never">ఎప్పుడూ</string>
     <string name="time_minutes">%1$d నిమిషాలు</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">ఆఫ్ చేయండి</string>
+    <string name="native_menu_source">మూలం</string>
+    <string name="native_menu_vol_minus">వాల్యూమ్ -</string>
+    <string name="native_menu_vol_plus">వాల్యూమ్ +</string>
+    <string name="native_menu_ch_minus">ఛానెల్ -</string>
+    <string name="native_menu_ch_plus">ఛానెల్ +</string>
+    <string name="native_menu_hint">క్లుప్త: కదలండి, సుదీర్ఘ: సరే</string>
     </resources>

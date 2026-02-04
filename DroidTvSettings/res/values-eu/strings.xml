@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Ez da jarduerarik detektatu. Sistema egonean moduan sartuko da</string>
     <string name="scheduled_standby_dialog_title">Programatutako Egonean Oharra</string>
     <string name="scheduled_standby_dialog_message">Sistema egonean moduan sartzeko programatuta dago</string>
-<string name="status_never">Inoiz ez</string>
+    <string name="status_never">Inoiz ez</string>
     <string name="time_minutes">%1$d minutu</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Itzali</string>
+    <string name="native_menu_source">Iturria</string>
+    <string name="native_menu_vol_minus">Bol -</string>
+    <string name="native_menu_vol_plus">Bol +</string>
+    <string name="native_menu_ch_minus">Kanala -</string>
+    <string name="native_menu_ch_plus">Kanala +</string>
+    <string name="native_menu_hint">Motz: Mugitu, Luze: OK</string>
     </resources>

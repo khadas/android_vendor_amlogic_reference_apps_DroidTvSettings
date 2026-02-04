@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">କ activity ଣସି କାର୍ଯ୍ୟକଳାପ ଚିହ୍ନଟ ହୋଇନାହିଁ | ସିଷ୍ଟମ୍ ଷ୍ଟାଣ୍ଡବାଇ ମୋଡ୍ ପ୍ରବେଶ କରିବ |</string>
     <string name="scheduled_standby_dialog_title">ଅନୁସୂଚିତ ଷ୍ଟାଣ୍ଡବାଇ ନୋଟିସ୍ |</string>
     <string name="scheduled_standby_dialog_message">ସିଷ୍ଟମ୍ ଷ୍ଟାଣ୍ଡବାଇ ମୋଡ୍ ପ୍ରବେଶ କରିବାକୁ ସ୍ଥିର ହୋଇଛି |</string>
-<string name="status_never">କଦାପି ନୁହେଁ |</string>
+    <string name="status_never">କଦାପି ନୁହେଁ |</string>
     <string name="time_minutes">%1$d ମିନିଟ୍ |</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">ବନ୍ଦ କରନ୍ତୁ</string>
+    <string name="native_menu_source">ଉତ୍ସ</string>
+    <string name="native_menu_vol_minus">ଶବ୍ଦ -</string>
+    <string name="native_menu_vol_plus">ଶବ୍ଦ +</string>
+    <string name="native_menu_ch_minus">ଚ୍ୟାନେଲ୍ -</string>
+    <string name="native_menu_ch_plus">ଚ୍ୟାନେଲ୍ +</string>
+    <string name="native_menu_hint">ସଂକ୍ଷିପ୍ତ: ଘୁଞ୍ଚାନ୍ତୁ, ଦୀର୍ଘ: ଠିକ୍</string>
     </resources>

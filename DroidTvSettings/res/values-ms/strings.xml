@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Tiada aktiviti dikesan. Sistem akan memasuki mod siap sedia</string>
     <string name="scheduled_standby_dialog_title">Notis Tunggu Sedia Berjadual</string>
     <string name="scheduled_standby_dialog_message">Sistem dijadualkan untuk memasuki mod siap sedia</string>
-<string name="status_never">tidak pernah</string>
+    <string name="status_never">tidak pernah</string>
     <string name="time_minutes">%1$d minit</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Matikan</string>
+    <string name="native_menu_source">Sumber</string>
+    <string name="native_menu_vol_minus">Volume -</string>
+    <string name="native_menu_vol_plus">Volume +</string>
+    <string name="native_menu_ch_minus">Saluran -</string>
+    <string name="native_menu_ch_plus">Saluran +</string>
+    <string name="native_menu_hint">Klik: Alih, Tahan: OK</string>
     </resources>

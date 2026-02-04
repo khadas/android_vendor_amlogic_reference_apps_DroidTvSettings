@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Գործողություն չի հայտնաբերվել: Համակարգը կմտնի սպասման ռեժիմ</string>
     <string name="scheduled_standby_dialog_title">Պլանավորված սպասման ծանուցում</string>
     <string name="scheduled_standby_dialog_message">Համակարգը նախատեսվում է մտնել սպասման ռեժիմ</string>
-<string name="status_never">Երբեք</string>
+    <string name="status_never">Երբեք</string>
     <string name="time_minutes">%1$d րոպե</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Անջատել</string>
+    <string name="native_menu_source">Աղբյուր</string>
+    <string name="native_menu_vol_minus">Ձայն -</string>
+    <string name="native_menu_vol_plus">Ձայն +</string>
+    <string name="native_menu_ch_minus">Ալիք -</string>
+    <string name="native_menu_ch_plus">Ալիք +</string>
+    <string name="native_menu_hint">Կարճ: Շարժել, Երկար: OK</string>
     </resources>

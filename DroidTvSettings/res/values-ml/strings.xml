@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">പ്രവർത്തനങ്ങളൊന്നും കണ്ടെത്തിയില്ല. സിസ്റ്റം സ്റ്റാൻഡ്ബൈ മോഡിൽ പ്രവേശിക്കും</string>
     <string name="scheduled_standby_dialog_title">ഷെഡ്യൂൾ ചെയ്ത സ്റ്റാൻഡ്ബൈ നോട്ടീസ്</string>
     <string name="scheduled_standby_dialog_message">സ്റ്റാൻഡ്‌ബൈ മോഡിൽ പ്രവേശിക്കാൻ സിസ്റ്റം ഷെഡ്യൂൾ ചെയ്‌തിരിക്കുന്നു</string>
-<string name="status_never">ഒരിക്കലും</string>
+    <string name="status_never">ഒരിക്കലും</string>
     <string name="time_minutes">%1$d മിനിറ്റ്</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">ഓഫ് ചെയ്യുക</string>
+    <string name="native_menu_source">ഉറവിടം</string>
+    <string name="native_menu_vol_minus">ശബ്ദം -</string>
+    <string name="native_menu_vol_plus">ശബ്ദം +</string>
+    <string name="native_menu_ch_minus">ചാനൽ -</string>
+    <string name="native_menu_ch_plus">ചാനൽ +</string>
+    <string name="native_menu_hint">കുറഞ്ഞ: നീക്കുക, ദീർഘിച്ച: ശരി</string>
     </resources>

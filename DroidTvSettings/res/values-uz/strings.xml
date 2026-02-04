@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Hech qanday harakat aniqlanmadi. Tizim kutish rejimiga o\'tadi</string>
     <string name="scheduled_standby_dialog_title">Rejalashtirilgan kutish rejimi haqida bildirishnoma</string>
     <string name="scheduled_standby_dialog_message">Tizim kutish rejimiga kirishi rejalashtirilgan</string>
-<string name="status_never">Hech qachon</string>
+    <string name="status_never">Hech qachon</string>
     <string name="time_minutes">%1$d daqiqa</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Oʻchirish</string>
+    <string name="native_menu_source">Manba</string>
+    <string name="native_menu_vol_minus">Ovoz -</string>
+    <string name="native_menu_vol_plus">Ovoz +</string>
+    <string name="native_menu_ch_minus">Kanal -</string>
+    <string name="native_menu_ch_plus">Kanal +</string>
+    <string name="native_menu_hint">Qisqa: Siljitish, Uzun: OK</string>
     </resources>

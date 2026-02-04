@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Jokia veikla neaptikta. Sistema pereis į budėjimo režimą</string>
     <string name="scheduled_standby_dialog_title">Pranešimas apie suplanuotą budėjimo režimą</string>
     <string name="scheduled_standby_dialog_message">Suplanuota, kad sistema pereis budėjimo režimu</string>
-<string name="status_never">Niekada</string>
+    <string name="status_never">Niekada</string>
     <string name="time_minutes">%1$d minutės</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Išjungti</string>
+    <string name="native_menu_source">Šaltinis</string>
+    <string name="native_menu_vol_minus">Gars -</string>
+    <string name="native_menu_vol_plus">Gars +</string>
+    <string name="native_menu_ch_minus">Kanalas -</string>
+    <string name="native_menu_ch_plus">Kanalas +</string>
+    <string name="native_menu_hint">Trumpai: Per., Ilgai: OK</string>
     </resources>

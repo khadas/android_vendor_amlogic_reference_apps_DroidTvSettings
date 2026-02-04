@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">감지된 활동이 없습니다. 시스템은 다음 시간에 대기 모드로 들어갑니다.</string>
     <string name="scheduled_standby_dialog_title">예정된 대기 공지</string>
     <string name="scheduled_standby_dialog_message">시스템이 다음 시간에 대기 모드로 들어갈 예정입니다.</string>
-<string name="status_never">절대</string>
+    <string name="status_never">절대</string>
     <string name="time_minutes">%1$d분</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">전원 끄기</string>
+    <string name="native_menu_source">입력</string>
+    <string name="native_menu_vol_minus">음량 -</string>
+    <string name="native_menu_vol_plus">음량 +</string>
+    <string name="native_menu_ch_minus">채널 -</string>
+    <string name="native_menu_ch_plus">채널 +</string>
+    <string name="native_menu_hint">짧게: 이동, 길게: 확인</string>
     </resources>

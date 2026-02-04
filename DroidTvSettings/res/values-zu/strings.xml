@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Awukho umsebenzi otholiwe. Uhlelo luzongena kumodi yokulinda</string>
     <string name="scheduled_standby_dialog_title">Isaziso Esimisiwe Esihleliwe</string>
     <string name="scheduled_standby_dialog_message">Uhlelo luhlelelwe ukungena kumodi yokulinda</string>
-<string name="status_never">Ungalokothi</string>
+    <string name="status_never">Ungalokothi</string>
     <string name="time_minutes">%1$d amaminithi</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Vala</string>
+    <string name="native_menu_source">Umthombo</string>
+    <string name="native_menu_vol_minus">Vol -</string>
+    <string name="native_menu_vol_plus">Vol +</string>
+    <string name="native_menu_ch_minus">Isiteshi -</string>
+    <string name="native_menu_ch_plus">Isiteshi +</string>
+    <string name="native_menu_hint">Kancane: Hambisa, Kakhulu: OK</string>
     </resources>

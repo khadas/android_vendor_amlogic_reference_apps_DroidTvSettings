@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Tidak ada aktivitas yang terdeteksi. Sistem akan memasuki mode siaga</string>
     <string name="scheduled_standby_dialog_title">Pemberitahuan Siaga Terjadwal</string>
     <string name="scheduled_standby_dialog_message">Sistem dijadwalkan untuk memasuki mode siaga</string>
-<string name="status_never">Tidak pernah</string>
+    <string name="status_never">Tidak pernah</string>
     <string name="time_minutes">%1$d menit</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Matikan</string>
+    <string name="native_menu_source">Sumber</string>
+    <string name="native_menu_vol_minus">Volume -</string>
+    <string name="native_menu_vol_plus">Volume +</string>
+    <string name="native_menu_ch_minus">Saluran -</string>
+    <string name="native_menu_ch_plus">Saluran +</string>
+    <string name="native_menu_hint">Klik: Geser, Tahan: OK</string>
     </resources>

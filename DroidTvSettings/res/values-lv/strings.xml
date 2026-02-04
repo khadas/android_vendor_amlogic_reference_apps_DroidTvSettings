@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Netika konstatēta darbība. Sistēma pāries gaidīšanas režīmā</string>
     <string name="scheduled_standby_dialog_title">Paziņojums par plānoto gaidīšanas režīmu</string>
     <string name="scheduled_standby_dialog_message">Sistēma ir ieplānota pārslēgties gaidstāves režīmā</string>
-<string name="status_never">Nekad</string>
+    <string name="status_never">Nekad</string>
     <string name="time_minutes">%1$d minūtes</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Izslēgt</string>
+    <string name="native_menu_source">Avots</string>
+    <string name="native_menu_vol_minus">Skaņa -</string>
+    <string name="native_menu_vol_plus">Skaņa +</string>
+    <string name="native_menu_ch_minus">Kanāls -</string>
+    <string name="native_menu_ch_plus">Kanāls +</string>
+    <string name="native_menu_hint">Īsi: Pārv., Ilgi: OK</string>
     </resources>

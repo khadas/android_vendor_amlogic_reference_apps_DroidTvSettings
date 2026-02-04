@@ -589,4 +589,12 @@
     <string name="scheduled_standby_dialog_message">Die stelsel is geskeduleer om bystandmodus in te gaan</string>
      <string name="status_never">Nooit nie</string>
     <string name="time_minutes">%1$d minute</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Afskakel</string>
+    <string name="native_menu_source">Bron</string>
+    <string name="native_menu_vol_minus">Vol -</string>
+    <string name="native_menu_vol_plus">Vol +</string>
+    <string name="native_menu_ch_minus">Kanal -</string>
+    <string name="native_menu_ch_plus">Kanal +</string>
+    <string name="native_menu_hint">Kort: Beweeg, Lank: OK</string>
     </resources>

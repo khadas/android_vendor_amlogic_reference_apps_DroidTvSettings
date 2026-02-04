@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Nebyla zjištěna žádná aktivita. Systém přejde do pohotovostního režimu</string>
     <string name="scheduled_standby_dialog_title">Oznámení o plánovaném pohotovostním režimu</string>
     <string name="scheduled_standby_dialog_message">Systém je naplánován pro přechod do pohotovostního režimu</string>
-<string name="status_never">Nikdy</string>
+    <string name="status_never">Nikdy</string>
     <string name="time_minutes">%1$d minut</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Vypnout</string>
+    <string name="native_menu_source">Zdroj</string>
+    <string name="native_menu_vol_minus">Hlas -</string>
+    <string name="native_menu_vol_plus">Hlas +</string>
+    <string name="native_menu_ch_minus">Kanál -</string>
+    <string name="native_menu_ch_plus">Kanál +</string>
+    <string name="native_menu_hint">Krátce: Posun, Dlouze: OK</string>
     </resources>

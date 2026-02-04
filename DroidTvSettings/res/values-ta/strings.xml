@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">செயல்பாடு எதுவும் கண்டறியப்படவில்லை. கணினி காத்திருப்பு பயன்முறையில் நுழையும்</string>
     <string name="scheduled_standby_dialog_title">திட்டமிடப்பட்ட காத்திருப்பு அறிவிப்பு</string>
     <string name="scheduled_standby_dialog_message">கணினி காத்திருப்பு பயன்முறையில் நுழைய திட்டமிடப்பட்டுள்ளது</string>
-<string name="status_never">ஒருபோதும் இல்லை</string>
+    <string name="status_never">ஒருபோதும் இல்லை</string>
     <string name="time_minutes">%1$d நிமிடங்கள்</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">ஆஃப் செய்</string>
+    <string name="native_menu_source">மூல</string>
+    <string name="native_menu_vol_minus">ஒலி -</string>
+    <string name="native_menu_vol_plus">ஒலி +</string>
+    <string name="native_menu_ch_minus">சேனல் -</string>
+    <string name="native_menu_ch_plus">சேனல் +</string>
+    <string name="native_menu_hint">குறுகிய: நகர்த்து, நீண்ட: சரி</string>
     </resources>

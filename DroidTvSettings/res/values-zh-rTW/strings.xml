@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">未檢測到任何活動。系統將進入待機模式</string>
     <string name="scheduled_standby_dialog_title">預定待機通知</string>
     <string name="scheduled_standby_dialog_message">系統預定進入待機模式</string>
-<string name="status_never">從不</string>
+    <string name="status_never">從不</string>
     <string name="time_minutes">%1$d 分鐘</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">電源關閉</string>
+    <string name="native_menu_source">訊號源</string>
+    <string name="native_menu_vol_minus">音量 -</string>
+    <string name="native_menu_vol_plus">音量 +</string>
+    <string name="native_menu_ch_minus">頻道 -</string>
+    <string name="native_menu_ch_plus">頻道 +</string>
+    <string name="native_menu_hint">短按：移動，長按：確認</string>
     </resources>

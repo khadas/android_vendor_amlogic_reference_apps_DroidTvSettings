@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">કોઈ પ્રવૃત્તિ મળી નથી. સિસ્ટમ સ્ટેન્ડબાય મોડમાં દાખલ થશે</string>
     <string name="scheduled_standby_dialog_title">સુનિશ્ચિત સ્ટેન્ડબાય સૂચના</string>
     <string name="scheduled_standby_dialog_message">સિસ્ટમ સ્ટેન્ડબાય મોડમાં દાખલ થવા માટે સુનિશ્ચિત થયેલ છે</string>
-<string name="status_never">ક્યારેય નહીં</string>
+    <string name="status_never">ક્યારેય નહીં</string>
     <string name="time_minutes">%1$d મિનિટ</string>
-    </resources>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">બંધ કરો</string>
+    <string name="native_menu_source">સ્ત્રોત</string>
+    <string name="native_menu_vol_minus">અવાજ -</string>
+    <string name="native_menu_vol_plus">અવાજ +</string>
+    <string name="native_menu_ch_minus">ચેનલ -</string>
+    <string name="native_menu_ch_plus">ચેનલ +</string>
+    <string name="native_menu_hint">ટૂંકું: ખસેડો, લાંબું: ઠીક</string>
+</resources>

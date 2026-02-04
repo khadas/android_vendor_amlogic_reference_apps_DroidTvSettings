@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">No se detectó actividad. El sistema entrará en modo de espera en</string>
     <string name="scheduled_standby_dialog_title">Aviso de espera programado</string>
     <string name="scheduled_standby_dialog_message">El sistema está programado para entrar en modo de espera en</string>
-<string name="status_never">Nunca</string>
+    <string name="status_never">Nunca</string>
     <string name="time_minutes">%1$d minutos</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Apagar</string>
+    <string name="native_menu_source">Entrada</string>
+    <string name="native_menu_vol_minus">Volumen -</string>
+    <string name="native_menu_vol_plus">Volumen +</string>
+    <string name="native_menu_ch_minus">Canal -</string>
+    <string name="native_menu_ch_plus">Canal +</string>
+    <string name="native_menu_hint">Pulsar: Mover, Mantener: OK</string>
     </resources>

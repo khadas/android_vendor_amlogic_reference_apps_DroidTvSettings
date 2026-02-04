@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Hakuna shughuli iliyogunduliwa. Mfumo utaingia katika hali ya kusubiri</string>
     <string name="scheduled_standby_dialog_title">Notisi ya Kusubiri Iliyoratibiwa</string>
     <string name="scheduled_standby_dialog_message">Mfumo umepangwa kuingia katika hali ya kusubiri</string>
-<string name="status_never">Kamwe</string>
+    <string name="status_never">Kamwe</string>
     <string name="time_minutes">Dakika %1$d</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Zima</string>
+    <string name="native_menu_source">Chanzo</string>
+    <string name="native_menu_vol_minus">Sauti -</string>
+    <string name="native_menu_vol_plus">Sauti +</string>
+    <string name="native_menu_ch_minus">Chaneli -</string>
+    <string name="native_menu_ch_plus">Chaneli +</string>
+    <string name="native_menu_hint">Bonyeza: Sogeza, Shikilia: Sawa</string>
     </resources>

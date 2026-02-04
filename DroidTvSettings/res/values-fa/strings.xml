@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">هیچ فعالیتی شناسایی نشد. سیستم وارد حالت آماده به کار می شود</string>
     <string name="scheduled_standby_dialog_title">اعلامیه آماده به کار برنامه ریزی شده</string>
     <string name="scheduled_standby_dialog_message">سیستم قرار است وارد حالت آماده به کار شود</string>
-<string name="status_never">هرگز</string>
+    <string name="status_never">هرگز</string>
     <string name="time_minutes">%1$d دقیقه</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">خاموش</string>
+    <string name="native_menu_source">منبع</string>
+    <string name="native_menu_vol_minus">صدا -</string>
+    <string name="native_menu_vol_plus">صدا +</string>
+    <string name="native_menu_ch_minus">کانال -</string>
+    <string name="native_menu_ch_plus">کانال +</string>
+    <string name="native_menu_hint">کوتاه: حرکت، بلند: تایید</string>
     </resources>

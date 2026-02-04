@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">ไม่พบกิจกรรม ระบบจะเข้าสู่โหมดสแตนด์บายใน</string>
     <string name="scheduled_standby_dialog_title">ประกาศการสแตนด์บายตามกำหนดเวลา</string>
     <string name="scheduled_standby_dialog_message">ระบบถูกกำหนดให้เข้าสู่โหมดสแตนด์บาย</string>
-<string name="status_never">ไม่เคย</string>
+    <string name="status_never">ไม่เคย</string>
     <string name="time_minutes">%1$d นาที</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">ปิดเครื่อง</string>
+    <string name="native_menu_source">อินพุต</string>
+    <string name="native_menu_vol_minus">ระดับเสียง -</string>
+    <string name="native_menu_vol_plus">ระดับเสียง +</string>
+    <string name="native_menu_ch_minus">ช่อง -</string>
+    <string name="native_menu_ch_plus">ช่อง +</string>
+    <string name="native_menu_hint">กด: เลื่อน, ค้าง: ตกลง</string>
     </resources>

@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">აქტივობა არ არის გამოვლენილი. სისტემა გადავა ლოდინის რეჟიმში</string>
     <string name="scheduled_standby_dialog_title">დაგეგმილი ლოდინის შეტყობინება</string>
     <string name="scheduled_standby_dialog_message">სისტემა დაგეგმილია ლოდინის რეჟიმში შესვლა</string>
-<string name="status_never">არასოდეს</string>
+    <string name="status_never">არასოდეს</string>
     <string name="time_minutes">%1$d წუთი</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">გამორთვა</string>
+    <string name="native_menu_source">წყარო</string>
+    <string name="native_menu_vol_minus">ხმა -</string>
+    <string name="native_menu_vol_plus">ხმა +</string>
+    <string name="native_menu_ch_minus">არხი -</string>
+    <string name="native_menu_ch_plus">არხი +</string>
+    <string name="native_menu_hint">მოკლე: მოძრ., გრძელი: OK</string>
     </resources>

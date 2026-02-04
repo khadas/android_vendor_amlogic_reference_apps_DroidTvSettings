@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Không phát hiện thấy hoạt động nào. Hệ thống sẽ chuyển sang chế độ chờ trong</string>
     <string name="scheduled_standby_dialog_title">Thông báo dự phòng theo lịch trình</string>
     <string name="scheduled_standby_dialog_message">Hệ thống được lên lịch để chuyển sang chế độ chờ trong</string>
-<string name="status_never">Không bao giờ</string>
+    <string name="status_never">Không bao giờ</string>
     <string name="time_minutes">%1$d phút</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Tắt nguồn</string>
+    <string name="native_menu_source">Nguồn</string>
+    <string name="native_menu_vol_minus">Âm lượng -</string>
+    <string name="native_menu_vol_plus">Âm lượng +</string>
+    <string name="native_menu_ch_minus">Kênh -</string>
+    <string name="native_menu_ch_plus">Kênh +</string>
+    <string name="native_menu_hint">Nhấn: Di chuyển, Nhấn giữ: OK</string>
     </resources>

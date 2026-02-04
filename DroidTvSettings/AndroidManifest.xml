@@ -190,6 +190,16 @@
                   android:name=".soundeffect.AdvancedVolumeActivity"
                   android:theme="@style/TvSettingsActivityTheme">
         </activity>
+        <activity android:name=".panelcontrols.NativeButtonActivity"
+                  android:theme="@style/Theme.NativeButton"
+                  android:launchMode="singleInstance"
+                  android:excludeFromRecents="true"
+                  android:exported="true">
+            <intent-filter>
+                <action android:name="com.droidlogic.intent.action.NativeButtonMenu" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
         <activity android:configChanges="keyboard|keyboardHidden|navigation"
                   android:excludeFromRecents="true"
                   android:exported="true"

@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">No s\'ha detectat cap activitat. El sistema entrarà en mode d\'espera</string>
     <string name="scheduled_standby_dialog_title">Avís d\'espera programat</string>
     <string name="scheduled_standby_dialog_message">El sistema està programat per entrar en mode d\'espera</string>
-<string name="status_never">Mai</string>
+    <string name="status_never">Mai</string>
     <string name="time_minutes">%1$d minuts</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Apagar</string>
+    <string name="native_menu_source">Font</string>
+    <string name="native_menu_vol_minus">Vol -</string>
+    <string name="native_menu_vol_plus">Vol +</string>
+    <string name="native_menu_ch_minus">Canal -</string>
+    <string name="native_menu_ch_plus">Canal +</string>
+    <string name="native_menu_hint">Curt: Moure, Llarg: OK</string>
     </resources>

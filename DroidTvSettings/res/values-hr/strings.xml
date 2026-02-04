@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Nije otkrivena nikakva aktivnost. Sustav će ući u stanje pripravnosti</string>
     <string name="scheduled_standby_dialog_title">Obavijest o planiranom stanju pripravnosti</string>
     <string name="scheduled_standby_dialog_message">Planirano je da sustav prijeđe u stanje pripravnosti</string>
-<string name="status_never">Nikada</string>
+    <string name="status_never">Nikada</string>
     <string name="time_minutes">%1$d minuta</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Isključi</string>
+    <string name="native_menu_source">Izvor</string>
+    <string name="native_menu_vol_minus">Glas -</string>
+    <string name="native_menu_vol_plus">Glas +</string>
+    <string name="native_menu_ch_minus">Kanal -</string>
+    <string name="native_menu_ch_plus">Kanal +</string>
+    <string name="native_menu_hint">Kratko: Pomak, Dugo: OK</string>
     </resources>

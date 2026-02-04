@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">ಯಾವುದೇ ಚಟುವಟಿಕೆ ಪತ್ತೆಯಾಗಿಲ್ಲ. ಸಿಸ್ಟಮ್ ಸ್ಟ್ಯಾಂಡ್‌ಬೈ ಮೋಡ್‌ಗೆ ಪ್ರವೇಶಿಸುತ್ತದೆ</string>
     <string name="scheduled_standby_dialog_title">ನಿಗದಿತ ಸ್ಟ್ಯಾಂಡ್‌ಬೈ ಸೂಚನೆ</string>
     <string name="scheduled_standby_dialog_message">ಸ್ಟ್ಯಾಂಡ್‌ಬೈ ಮೋಡ್‌ನಲ್ಲಿ ಪ್ರವೇಶಿಸಲು ಸಿಸ್ಟಮ್ ಅನ್ನು ನಿಗದಿಪಡಿಸಲಾಗಿದೆ</string>
-<string name="status_never">ಎಂದಿಗೂ ಇಲ್ಲ</string>
+    <string name="status_never">ಎಂದಿಗೂ ಇಲ್ಲ</string>
     <string name="time_minutes">%1$d ನಿಮಿಷಗಳು</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">ಆಫ್ ಮಾಡಿ</string>
+    <string name="native_menu_source">ಮೂಲ</string>
+    <string name="native_menu_vol_minus">ಧ್ವನಿ -</string>
+    <string name="native_menu_vol_plus">ಧ್ವನಿ +</string>
+    <string name="native_menu_ch_minus">ಚಾನೆಲ್ -</string>
+    <string name="native_menu_ch_plus">ಚಾನೆಲ್ +</string>
+    <string name="native_menu_hint">ಸಣ್ಣ: ಸರಿಸಿ, ದೀರ್ಘ: ಸರಿ</string>
     </resources>

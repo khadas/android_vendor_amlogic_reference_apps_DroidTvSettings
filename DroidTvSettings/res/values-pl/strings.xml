@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Nie wykryto żadnej aktywności. System przejdzie w tryb gotowości za</string>
     <string name="scheduled_standby_dialog_title">Powiadomienie o zaplanowanym stanie gotowości</string>
     <string name="scheduled_standby_dialog_message">Zaplanowano przejście systemu w tryb gotowości za</string>
-<string name="status_never">Nigdy</string>
+    <string name="status_never">Nigdy</string>
     <string name="time_minutes">%1$d minut</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Wyłącz</string>
+    <string name="native_menu_source">Źródło</string>
+    <string name="native_menu_vol_minus">Głoś -</string>
+    <string name="native_menu_vol_plus">Głoś +</string>
+    <string name="native_menu_ch_minus">Kanał -</string>
+    <string name="native_menu_ch_plus">Kanał +</string>
+    <string name="native_menu_hint">Krótko: Przesuń, Długo: OK</string>
     </resources>

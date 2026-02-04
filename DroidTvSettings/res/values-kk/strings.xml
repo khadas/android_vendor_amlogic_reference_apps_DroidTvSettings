@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Ешбір әрекет анықталмады. Жүйе күту режиміне өтеді</string>
     <string name="scheduled_standby_dialog_title">Жоспарланған күту режимі туралы хабарлама</string>
     <string name="scheduled_standby_dialog_message">Жүйе күту режиміне кіруге жоспарланған</string>
-<string name="status_never">Ешқашан</string>
+    <string name="status_never">Ешқашан</string>
     <string name="time_minutes">%1$d минут</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Өшіру</string>
+    <string name="native_menu_source">Көз</string>
+    <string name="native_menu_vol_minus">Дыбыс -</string>
+    <string name="native_menu_vol_plus">Дыбыс +</string>
+    <string name="native_menu_ch_minus">Арна -</string>
+    <string name="native_menu_ch_plus">Арна +</string>
+    <string name="native_menu_hint">Қысқа: жылжыту, Ұзақ: OK</string>
     </resources>

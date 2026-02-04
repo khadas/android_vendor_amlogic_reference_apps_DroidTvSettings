@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">कोई गतिविधि नहीं पाई गई. सिस्टम स्टैंडबाय मोड में प्रवेश करेगा</string>
     <string name="scheduled_standby_dialog_title">अनुसूचित स्टैंडबाय सूचना</string>
     <string name="scheduled_standby_dialog_message">सिस्टम को स्टैंडबाय मोड में प्रवेश करने के लिए निर्धारित किया गया है</string>
-<string name="status_never">कभी नहीं</string>
+    <string name="status_never">कभी नहीं</string>
     <string name="time_minutes">%1$d मिनट</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">पावर ऑफ</string>
+    <string name="native_menu_source">स्रोत</string>
+    <string name="native_menu_vol_minus">आवाज़ -</string>
+    <string name="native_menu_vol_plus">आवाज़ +</string>
+    <string name="native_menu_ch_minus">चैनल -</string>
+    <string name="native_menu_ch_plus">चैनल +</string>
+    <string name="native_menu_hint">टैप: हिलें, दबाकर रखें: ठीक है</string>
     </resources>

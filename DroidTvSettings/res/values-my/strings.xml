@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">မည်သည့် လှုပ်ရှားမှုမှ မတွေ့ပါ။ စနစ်သည် standby mode တွင်ဝင်ရောက်လိမ့်မည်။</string>
     <string name="scheduled_standby_dialog_title">စီစဉ်ထားသော အသင့်အနေအထား အသိပေးချက်</string>
     <string name="scheduled_standby_dialog_message">စနစ်သည် standby မုဒ်တွင် ဝင်ရောက်ရန် စီစဉ်ထားသည်။</string>
-<string name="status_never">ဘယ်တော့မှ</string>
+    <string name="status_never">ဘယ်တော့မှ</string>
     <string name="time_minutes">%1$d မိနစ်</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">ပိတ်ရန်</string>
+    <string name="native_menu_source">အရင်းအမြစ်</string>
+    <string name="native_menu_vol_minus">အသံ -</string>
+    <string name="native_menu_vol_plus">အသံ +</string>
+    <string name="native_menu_ch_minus">လိုင်း -</string>
+    <string name="native_menu_ch_plus">လိုင်း +</string>
+    <string name="native_menu_hint">တို: ရွှေ့၊ ရှည်: အိုကေ</string>
     </resources>

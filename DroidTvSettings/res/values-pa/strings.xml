@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">ਕੋਈ ਗਤੀਵਿਧੀ ਨਹੀਂ ਮਿਲੀ। ਸਿਸਟਮ ਸਟੈਂਡਬਾਏ ਮੋਡ ਵਿੱਚ ਦਾਖਲ ਹੋਵੇਗਾ</string>
     <string name="scheduled_standby_dialog_title">ਅਨੁਸੂਚਿਤ ਸਟੈਂਡਬਾਏ ਨੋਟਿਸ</string>
     <string name="scheduled_standby_dialog_message">ਸਿਸਟਮ ਸਟੈਂਡਬਾਏ ਮੋਡ ਵਿੱਚ ਦਾਖਲ ਹੋਣ ਲਈ ਨਿਯਤ ਕੀਤਾ ਗਿਆ ਹੈ</string>
-<string name="status_never">ਕਦੇ ਨਹੀਂ</string>
+    <string name="status_never">ਕਦੇ ਨਹੀਂ</string>
     <string name="time_minutes">%1$d ਮਿੰਟ</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">ਬੰਦ ਕਰੋ</string>
+    <string name="native_menu_source">ਸਰੋਤ</string>
+    <string name="native_menu_vol_minus">ਆਵਾਜ਼ -</string>
+    <string name="native_menu_vol_plus">ਆਵਾਜ਼ +</string>
+    <string name="native_menu_ch_minus">ਚੈਨਲ -</string>
+    <string name="native_menu_ch_plus">ਚੈਨਲ +</string>
+    <string name="native_menu_hint">ਛੋਟਾ: ਹਿਲਾਓ, ਲੰਬਾ: ਠੀਕ</string>
     </resources>

@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Nessuna attività rilevata. Il sistema entrerà in modalità standby in</string>
     <string name="scheduled_standby_dialog_title">Avviso di standby programmato</string>
     <string name="scheduled_standby_dialog_message">È previsto che il sistema entri in modalità standby in</string>
-<string name="status_never">Mai</string>
+    <string name="status_never">Mai</string>
     <string name="time_minutes">%1$d minuti</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Spegni</string>
+    <string name="native_menu_source">Sorgente</string>
+    <string name="native_menu_vol_minus">Volume -</string>
+    <string name="native_menu_vol_plus">Volume +</string>
+    <string name="native_menu_ch_minus">Canale -</string>
+    <string name="native_menu_ch_plus">Canale +</string>
+    <string name="native_menu_hint">Breve: Sposta, Lungo: OK</string>
     </resources>

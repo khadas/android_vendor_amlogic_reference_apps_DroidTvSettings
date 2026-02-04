@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">לא זוהתה פעילות. המערכת תעבור למצב המתנה ב</string>
     <string name="scheduled_standby_dialog_title">הודעת המתנה מתוזמנת</string>
     <string name="scheduled_standby_dialog_message">המערכת מתוכננת להיכנס למצב המתנה</string>
-<string name="status_never">Never</string>
+    <string name="status_never">Never</string>
     <string name="time_minutes">%1$d minutes</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">כיבוי</string>
+    <string name="native_menu_source">מקור</string>
+    <string name="native_menu_vol_minus">עוצמה -</string>
+    <string name="native_menu_vol_plus">עוצמה +</string>
+    <string name="native_menu_ch_minus">ערוץ -</string>
+    <string name="native_menu_ch_plus">ערוץ +</string>
+    <string name="native_menu_hint">קצר: הזזה, ארוך: אישור</string>
     </resources>

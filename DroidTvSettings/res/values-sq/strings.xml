@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Nuk u zbulua asnjë aktivitet. Sistemi do të hyjë në modalitetin e gatishmërisë</string>
     <string name="scheduled_standby_dialog_title">Njoftimi i planifikuar i gatishmërisë</string>
     <string name="scheduled_standby_dialog_message">Sistemi është planifikuar të hyjë në modalitetin e gatishmërisë</string>
-<string name="status_never">kurrë</string>
+    <string name="status_never">kurrë</string>
     <string name="time_minutes">%1$d minuta</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Fik</string>
+    <string name="native_menu_source">Burimi</string>
+    <string name="native_menu_vol_minus">Zëri -</string>
+    <string name="native_menu_vol_plus">Zëri +</string>
+    <string name="native_menu_ch_minus">Kanali -</string>
+    <string name="native_menu_ch_plus">Kanali +</string>
+    <string name="native_menu_hint">Shkurt: Lëviz, Gjatë: OK</string>
     </resources>

@@ -601,4 +601,12 @@
     <string name="no_operation_standby_dialog_message">No activity detected. The system will enter standby mode in</string>
     <string name="scheduled_standby_dialog_title">Scheduled Standby Notice</string>
     <string name="scheduled_standby_dialog_message">The system is scheduled to enter standby mode in</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Power Off</string>
+    <string name="native_menu_source">Source</string>
+    <string name="native_menu_vol_minus">Vol -</string>
+    <string name="native_menu_vol_plus">Vol +</string>
+    <string name="native_menu_ch_minus">Ch -</string>
+    <string name="native_menu_ch_plus">Ch +</string>
+    <string name="native_menu_hint">Short: Move, Long: OK</string>
 </resources>

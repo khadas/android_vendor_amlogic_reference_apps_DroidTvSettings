@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Не е откриена активност. Системот ќе влезе во режим на подготвеност</string>
     <string name="scheduled_standby_dialog_title">Закажано известување за мирување</string>
     <string name="scheduled_standby_dialog_message">Планирано е системот да влезе во режим на подготвеност</string>
-<string name="status_never">Никогаш</string>
+    <string name="status_never">Никогаш</string>
     <string name="time_minutes">%1$d минути</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Исклучи</string>
+    <string name="native_menu_source">Извор</string>
+    <string name="native_menu_vol_minus">Гласност -</string>
+    <string name="native_menu_vol_plus">Гласност +</string>
+    <string name="native_menu_ch_minus">Канал -</string>
+    <string name="native_menu_ch_plus">Канал +</string>
+    <string name="native_menu_hint">Кратко: Прем., Долго: ОК</string>
     </resources>

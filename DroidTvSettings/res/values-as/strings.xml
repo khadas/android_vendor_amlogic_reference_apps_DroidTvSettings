@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">কোনো কাৰ্য্যকলাপ ধৰা পৰা নাই। ব্যৱস্থাটোৱে ষ্টেণ্ডবাই মোডত প্ৰৱেশ কৰিব</string>
     <string name="scheduled_standby_dialog_title">নিৰ্ধাৰিত ষ্টেণ্ডবাই জাননী</string>
     <string name="scheduled_standby_dialog_message">1 ত ষ্টেণ্ডবাই মোডত প্ৰৱেশ কৰাৰ বাবে ব্যৱস্থা কৰা হৈছে।</string>
-<string name="status_never">কেতিয়াও নহয়</string>
+    <string name="status_never">কেতিয়াও নহয়</string>
     <string name="time_minutes">%1$d মিনিট</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">বন্ধ কৰক</string>
+    <string name="native_menu_source">উৎস</string>
+    <string name="native_menu_vol_minus">শব্দ -</string>
+    <string name="native_menu_vol_plus">শব্দ +</string>
+    <string name="native_menu_ch_minus">চেনেল -</string>
+    <string name="native_menu_ch_plus">চেনেল +</string>
+    <string name="native_menu_hint">চুটি: লৰচৰ, দীঘল: ঠিক</string>
     </resources>

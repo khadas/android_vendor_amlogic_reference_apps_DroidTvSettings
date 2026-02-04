@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">ምንም እንቅስቃሴ አልተገኘም። ስርዓቱ በተጠባባቂ ሞድ ውስጥ ይገባል</string>
     <string name="scheduled_standby_dialog_title">የተያዘለት የመጠባበቂያ ማስታወቂያ</string>
     <string name="scheduled_standby_dialog_message">ስርዓቱ በተጠባባቂ ሞድ ውስጥ ለመግባት መርሐግብር ተይዞለታል</string>
-<string name="status_never">በጭራሽ</string>
+    <string name="status_never">በጭራሽ</string>
     <string name="time_minutes">%1$d ደቂቃዎች</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">ማጥፊያ</string>
+    <string name="native_menu_source">ምንጭ</string>
+    <string name="native_menu_vol_minus">ድምጽ -</string>
+    <string name="native_menu_vol_plus">ድምጽ +</string>
+    <string name="native_menu_ch_minus">ቻናል -</string>
+    <string name="native_menu_ch_plus">ቻናል +</string>
+    <string name="native_menu_hint">አጭር፡ አንቀሳቅስ፣ ረጅም፡ እሺ</string>
     </resources>

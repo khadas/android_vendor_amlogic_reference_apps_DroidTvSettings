@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Никакой активности не обнаружено. Система перейдет в режим ожидания через</string>
     <string name="scheduled_standby_dialog_title">Уведомление о запланированном режиме ожидания</string>
     <string name="scheduled_standby_dialog_message">Планируется, что система перейдет в режим ожидания через</string>
-<string name="status_never">Никогда</string>
+    <string name="status_never">Никогда</string>
     <string name="time_minutes">%1$d минут</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Выключение</string>
+    <string name="native_menu_source">Источник</string>
+    <string name="native_menu_vol_minus">Громкость -</string>
+    <string name="native_menu_vol_plus">Громкость +</string>
+    <string name="native_menu_ch_minus">Канал -</string>
+    <string name="native_menu_ch_plus">Канал +</string>
+    <string name="native_menu_hint">Коротко: Сдвиг, Длинно: ОК</string>
     </resources>

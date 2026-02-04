@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Δεν εντοπίστηκε δραστηριότητα. Το σύστημα θα εισέλθει σε κατάσταση αναμονής</string>
     <string name="scheduled_standby_dialog_title">Ειδοποίηση προγραμματισμένης αναμονής</string>
     <string name="scheduled_standby_dialog_message">Το σύστημα έχει προγραμματιστεί να εισέλθει σε κατάσταση αναμονής</string>
-<string name="status_never">Ποτέ</string>
+    <string name="status_never">Ποτέ</string>
     <string name="time_minutes">%1$d λεπτά</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Απενεργ.</string>
+    <string name="native_menu_source">Πηγή</string>
+    <string name="native_menu_vol_minus">Ένταση -</string>
+    <string name="native_menu_vol_plus">Ένταση +</string>
+    <string name="native_menu_ch_minus">Κανάλι -</string>
+    <string name="native_menu_ch_plus">Κανάλι +</string>
+    <string name="native_menu_hint">Σύντομο: Μετακ., Παρατ.: OK</string>
     </resources>

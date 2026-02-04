@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Ingen aktivitet registreret. Systemet går i standby-tilstand i</string>
     <string name="scheduled_standby_dialog_title">Planlagt standby-meddelelse</string>
     <string name="scheduled_standby_dialog_message">Systemet er planlagt til at gå i standbytilstand i</string>
-<string name="status_never">Aldrig</string>
+    <string name="status_never">Aldrig</string>
     <string name="time_minutes">%1$d minutter</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Sluk</string>
+    <string name="native_menu_source">Kilde</string>
+    <string name="native_menu_vol_minus">Lyd -</string>
+    <string name="native_menu_vol_plus">Lyd +</string>
+    <string name="native_menu_ch_minus">Kanal -</string>
+    <string name="native_menu_ch_plus">Kanal +</string>
+    <string name="native_menu_hint">Kort: Flyt, Lang: OK</string>
     </resources>

@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Ingen aktivitet upptäckt. Systemet går in i standbyläge i</string>
     <string name="scheduled_standby_dialog_title">Schemalagt standbymeddelande</string>
     <string name="scheduled_standby_dialog_message">Systemet är schemalagt att gå in i standbyläge i</string>
-<string name="status_never">Aldrig</string>
+    <string name="status_never">Aldrig</string>
     <string name="time_minutes">%1$d minuter</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Stäng av</string>
+    <string name="native_menu_source">Källa</string>
+    <string name="native_menu_vol_minus">Vol -</string>
+    <string name="native_menu_vol_plus">Vol +</string>
+    <string name="native_menu_ch_minus">Kanal -</string>
+    <string name="native_menu_ch_plus">Kanal +</string>
+    <string name="native_menu_hint">Kort: Flytta, Långt: OK</string>
     </resources>

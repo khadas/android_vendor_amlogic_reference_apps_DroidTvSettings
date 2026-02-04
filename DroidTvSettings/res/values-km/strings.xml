@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">រកមិនឃើញសកម្មភាពទេ។ ប្រព័ន្ធនឹងបញ្ចូលរបៀបរង់ចាំនៅក្នុង</string>
     <string name="scheduled_standby_dialog_title">ការជូនដំណឹងអំពីការរង់ចាំដែលបានកំណត់ពេល</string>
     <string name="scheduled_standby_dialog_message">ប្រព័ន្ធត្រូវបានកំណត់ពេលដើម្បីបញ្ចូលរបៀបរង់ចាំ</string>
-<string name="status_never">មិនដែល</string>
+    <string name="status_never">មិនដែល</string>
     <string name="time_minutes">%1$d នាទី។</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">បិទ</string>
+    <string name="native_menu_source">ប្រភព</string>
+    <string name="native_menu_vol_minus">សំឡេង -</string>
+    <string name="native_menu_vol_plus">សំឡេង +</string>
+    <string name="native_menu_ch_minus">ប៉ុស្តិ៍ -</string>
+    <string name="native_menu_ch_plus">ប៉ុស្តិ៍ +</string>
+    <string name="native_menu_hint">ខ្លី៖ ផ្លាស់ទី វែង៖ យល់ព្រម</string>
     </resources>

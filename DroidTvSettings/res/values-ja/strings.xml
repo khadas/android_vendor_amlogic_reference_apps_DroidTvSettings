@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">アクティビティは検出されませんでした。システムはスタンバイモードに入ります</string>
     <string name="scheduled_standby_dialog_title">スタンバイ予定通知</string>
     <string name="scheduled_standby_dialog_message">システムは にスタンバイ モードに入るようにスケジュールされています。</string>
-<string name="status_never">一度もない</string>
+    <string name="status_never">一度もない</string>
     <string name="time_minutes">%1$d 分</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">電源切</string>
+    <string name="native_menu_source">入力切換</string>
+    <string name="native_menu_vol_minus">音量 -</string>
+    <string name="native_menu_vol_plus">音量 +</string>
+    <string name="native_menu_ch_minus">チャンネル -</string>
+    <string name="native_menu_ch_plus">チャンネル +</string>
+    <string name="native_menu_hint">短押し：移動、長押し：決定</string>
     </resources>

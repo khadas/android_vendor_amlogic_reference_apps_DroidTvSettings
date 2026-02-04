@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Nem észleltünk tevékenységet. A rendszer készenléti üzemmódba lép</string>
     <string name="scheduled_standby_dialog_title">Ütemezett készenléti értesítés</string>
     <string name="scheduled_standby_dialog_message">A rendszer készenléti üzemmódba kerül</string>
-<string name="status_never">Soha</string>
+    <string name="status_never">Soha</string>
     <string name="time_minutes">%1$d perc</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Kikapcsol</string>
+    <string name="native_menu_source">Forrás</string>
+    <string name="native_menu_vol_minus">Hangerő -</string>
+    <string name="native_menu_vol_plus">Hangerő +</string>
+    <string name="native_menu_ch_minus">Csatorna -</string>
+    <string name="native_menu_ch_plus">Csatorna +</string>
+    <string name="native_menu_hint">Rövid: Mozgat, Hosszú: OK</string>
     </resources>

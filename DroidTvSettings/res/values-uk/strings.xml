@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Жодної активності не виявлено. Система перейде в режим очікування</string>
     <string name="scheduled_standby_dialog_title">Повідомлення про запланований режим очікування</string>
     <string name="scheduled_standby_dialog_message">Система заплановано перейти в режим очікування</string>
-<string name="status_never">Ніколи</string>
+    <string name="status_never">Ніколи</string>
     <string name="time_minutes">%1$d хвилин</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Вимкнути</string>
+    <string name="native_menu_source">Джерело</string>
+    <string name="native_menu_vol_minus">Гучність -</string>
+    <string name="native_menu_vol_plus">Гучність +</string>
+    <string name="native_menu_ch_minus">Канал -</string>
+    <string name="native_menu_ch_plus">Канал +</string>
+    <string name="native_menu_hint">Коротко: Перем., Довго: ОК</string>
     </resources>

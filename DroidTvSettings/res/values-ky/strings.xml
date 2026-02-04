@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Эч аракет табылган жок. Система күтүү режимине кирет</string>
     <string name="scheduled_standby_dialog_title">Пландаштырылган күтүү режиминде эскертүү</string>
     <string name="scheduled_standby_dialog_message">Система күтүү режимине кирүү үчүн пландаштырылган</string>
-<string name="status_never">Эч качан</string>
+    <string name="status_never">Эч качан</string>
     <string name="time_minutes">%1$d мүнөт</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Өчүрүү</string>
+    <string name="native_menu_source">Булак</string>
+    <string name="native_menu_vol_minus">Үн -</string>
+    <string name="native_menu_vol_plus">Үн +</string>
+    <string name="native_menu_ch_minus">Канал -</string>
+    <string name="native_menu_ch_plus">Канал +</string>
+    <string name="native_menu_hint">Кыска: жылдыруу, Узун: OK</string>
     </resources>

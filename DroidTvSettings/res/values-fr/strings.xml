@@ -589,4 +589,12 @@
     <string name="scheduled_standby_dialog_message">Le système est programmé pour passer en mode veille dans</string>
     <string name="status_never">Jamais</string>
     <string name="time_minutes">%1$d minutes</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Éteindre</string>
+    <string name="native_menu_source">Source</string>
+    <string name="native_menu_vol_minus">Volume -</string>
+    <string name="native_menu_vol_plus">Volume +</string>
+    <string name="native_menu_ch_minus">Chaîne -</string>
+    <string name="native_menu_ch_plus">Chaîne +</string>
+    <string name="native_menu_hint">Appui court : déplacer, Appui long : OK</string>
     </resources>

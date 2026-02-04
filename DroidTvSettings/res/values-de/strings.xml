@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Keine Aktivität erkannt. Das System wechselt in den Standby-Modus</string>
     <string name="scheduled_standby_dialog_title">Geplante Standby-Benachrichtigung</string>
     <string name="scheduled_standby_dialog_message">Das System soll in den Standby-Modus wechseln</string>
-<string name="status_never">Niemals</string>
+    <string name="status_never">Niemals</string>
     <string name="time_minutes">%1$d Minuten</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Ausschalten</string>
+    <string name="native_menu_source">Quelle</string>
+    <string name="native_menu_vol_minus">Lautstärke -</string>
+    <string name="native_menu_vol_plus">Lautstärke +</string>
+    <string name="native_menu_ch_minus">Sender -</string>
+    <string name="native_menu_ch_plus">Sender +</string>
+    <string name="native_menu_hint">Kurz: Bewegen, Lang: OK</string>
     </resources>

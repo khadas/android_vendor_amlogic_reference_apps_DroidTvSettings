@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">کسی سرگرمی کا پتہ نہیں چل سکا۔ سسٹم اسٹینڈ بائی موڈ میں داخل ہوگا</string>
     <string name="scheduled_standby_dialog_title">شیڈول اسٹینڈ بائی نوٹس</string>
     <string name="scheduled_standby_dialog_message">سسٹم میں اسٹینڈ بائی وضع میں داخل ہونے کا شیڈول ہے</string>
-<string name="status_never">کبھی نہیں</string>
+    <string name="status_never">کبھی نہیں</string>
     <string name="time_minutes">%1$d منٹ</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">بند کریں</string>
+    <string name="native_menu_source">ذریعہ</string>
+    <string name="native_menu_vol_minus">آواز -</string>
+    <string name="native_menu_vol_plus">آواز +</string>
+    <string name="native_menu_ch_minus">چینل -</string>
+    <string name="native_menu_ch_plus">چینل +</string>
+    <string name="native_menu_hint">مختصر: منتقل، طویل: ٹھیک</string>
     </resources>

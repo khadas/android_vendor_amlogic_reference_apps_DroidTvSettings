@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Geen activiteit gedetecteerd. Het systeem gaat over naar de stand-bymodus</string>
     <string name="scheduled_standby_dialog_title">Geplande standby-melding</string>
     <string name="scheduled_standby_dialog_message">Het systeem gaat volgens de planning naar de stand-bymodus over</string>
-<string name="status_never">Nooit</string>
+    <string name="status_never">Nooit</string>
     <string name="time_minutes">%1$d minuten</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Uitschakelen</string>
+    <string name="native_menu_source">Bron</string>
+    <string name="native_menu_vol_minus">Vol -</string>
+    <string name="native_menu_vol_plus">Vol +</string>
+    <string name="native_menu_ch_minus">Kanaal -</string>
+    <string name="native_menu_ch_plus">Kanaal +</string>
+    <string name="native_menu_hint">Kort: Bewegen, Lang: OK</string>
     </resources>

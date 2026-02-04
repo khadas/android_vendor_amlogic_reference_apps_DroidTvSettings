@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Walang nakitang aktibidad. Papasok ang system sa standby mode</string>
     <string name="scheduled_standby_dialog_title">Naka-iskedyul na Paunawa sa Standby</string>
     <string name="scheduled_standby_dialog_message">Nakatakdang pumasok ang system sa standby mode</string>
-<string name="status_never">Hindi kailanman</string>
+    <string name="status_never">Hindi kailanman</string>
     <string name="time_minutes">%1$d minuto</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Power Off</string>
+    <string name="native_menu_source">Source</string>
+    <string name="native_menu_vol_minus">Vol -</string>
+    <string name="native_menu_vol_plus">Vol +</string>
+    <string name="native_menu_ch_minus">Ch -</string>
+    <string name="native_menu_ch_plus">Ch +</string>
+    <string name="native_menu_hint">Short: Move, Long: OK</string>
     </resources>

@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">Үйл ажиллагаа илэрсэнгүй. Систем зогсолтын горимд орно</string>
     <string name="scheduled_standby_dialog_title">Төлөвлөсөн зогсолтын мэдэгдэл</string>
     <string name="scheduled_standby_dialog_message">Систем зогсолтын горимд орохоор төлөвлөж байна</string>
-<string name="status_never">Хэзээ ч үгүй</string>
+    <string name="status_never">Хэзээ ч үгүй</string>
     <string name="time_minutes">%1$d минут</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Унтраах</string>
+    <string name="native_menu_source">Эх үүсвэр</string>
+    <string name="native_menu_vol_minus">Дуу -</string>
+    <string name="native_menu_vol_plus">Дуу +</string>
+    <string name="native_menu_ch_minus">Суваг -</string>
+    <string name="native_menu_ch_plus">Суваг +</string>
+    <string name="native_menu_hint">Богино: Шилж., Урт: ОК</string>
     </resources>

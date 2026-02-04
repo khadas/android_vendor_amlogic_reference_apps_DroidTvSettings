@@ -779,4 +779,14 @@
     <string name="no_signal_standby_dialog_title">No Signal Standby Notice</string>
     <string name="no_signal_standby_dialog_message">No signal detected. The system will enter standby mode</string>
     <string name="title_standby_now">Standby now</string>
+
+
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">Power Off</string>
+    <string name="native_menu_source">Source</string>
+    <string name="native_menu_vol_minus">Volume -</string>
+    <string name="native_menu_vol_plus">Volume +</string>
+    <string name="native_menu_ch_minus">Channel -</string>
+    <string name="native_menu_ch_plus">Channel +</string>
+    <string name="native_menu_hint">Short press: Move, Long press: OK</string>
 </resources>

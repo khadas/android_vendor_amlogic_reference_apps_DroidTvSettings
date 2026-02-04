@@ -587,6 +587,14 @@
     <string name="no_operation_standby_dialog_message">لم يتم اكتشاف أي نشاط. سيدخل النظام في وضع الاستعداد</string>
     <string name="scheduled_standby_dialog_title">إشعار الاستعداد المجدول</string>
     <string name="scheduled_standby_dialog_message">تمت جدولة النظام للدخول في وضع الاستعداد</string>
-<string name="status_never">أبداً</string>
+    <string name="status_never">أبداً</string>
     <string name="time_minutes">%1$d دقيقة</string>
+    <!-- Native Button Menu Strings -->
+    <string name="native_menu_power_off">إيقاف التشغيل</string>
+    <string name="native_menu_source">المصدر</string>
+    <string name="native_menu_vol_minus">الصوت -</string>
+    <string name="native_menu_vol_plus">الصوت +</string>
+    <string name="native_menu_ch_minus">القناة -</string>
+    <string name="native_menu_ch_plus">القناة +</string>
+    <string name="native_menu_hint">نقر: تحريك، ضغط: حسنا</string>
     </resources>
