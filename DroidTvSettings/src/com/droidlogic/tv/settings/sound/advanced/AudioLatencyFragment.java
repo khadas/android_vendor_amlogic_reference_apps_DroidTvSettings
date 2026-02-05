@@ -107,7 +107,7 @@ public class AudioLatencyFragment extends SettingsPreferenceFragment
         setPreferencesFromResource(R.xml.audio_latency, null);
 
         boolean tvFlag = SettingsConstant.needDroidlogicTvFeature(getContext())
-                    && (SystemProperties.getBoolean("vendor.tv.soc.as.mbox", false) == false);
+                    && !SystemControlManager.getInstance().getPropertyBoolean("vendor.tv.soc.as.mbox", false);
 
         PreferenceScreen audioLatencyScreenPref = getPreferenceScreen();
 

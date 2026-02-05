@@ -127,7 +127,7 @@ public class MorePrefFragment extends SettingsPreferenceFragment implements Pref
         boolean is_from_live_tv = getActivity().getIntent().getIntExtra("from_live_tv", 0) == 1 || is_from_new_live_tv;
         //tvFlag, is true when TV and T962E as TV, false when Mbox and T962E as Mbox.
         boolean tvFlag = SettingsConstant.needDroidlogicTvFeature(getContext())
-                && (SystemProperties.getBoolean("vendor.tv.soc.as.mbox", false) == false);
+                && !SystemControlManager.getInstance().getPropertyBoolean("vendor.tv.soc.as.mbox", false);
         mSystemControlManager = SystemControlManager.getInstance();
 
         boolean isSupportNetflix = isSupportFeature(FEATURE_SOFTWARE_NETFLIX);

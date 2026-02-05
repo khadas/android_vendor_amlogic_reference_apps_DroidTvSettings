@@ -43,6 +43,7 @@ import android.os.SystemProperties;
 import java.util.*;
 
 import com.droidlogic.app.HdmiCecManager;
+import com.droidlogic.app.SystemControlManager;
 import com.droidlogic.app.DroidAudioEffect;
 import com.droidlogic.app.DroidAudioManager;
 import com.droidlogic.tv.settings.R;
@@ -73,7 +74,7 @@ public class HdmiCecFragment extends SettingsPreferenceFragment implements Prefe
     private static final String KEY_ARC_EARC_MODE_ARC           = "arc_earc_mode_arc";
 
     private static final boolean SUPPORT_EARC =
-            SystemProperties.getBoolean("ro.vendor.media.support_earc", false);
+            SystemControlManager.getInstance().getPropertyBoolean("ro.vendor.media.support_earc", false);
 
     private static final int TIPS_TYPE_CEC = 0;
     private static final int TIPS_TYPE_ARC = 1;

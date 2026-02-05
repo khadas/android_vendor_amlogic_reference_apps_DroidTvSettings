@@ -178,17 +178,21 @@ public class ScreenResolutionFragment extends SettingsPreferenceFragment impleme
             Log.d(TAG, "context is NULL");
             return;
         }
-
-        // output mode.
-        mDisplayCapabilityManager.refresh();
-        String currentMode = mDisplayCapabilityManager.getTitleByMode(mDisplayCapabilityManager.getCurrentMode());
-        mDisplayModePref.setSummary(currentMode);
+        if (SettingsConstant.supportedMultiTiming()) {
+            mDisplayModePref.setVisible(false);
+        } else {
+            mDisplayModePref.setVisible(true);
+            // output mode.
+            mDisplayCapabilityManager.refresh();
+            String currentMode = mDisplayCapabilityManager.getTitleByMode(mDisplayCapabilityManager.getCurrentMode());
+            mDisplayModePref.setSummary(currentMode);
+        }
 
         //socSupportDv: if the chip is G12A/G12B/SM1 and T962E/E2 etc, it will be true
         //platformSupportDv: if the chip support dv and the code contains dovi.ko, it will be true
         boolean isSocSupportDv = mDolbyVisionSettingManager.isSocSupportDolbyVision();
         boolean socSupportDv = isSocSupportDv &&
-                (!SettingsConstant.needDroidlogicTvFeature(getPreferenceManager().getContext()) || SystemProperties.getBoolean("vendor.tv.soc.as.mbox", false));
+                (!SettingsConstant.needDroidlogicTvFeature(getPreferenceManager().getContext()) || !SettingsConstant.hasMboxFeature(getPreferenceManager().getContext()));
         boolean platformSupportDv = mDolbyVisionSettingManager.isMboxSupportDolbyVision();
         boolean displayConfig = SettingsConstant.needDroidlogicBestDolbyVision(getPreferenceManager().getContext());
         boolean customConfig = mOutputModeManager.isSupportNetflix();

@@ -52,7 +52,7 @@ import android.hardware.hdmi.HdmiTvClient;
 import android.hardware.hdmi.HdmiTvClient.SelectCallback;
 import android.hardware.hdmi.HdmiSwitchClient;
 import android.hardware.hdmi.HdmiSwitchClient.OnSelectListener;
-import android.os.SystemProperties;
+import com.droidlogic.app.SystemControlManager;
 import android.sysprop.HdmiProperties;
 import com.droidlogic.tv.settings.SettingsConstant;
 import androidx.preference.Preference;
@@ -97,7 +97,7 @@ public class HdmiCecDeviceSelectFragment extends SettingsPreferenceFragment impl
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         boolean tvFlag = SettingsConstant.needDroidlogicTvFeature(getContext())
-                    && (SystemProperties.getBoolean("vendor.tv.soc.as.mbox", false) == false);
+                    && !SystemControlManager.getInstance().getPropertyBoolean("vendor.tv.soc.as.mbox", false);
         mHdmiControlManager = (HdmiControlManager) getActivity()
                                         .getSystemService(Context.HDMI_CONTROL_SERVICE);
         boolean soundbarFlag = mHdmiControlManager.getAudioSystemClient() != null;

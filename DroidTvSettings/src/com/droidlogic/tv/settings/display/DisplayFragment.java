@@ -83,8 +83,8 @@ public class DisplayFragment extends SettingsPreferenceFragment implements Prefe
 
         setPreferencesFromResource(R.xml.display, null);
         boolean tvFlag = SettingsConstant.needDroidlogicTvFeature(getContext())
-        && (SystemProperties.getBoolean("vendor.tv.soc.as.mbox", false) == false)
-        &&(SystemProperties.getBoolean("ro.vendor.platform.has.bdsuimode", false) == false);
+        && !mSystemControlManager.getPropertyBoolean("vendor.tv.soc.as.mbox", false)
+        && !mSystemControlManager.getPropertyBoolean("ro.vendor.platform.has.bdsuimode", false);
         final Preference outputmodePref = findPreference(KEY_OUTPUTMODE);
         if (SettingsConstant.needGTVFeature(getContext())) {
             outputmodePref.setEnabled(false);
@@ -107,16 +107,16 @@ public class DisplayFragment extends SettingsPreferenceFragment implements Prefe
         hdrPref.setVisible(false);
 
         final Preference dvPref =(Preference) findPreference(KEY_DOLBY_VISION);
-        dvPref.setEnabled((SystemProperties.getBoolean("vendor.system.support.dolbyvision", false) == true)
+        dvPref.setEnabled(mSystemControlManager.getPropertyBoolean("vendor.system.support.dolbyvision", false)
             && tvFlag);
 
         mAllmPref = (ListPreference) findPreference(KEY_ALLM_MODE);
         mAllmPref.setOnPreferenceChangeListener(this);
-        mAllmPref.setEnabled(SystemProperties.getBoolean("ro.vendor.debug.allm", false));
+        mAllmPref.setEnabled(mSystemControlManager.getPropertyBoolean("ro.vendor.debug.allm", false));
 
         mAllmPref = (ListPreference) findPreference(KEY_GAME_CONTENT_TYPE);
         mAllmPref.setOnPreferenceChangeListener(this);
-        mAllmPref.setEnabled(SystemProperties.getBoolean("ro.vendor.debug.allm", false));
+        mAllmPref.setEnabled(mSystemControlManager.getPropertyBoolean("ro.vendor.debug.allm", false));
         mQmsDisablePref = findPreference(DEVICE_DISPLAY_QMS_STATE);
         mQmsDisablePref.setOnPreferenceChangeListener(this);
         mQmsDisablePref.setChecked(mDisplayCapabilityManager.getQmsState());
