@@ -100,38 +100,6 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
     private static final int UI_LOAD_TIMEOUT = 50;//100ms
     private static final int LOAD_UI = 0;
     private static final int AUDIO_ONLY_INT = 0;
-    private static final int MSG_UNMUTE_AUDIO = 1001;
-    private static final int MSG_SET_EFFECT_MODE = 1002;
-    private boolean mIsMutedByUs = false;
-    private int mEffectModeSelection = 0;
-
-    private final Runnable mUnmuteRunnable = new Runnable() {
-        @Override
-        public void run() {
-            unMuteAudio();
-        }
-    };
-
-    private void muteAudio() {
-        Log.d(TAG, "muteAudio");
-        AudioManager mAudioManager = (AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
-        if (mAudioManager != null) {
-            boolean isCurMuted = mAudioManager.isStreamMute(AudioManager.STREAM_MUSIC);
-            if (!isCurMuted) {
-                mAudioManager.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_MUTE, 0);
-                mIsMutedByUs = true;
-            }
-        }
-    }
-
-    private void unMuteAudio() {
-        Log.d(TAG, "unmuteAudio");
-        AudioManager mAudioManager = (AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
-        if (mAudioManager != null && mIsMutedByUs) {
-            mAudioManager.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_UNMUTE, 0);
-            mIsMutedByUs = false;
-        }
-    }
 
     Handler myHandler = new Handler() {
         public void handleMessage(Message msg) {
@@ -143,15 +111,6 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
                     } else {
                         myHandler.removeCallbacksAndMessages(null);
                     }
-                    break;
-                case MSG_SET_EFFECT_MODE:
-                    int selection = msg.arg1;
-                    mDroidAudioEffect.setDualEffectMode(selection);
-                    refreshDualEffectPref();
-                    myHandler.sendEmptyMessageDelayed(MSG_UNMUTE_AUDIO, 100);
-                    break;
-                case MSG_UNMUTE_AUDIO:
-                    unMuteAudio();
                     break;
                 default:
                     break;
@@ -209,21 +168,23 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
         if (TextUtils.equals(preference.getKey(), KEY_DUAL_EFFECT_PROCESSING)) {
             boolean isDualEffectChecked =  mDualEffectProcessing.isChecked();
             boolean isBasicEffectChecked = mBasicProcessingPref.isChecked();
-            checkDualEffectProcessing(isDualEffectChecked);
-            refreshDualEffectPref();
             if (isDualEffectChecked && isBasicEffectChecked) { //Turn off BASIC
+                // mAudioManager.setParameters("hal_param_device_mute_duration=device 2 duration 200");
                 mDroidAudioEffect.setBasicEffectEnabled(false);
                 refreshBasicEffectPref();
             }
+            checkDualEffectProcessing(isDualEffectChecked);
+            refreshDualEffectPref();
         } else if (TextUtils.equals(key, KEY_BASIC_EFFECT_PROCESSING)) {
             boolean isDualEffectChecked =  mDualEffectProcessing.isChecked();
             boolean isBasicEffectChecked = mBasicProcessingPref.isChecked();
-            mDroidAudioEffect.setBasicEffectEnabled(isBasicEffectChecked);
-            refreshBasicEffectPref();
             if (isDualEffectChecked && isBasicEffectChecked) { //Turn off Dual Effect
+                // mAudioManager.setParameters("hal_param_device_mute_duration=device 2 duration 200");
                 checkDualEffectProcessing(false);
                 refreshDualEffectPref();
             }
+            mDroidAudioEffect.setBasicEffectEnabled(isBasicEffectChecked);
+            refreshBasicEffectPref();
         } else if (TextUtils.equals(preference.getKey(), TV_VIRTUAL_SURROUND_SETTINGS)) {
             final SwitchPreference virtualSurroundPref = (SwitchPreference) findPreference(TV_VIRTUAL_SURROUND_SETTINGS);
             mDroidAudioEffect.setVirtualSurroundEnabled(virtualSurroundPref.isChecked());
@@ -236,16 +197,11 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
         logDebug(TAG, false, "[onPreferenceChange] preference.getKey() = " + preference.getKey()
                 + ", newValue = " + newValue);
         final int selection = Integer.parseInt((String)newValue);
-        if (selection == mEffectModeSelection) return true;
         if (TextUtils.equals(preference.getKey(), KEY_DUAL_EFFECT)) {
-            myHandler.removeMessages(MSG_SET_EFFECT_MODE);
-            myHandler.removeMessages(MSG_UNMUTE_AUDIO);
-            muteAudio();
-            Message msg = myHandler.obtainMessage(MSG_SET_EFFECT_MODE);
-            msg.arg1 = selection;
-            myHandler.sendMessageDelayed(msg, 50);
+            // mAudioManager.setParameters("hal_param_device_mute_duration=device 2 duration 200");
+            mDroidAudioEffect.setDualEffectMode(selection);
+            refreshDualEffectPref();
         }
-        mEffectModeSelection = selection;
         return true;
     }
 
@@ -368,7 +324,6 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
             newMode = DroidAudioEffect.DUAL_EFFECT_MODE_OFF;
         }
         mDroidAudioEffect.setDualEffectMode(newMode);
-        mEffectModeSelection = newMode;
         logDebug(TAG, true,"checkDualEffectProcessing() newMode: " + newMode + " oldMode:" + curMode);
     }
 
@@ -383,8 +338,6 @@ public class SoundProcessingFragment extends SettingsPreferenceFragment implemen
         //check dual effect change and refresh the setting when UI fresh
 
         int mode = mDroidAudioEffect.getDualEffectMode();
-        mEffectModeSelection = mode;
-
         if (!isVXOn && !isDapOn) {
             entryList.remove(entry[DroidAudioEffect.DUAL_EFFECT_MODE_AUTO]);
             entryList.remove(entry[DroidAudioEffect.DUAL_EFFECT_MODE_DTS]);
