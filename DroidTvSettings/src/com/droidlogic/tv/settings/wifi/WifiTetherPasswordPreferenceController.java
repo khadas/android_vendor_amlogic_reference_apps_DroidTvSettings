@@ -21,7 +21,6 @@ import android.net.wifi.SoftApConfiguration;
 import androidx.preference.EditTextPreference;
 import androidx.preference.Preference;
 import android.text.TextUtils;
-import android.widget.Toast;
 import android.util.Log;
 
 import com.droidlogic.tv.settings.R;
@@ -36,14 +35,10 @@ public class WifiTetherPasswordPreferenceController extends WifiTetherBasePrefer
     private String mPassword;
     private int mSecurityType;
     EditTextPreference preference = null;
-    private Context mContext;
-    private static final int PASSWORD_MIN_LENGTH = 8;
-    private static final int PASSWORD_MAX_LENGTH = 63;
 
     public WifiTetherPasswordPreferenceController(Context context,
             OnTetherConfigUpdateListener listener) {
         super(context, listener);
-        mContext = context;
     }
 
     @Override
@@ -53,21 +48,13 @@ public class WifiTetherPasswordPreferenceController extends WifiTetherBasePrefer
 
     @Override
     public void updateDisplay() {
-        if (null != preference) {
-            String password = preference.getText();
-            if (password != null && !(password.length() >= PASSWORD_MIN_LENGTH && password.length() <= PASSWORD_MAX_LENGTH)) {
-                Toast.makeText(mContext, R.string.wifi_hotspot_password_toast_text, Toast.LENGTH_SHORT).show();
-            } else {
-                if (password != null && !password.equals(mPassword)) {
-                    mPassword = password;
-                    mListener.onTetherConfigUpdated();
-                }
-            }
-        }
         final SoftApConfiguration config = mWifiManager.getSoftApConfiguration();
         if (!isTextValid(mPassword)) {
-            if (config == null || (config.getSecurityType() == SoftApConfiguration.SECURITY_TYPE_WPA2_PSK && TextUtils.isEmpty(config.getPassphrase()))
-            || (config.getSecurityType() == SoftApConfiguration.SECURITY_TYPE_WPA3_SAE && TextUtils.isEmpty(config.getPassphrase()))) {
+            if (config == null
+                    || (config.getSecurityType() == SoftApConfiguration.SECURITY_TYPE_WPA2_PSK
+                            && TextUtils.isEmpty(config.getPassphrase()))
+                    || (config.getSecurityType() == SoftApConfiguration.SECURITY_TYPE_WPA3_SAE
+                            && TextUtils.isEmpty(config.getPassphrase()))) {
                 mPassword = generateRandomPassword();
             } else {
                 mPassword = config.getPassphrase();
@@ -92,20 +79,25 @@ public class WifiTetherPasswordPreferenceController extends WifiTetherBasePrefer
     }
 
     /**
-     * This method returns the current password if it is valid for the indicated security type. If
-     * the password currently set is invalid it will forcefully set a random password that is valid.
+     * This method returns the current password if it is valid for the indicated
+     * security type. If
+     * the password currently set is invalid it will forcefully set a random
+     * password that is valid.
      *
      * @param securityType The security type for the password.
-     * @return The current password if it is valid for the indicated security type. A new randomly
-     * generated password if it is not.
+     * @return The current password if it is valid for the indicated security type.
+     *         A new randomly
+     *         generated password if it is not.
      */
     public String getPasswordValidated(int securityType) {
-        // don't actually overwrite unless we get a new config in case it was accidentally toggled.
+        // don't actually overwrite unless we get a new config in case it was
+        // accidentally toggled.
         if (securityType == SoftApConfiguration.SECURITY_TYPE_OPEN) {
             return "";
-        } else if (!isTextValid(mPassword)) {
+        }
+        // Guard against null/empty password when switching from OPEN to WPA2/WPA3
+        if (TextUtils.isEmpty(mPassword)) {
             mPassword = generateRandomPassword();
-            updatePasswordDisplay((EditTextPreference) mPreference);
         }
         return mPassword;
     }
@@ -121,9 +113,14 @@ public class WifiTetherPasswordPreferenceController extends WifiTetherBasePrefer
         return WifiUtils.isHotspotPasswordValid(value);
     }
 
+    @Override
+    public int getErrorResId() {
+        return R.string.wifi_hotspot_password_toast_text;
+    }
+
     private static String generateRandomPassword() {
         String randomUUID = UUID.randomUUID().toString();
-        //first 12 chars from xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx
+        // first 12 chars from xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx
         return randomUUID.substring(0, 8) + randomUUID.substring(9, 13);
     }
 

@@ -35,6 +35,10 @@ public class ValidatedEditTextPreference extends CustomEditTextPreference {
 
     public interface Validator {
         boolean isTextValid(String value);
+
+        default int getErrorResId() {
+            return 0;
+        }
     }
 
     private Validator mValidator;
@@ -45,13 +49,25 @@ public class ValidatedEditTextPreference extends CustomEditTextPreference {
         super(ctx, attrs);
     }
 
-    public void setValidator(Validator v) { mValidator = v; }
-    public Validator getValidator() { return mValidator; }
+    public void setValidator(Validator v) {
+        mValidator = v;
+    }
 
-    public void setIsPassword(boolean b) { mIsPassword = b; }
-    public boolean isPassword() { return mIsPassword; }
+    public Validator getValidator() {
+        return mValidator;
+    }
 
-    public void setIsSummaryPassword(boolean b) { mIsSummaryPassword = b; }
+    public void setIsPassword(boolean b) {
+        mIsPassword = b;
+    }
+
+    public boolean isPassword() {
+        return mIsPassword;
+    }
+
+    public void setIsSummaryPassword(boolean b) {
+        mIsSummaryPassword = b;
+    }
 
     @Override
     public void onBindViewHolder(PreferenceViewHolder holder) {

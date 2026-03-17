@@ -36,8 +36,8 @@ public class WifiTetherSecurityPreferenceController extends WifiTetherBasePrefer
             mSecurityValue = SoftApConfiguration.SECURITY_TYPE_WPA2_PSK;
         } else if (config != null && config.getSecurityType() == SoftApConfiguration.SECURITY_TYPE_WPA3_SAE) {
             mSecurityValue = SoftApConfiguration.SECURITY_TYPE_WPA3_SAE;
-        } else {
-            mSecurityValue = SoftApConfiguration.SECURITY_TYPE_WPA2_PSK;
+        }  else if (config != null && config.getSecurityType() == SoftApConfiguration.SECURITY_TYPE_WPA3_SAE_TRANSITION) {
+            mSecurityValue = SoftApConfiguration.SECURITY_TYPE_WPA3_SAE;
         }
 
         final ListPreference preference = (ListPreference) mPreference;

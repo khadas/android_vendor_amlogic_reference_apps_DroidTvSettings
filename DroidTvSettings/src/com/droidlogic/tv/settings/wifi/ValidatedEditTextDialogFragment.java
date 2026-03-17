@@ -26,6 +26,8 @@ import android.text.InputType;
 import android.text.TextWatcher;
 import android.util.Log;
 import android.view.View;
+import android.view.WindowManager;
+import android.widget.Toast;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 
@@ -65,11 +67,14 @@ public class ValidatedEditTextDialogFragment extends DialogFragment {
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 Log.d(TAG, "IME_ACTION_DONE triggered");
                 String value = edit.getText().toString();
-
-                if (pref.callChangeListener(value)) {
-                    pref.setText(value);
+                // Only commit and dismiss when input is valid; do nothing if invalid (keep
+                // dialog open)
+                if (pref.getValidator() == null || pref.getValidator().isTextValid(value)) {
+                    if (pref.callChangeListener(value)) {
+                        pref.setText(value);
+                    }
+                    dismiss();
                 }
-                dismiss();
                 return true;
             }
             Log.d(TAG, "IME_ACTION_DONE not focus");
@@ -83,13 +88,26 @@ public class ValidatedEditTextDialogFragment extends DialogFragment {
 
         if (pref.getValidator() != null) {
             edit.addTextChangedListener(new TextWatcher() {
-                @Override public void beforeTextChanged(CharSequence s,int a,int b,int c){}
-                @Override public void onTextChanged(CharSequence s,int a,int b,int c){}
-                @Override public void afterTextChanged(Editable s) {
+                @Override
+                public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence s, int a, int b, int c) {
+                }
+
+                @Override
+                public void afterTextChanged(Editable s) {
                     AlertDialog dlg = (AlertDialog) getDialog();
                     if (dlg != null) {
                         boolean valid = pref.getValidator().isTextValid(s.toString());
                         dlg.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(valid);
+                        if (!valid) {
+                            int errorResId = pref.getValidator().getErrorResId();
+                            if (errorResId != 0) {
+                                Toast.makeText(requireContext(), errorResId, Toast.LENGTH_SHORT).show();
+                            }
+                        }
                     }
                 }
             });
@@ -115,8 +133,7 @@ public class ValidatedEditTextDialogFragment extends DialogFragment {
 
         // Hide keyboard initially:
         dlg.getWindow().setSoftInputMode(
-                android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN
-        );
+                WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
 
         return dlg;
     }

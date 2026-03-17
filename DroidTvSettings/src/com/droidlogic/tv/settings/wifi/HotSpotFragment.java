@@ -15,6 +15,7 @@
  */
 
 package com.droidlogic.tv.settings.wifi;
+
 import static android.net.TetheringManager.ACTION_TETHER_STATE_CHANGED;
 import static android.net.wifi.WifiManager.WIFI_AP_STATE_CHANGED_ACTION;
 
@@ -41,9 +42,10 @@ import com.android.internal.logging.nano.MetricsProto;
 import com.droidlogic.tv.settings.R;
 import java.util.ArrayList;
 import java.util.List;
+
 public class HotSpotFragment extends HotSpotBaseFragment implements
-                WifiTetherBasePreferenceController.OnTetherConfigUpdateListener,
-                WifiTetherEnablePreferenceController.CheckboxCallback{
+        WifiTetherBasePreferenceController.OnTetherConfigUpdateListener,
+        WifiTetherEnablePreferenceController.CheckboxCallback {
     private static final String TAG = "HotSpotFragment";
     private static final IntentFilter TETHER_STATE_CHANGE_FILTER;
     static {
@@ -66,6 +68,7 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
     private WifiManager mWifiManager;
     TetherChangeReceiver mTetherChangeReceiver;
     private Context mContext;
+
     public static HotSpotFragment newInstance() {
         return new HotSpotFragment();
     }
@@ -74,8 +77,7 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
     public void onDisplayPreferenceDialog(Preference preference) {
         if (preference instanceof ValidatedEditTextPreference) {
             Log.d(TAG, "Displaying ValidatedEditTextDialog for key: " + preference.getKey());
-            ValidatedEditTextDialogFragment d =
-                    ValidatedEditTextDialogFragment.newInstance(preference.getKey());
+            ValidatedEditTextDialogFragment d = ValidatedEditTextDialogFragment.newInstance(preference.getKey());
             d.setPreference((ValidatedEditTextPreference) preference);
             d.show(getParentFragmentManager(), "ValidatedEditTextDialog");
         } else {
@@ -85,23 +87,26 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
 
     @Override
     public void onAttach(Context context) {
-        Log.d(TAG,"onAttach");
+        Log.d(TAG, "onAttach");
         super.onAttach(context);
         mContext = context;
         mWifiManager = (WifiManager) context.getSystemService(Context.WIFI_SERVICE);
         mTetherChangeReceiver = new TetherChangeReceiver();
     }
+
     @Override
     public void onDetach() {
         super.onDetach();
 
     }
-    protected int getPreferenceScreenResId(){
+
+    protected int getPreferenceScreenResId() {
         return R.xml.hotspot;
     }
+
     @Override
     protected List<AbstractPreferenceController> createPreferenceControllers(Context context) {
-        Log.d(TAG,"createPreferenceControllers");
+        Log.d(TAG, "createPreferenceControllers");
         final List<AbstractPreferenceController> controllers = new ArrayList<>();
         mSSIDPreferenceController = new WifiTetherSSIDPreferenceController(context, this);
         mSecurityPreferenceController = new WifiTetherSecurityPreferenceController(context, this);
@@ -117,7 +122,7 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
     }
 
     private void updateDisplayWithNewConfig() {
-        Log.d(TAG,"updateDisplayWithNewConfig");
+        Log.d(TAG, "updateDisplayWithNewConfig");
         use(WifiTetherSSIDPreferenceController.class)
                 .updateDisplay();
         use(WifiTetherSecurityPreferenceController.class)
@@ -128,9 +133,10 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
                 .updateDisplay();
 
     }
+
     @Override
     public void onPrefCheckedChange(boolean enable) {
-        Log.d(TAG,"onPrefCheckedChange");
+        Log.d(TAG, "onPrefCheckedChange");
         updateEnabledConfig(enable);
     }
 
@@ -147,9 +153,10 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
                 .updateDisplay();
         use(WifiTetherAutoOffPreferenceController.class).setEnabled(enable);
     }
+
     @Override
     public void onTetherConfigUpdated() {
-        Log.d(TAG,"onTetherConfigUpdated");
+        Log.d(TAG, "onTetherConfigUpdated");
         final SoftApConfiguration config = buildNewConfig();
         mPasswordPreferenceController.updateVisibility(config.getSecurityType());
 
@@ -176,11 +183,12 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
     @Override
     public void onActivityCreated(Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
-        Log.d(TAG,"onActivityCreated");
+        Log.d(TAG, "onActivityCreated");
     }
+
     @Override
     public void onStart() {
-        Log.d(TAG,"onStart");
+        Log.d(TAG, "onStart");
         super.onStart();
         final Context context = getContext();
         if (context != null) {
@@ -188,14 +196,18 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
         }
         mSwitchBarController.onStart();
     }
+
     @Override
     public void onResume() {
         super.onResume();
         updatePreferenceStates();
+        final SoftApConfiguration config = buildNewConfig();
+        mPasswordPreferenceController.updateVisibility(config.getSecurityType());
     }
+
     @Override
     public void onStop() {
-        Log.d(TAG,"onStop");
+        Log.d(TAG, "onStop");
         super.onStop();
         final Context context = getContext();
         if (context != null) {
@@ -206,16 +218,16 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
-        Log.d(TAG,"onCreatePreferences");
-        super.onCreatePreferences(savedInstanceState,rootKey);
-        mSwitchBarController = new WifiTetherEnablePreferenceController(mContext,KEY_WIFI_ENABLE_HOTSPOT,this);
+        Log.d(TAG, "onCreatePreferences");
+        super.onCreatePreferences(savedInstanceState, rootKey);
+        mSwitchBarController = new WifiTetherEnablePreferenceController(mContext, KEY_WIFI_ENABLE_HOTSPOT, this);
         mSwitchBarController.displayPreference(getPreferenceScreen());
     }
 
     private SoftApConfiguration buildNewConfig() {
         final SoftApConfiguration.Builder configBuilder = new SoftApConfiguration.Builder();
         final int securityType = mSecurityPreferenceController.getSecurityType();
-        Log.i(TAG,"buildNewConfig: " + securityType);
+        Log.i(TAG, "buildNewConfig: " + securityType);
         configBuilder.setSsid(mSSIDPreferenceController.getSSID());
         if (securityType == SoftApConfiguration.SECURITY_TYPE_WPA2_PSK) {
             configBuilder.setPassphrase(
@@ -231,11 +243,11 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
         return configBuilder.build();
     }
 
-
     private void startTether() {
         mRestartWifiApAfterConfigChange = false;
         mSwitchBarController.startTether();
     }
+
     class TetherChangeReceiver extends BroadcastReceiver {
         @Override
         public void onReceive(Context content, Intent intent) {
@@ -249,7 +261,7 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
                 }
             } else if (action.equals(WIFI_AP_STATE_CHANGED_ACTION)) {
                 int state = intent.getIntExtra(WifiManager.EXTRA_WIFI_AP_STATE, 0);
-                Log.d(TAG,"state:"+state+"mRestartWifiApAfterConfigChange:"+mRestartWifiApAfterConfigChange);
+                Log.d(TAG, "state:" + state + "mRestartWifiApAfterConfigChange:" + mRestartWifiApAfterConfigChange);
                 if (state == WifiManager.WIFI_AP_STATE_DISABLED
                         && mRestartWifiApAfterConfigChange) {
                     startTether();
