@@ -143,6 +143,8 @@ public class HdmiOptionsSliceProvider extends MediaSliceProvider {
                 new RowBuilder()
                         .setKey("hdmi_tx_encp_bist_key")
                         .setTitle(getContext().getString(R.string.hdmi_tx_encp_bist))
+                        .setInfoSummary(getContext().getString(
+                                R.string.hdmi_tx_encp_bist_info_summary))
                         .setPendingIntent(
                                 generatePendingIntent(
                                         getContext(),
@@ -155,6 +157,8 @@ public class HdmiOptionsSliceProvider extends MediaSliceProvider {
                 new RowBuilder()
                         .setKey("screen_cap_key")
                         .setTitle(getContext().getString(R.string.screen_cap))
+                        .setInfoSummary(getContext().getString(
+                                R.string.screen_cap_info_summary))
                         .setPendingIntent(
                                 generatePendingIntent(
                                         getContext(),
@@ -162,7 +166,38 @@ public class HdmiOptionsSliceProvider extends MediaSliceProvider {
                                         HdmiOptionsSliceBroadcastReceiver.class)
                         )
         );
+        updateHdmiDebugExtendPref(psb, "hdcp_off",
+                R.string.hdmi_rx_debug_value_hdcp_off, R.string.hdmi_rx_debug_value_hdcp_off_info_summary);
+        updateHdmiDebugExtendPref(psb, "hpd_lock",
+                R.string.hdmi_rx_debug_value_hpd_lock, R.string.hdmi_rx_debug_info_summary_null);
+        updateHdmiDebugExtendPref(psb, "hpd_unlock",
+                R.string.hdmi_rx_debug_value_hpd_unlock, R.string.hdmi_rx_debug_info_summary_null);
+        updateHdmiDebugExtendPref(psb, "audio_mute",
+                R.string.hdmi_rx_debug_value_audio_mute, R.string.hdmi_rx_debug_info_summary_null);
+        updateHdmiDebugExtendPref(psb, "audio_unmute",
+                R.string.hdmi_rx_debug_value_audio_unmute, R.string.hdmi_rx_debug_info_summary_null);
+        updateHdmiDebugExtendPref(psb, "scdc_enable",
+                R.string.hdmi_rx_debug_scdc_enable, R.string.hdmi_rx_debug_info_summary_null);
+        updateHdmiDebugExtendPref(psb, "scdc_disable",
+                R.string.hdmi_rx_debug_scdc_disable, R.string.hdmi_rx_debug_info_summary_null);
         return psb.build();
     }
 
+
+    private void updateHdmiDebugExtendPref(PreferenceSliceBuilder psb,
+                                           String prefKey, int prefTitle, int prefInfoSummary) {
+        psb.addPreference(
+                new RowBuilder()
+                        .setKey(prefKey)
+                        .setTitle(getContext().getString(prefTitle))
+                        .setInfoSummary(getContext().getString(prefInfoSummary))
+                        .setPendingIntent(
+                                generatePendingIntent(
+                                        getContext(),
+                                        prefKey,
+                                        HdmiOptionsSliceBroadcastReceiver.class)
+                        )
+        );
+
+    }
 }

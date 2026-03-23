@@ -20,6 +20,7 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+import android.text.TextUtils;
 import android.widget.Toast;
 
 import com.droidlogic.app.SystemControlManager;
@@ -28,9 +29,12 @@ import com.droidlogic.tv.settings.display.HdmiRxDiagnosisWindowHelper;
 import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.Function;
 
 import static com.droidlogic.tv.settings.util.DroidUtils.logDebug;
 
@@ -53,6 +57,13 @@ public class HdmiOptionsContentManager {
     private static final int HDMI_DIAGNOSIS_INFO_ENABLE = 1;
     private static final int HDMI_DIAGNOSIS_INFO_DISABLE = 0;
 
+    private final Map<String, Function<Boolean, String>> mNodeSuffixMap = new HashMap<>();
+
+    private static final String HDMI_TX_ENCP_BIST_CAP_PATH = "/sys/class/amhdmitx/amhdmitx0/debug";
+    public static final String HDMI_RX_DEBUG_VALUE_HPD_LOCK = "hpd_lock";
+    public static final String HDMI_RX_DEBUG_VALUE_AUD_MUTE = "aud_mute_";
+    public static final String HDMI_RX_DEBUG_VALUE_SCDC = "scdc_";
+
     private Handler mHandler;
     private static final int REFRESH_INTERVAL = 500;
     private static final int HDMITX_ENCP_BIST_RESET_INTERVAL = 5000;
@@ -71,6 +82,10 @@ public class HdmiOptionsContentManager {
 
         mHdmiRxDiagnosisWindowHelper = HdmiRxDiagnosisWindowHelper.getInstance();
         mHdmiRxDiagnosisWindowHelper.createWindow(context);
+
+        mNodeSuffixMap.put(HDMI_RX_DEBUG_VALUE_HPD_LOCK, e -> e ? "1" : "0");
+        mNodeSuffixMap.put(HDMI_RX_DEBUG_VALUE_AUD_MUTE, e -> e ? "enable" : "disable");
+        mNodeSuffixMap.put(HDMI_RX_DEBUG_VALUE_SCDC, e -> e ? "enable" : "disable");
     }
 
     public static HdmiOptionsContentManager getHdmiOptionsContentManager(final Context context) {
@@ -147,14 +162,13 @@ public class HdmiOptionsContentManager {
     }
 
     public void setHdmiTxEncpBist() {
-        final String HDMI_TX_ENCP_BIST_CAP_PATH = "/sys/class/amhdmitx/amhdmitx0/debug";
         final String CAP_VALUE_BIST_AUTO = "bistauto";
         final String CAP_VALUE_BIST_OFF = "bistoff ";
-        mSystemControlManager.writeSysFs(HDMI_TX_ENCP_BIST_CAP_PATH,CAP_VALUE_BIST_AUTO);
+        mSystemControlManager.writeSysFs(HDMI_TX_ENCP_BIST_CAP_PATH, CAP_VALUE_BIST_AUTO);
         mHandler.postDelayed(new Runnable() {
             @Override
             public void run() {
-                mSystemControlManager.writeSysFs(HDMI_TX_ENCP_BIST_CAP_PATH,CAP_VALUE_BIST_OFF);
+                mSystemControlManager.writeSysFs(HDMI_TX_ENCP_BIST_CAP_PATH, CAP_VALUE_BIST_OFF);
             }
         }, HDMITX_ENCP_BIST_RESET_INTERVAL);
 
@@ -195,4 +209,21 @@ public class HdmiOptionsContentManager {
             });
         }, SCREEN_CAP_DELAY_MS);
     }
+
+    public void setHdmiTxDebugCmd(String nodeValue, boolean enabled) {
+        Function<Boolean, String> func = mNodeSuffixMap.get(nodeValue);
+        String hdmiTxNodeValue = (func != null)
+                ? nodeValue + func.apply(enabled)
+                : nodeValue;
+
+        logDebug(TAG, true, "nodeValue: " + hdmiTxNodeValue);
+        mSystemControlManager.writeSysFs(HDMI_TX_ENCP_BIST_CAP_PATH, hdmiTxNodeValue);
+        showToast("echo " + hdmiTxNodeValue + " > " + HDMI_TX_ENCP_BIST_CAP_PATH);
+
+    }
+
+    private void showToast(String text) {
+        mHandler.post(() -> Toast.makeText(mContext, text, Toast.LENGTH_LONG).show());
+    }
+
 }

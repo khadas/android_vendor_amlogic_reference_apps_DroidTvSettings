@@ -46,6 +46,41 @@ public class HdmiOptionsSliceBroadcastReceiver extends BroadcastReceiver {
             case MediaSliceConstants.ACTION_SCREEN_CAP_WARNING:
                 getDisplayHdmiOptionsContentManager(context).setScreenCap();
                 break;
+            case "hdcp_off":
+                getDisplayHdmiOptionsContentManager(context).setHdmiTxDebugCmd(
+                        action,
+                        false);
+                break;
+            case "hpd_lock":
+                getDisplayHdmiOptionsContentManager(context).setHdmiTxDebugCmd(
+                        "hpd_lock",
+                        true);
+                break;
+            case "hpd_unlock":
+                getDisplayHdmiOptionsContentManager(context).setHdmiTxDebugCmd(
+                        "hpd_lock",
+                        false);
+                break;
+            case "audio_mute":
+                getDisplayHdmiOptionsContentManager(context).setHdmiTxDebugCmd(
+                        "aud_mute_",
+                        true);
+                break;
+            case "audio_unmute":
+                getDisplayHdmiOptionsContentManager(context).setHdmiTxDebugCmd(
+                        "aud_mute_",
+                        false);
+                break;
+            case "scdc_enable":
+                getDisplayHdmiOptionsContentManager(context).setHdmiTxDebugCmd(
+                        "scdc_",
+                        true);
+                break;
+            case "scdc_disable":
+                getDisplayHdmiOptionsContentManager(context).setHdmiTxDebugCmd(
+                        "scdc_",
+                        false);
+                break;
             default:
                 break;
         }

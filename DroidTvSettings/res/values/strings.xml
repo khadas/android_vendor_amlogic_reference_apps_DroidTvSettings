@@ -789,4 +789,16 @@
     <string name="native_menu_ch_minus">Channel -</string>
     <string name="native_menu_ch_plus">Channel +</string>
     <string name="native_menu_hint">Short press: Move, Long press: OK</string>
+    <!-- HDMI option debug -->
+    <string name="hdmi_tx_encp_bist_info_summary">Hdmi tx encp bist will automatically exit after 5 seconds.</string>
+    <string name="screen_cap_info_summary">Screenshot starts after a 15 seconds delay.</string>
+    <string name="hdmi_rx_debug_value_hdcp_off">HDCP OFF</string>
+    <string name="hdmi_rx_debug_value_hdcp_off_info_summary">The changes will take effect after unplugging and plugging in the HDMI cable.</string>
+    <string name="hdmi_rx_debug_value_hpd_lock">HPD LOCK</string>
+    <string name="hdmi_rx_debug_value_hpd_unlock">HPD UNLOCK</string>
+    <string name="hdmi_rx_debug_value_audio_mute">AUDIO MUTE</string>
+    <string name="hdmi_rx_debug_value_audio_unmute">AUDIO UNMUTE</string>
+    <string name="hdmi_rx_debug_scdc_enable">SCDC ENABLE</string>
+    <string name="hdmi_rx_debug_scdc_disable">SCDC DISABLE</string>
+    <string name="hdmi_rx_debug_info_summary_null"></string>
 </resources>
