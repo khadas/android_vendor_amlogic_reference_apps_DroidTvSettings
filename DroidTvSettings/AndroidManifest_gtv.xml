@@ -385,7 +385,7 @@
            android:name="com.droidlogic.tv.settings.ScreenStateService"
            android:exported="true"
            android:enabled="true"
-           android:foregroundServiceType="dataSync"/>
+           android:foregroundServiceType="specialUse"/>
 
         <receiver
            android:name="com.droidlogic.tv.settings.sliceprovider.broadcastreceiver.AutomaticPowerOffSliceBroadcastReceiver"

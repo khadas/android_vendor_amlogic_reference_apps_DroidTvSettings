@@ -80,11 +80,13 @@ public class ScreenStateService extends Service {
                 .setContentText("Fetching and writing keys")
                 .setSmallIcon(R.drawable.ic_settings_tv)
                 .build();
-
-        startForeground(1,
-                notification,
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
-
+        try {
+            startForeground(1,
+                    notification,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
+        } catch (Exception e) {
+            Log.e(TAG, "startForeground failed", e);
+        }
         Log.d(TAG, "onCreate, ScreenStateService start");
         handleScheduledStandbyCancelled();
         IntentFilter filter = new IntentFilter();
