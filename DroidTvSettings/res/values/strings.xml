@@ -801,4 +801,6 @@
     <string name="hdmi_rx_debug_scdc_enable">SCDC ENABLE</string>
     <string name="hdmi_rx_debug_scdc_disable">SCDC DISABLE</string>
     <string name="hdmi_rx_debug_info_summary_null"></string>
+    <string name="setting_advanced">Advanced setting</string>
+    <string name="setup_zram_disk_size">Virtual memory</string>
 </resources>

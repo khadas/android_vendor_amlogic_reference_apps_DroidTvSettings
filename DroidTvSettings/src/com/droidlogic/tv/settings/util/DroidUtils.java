@@ -33,6 +33,9 @@ public final class DroidUtils {
     public static final String KEY_HIDE_STARTUP = "hide_startup";
     public static final String VALUE_HIDE_STARTUP = "1";
     public static final String VALUE_SHOW_STARTUP = "0";
+
+    public static final String SHARED_PREFS_NAME_DROID_TV_SETTINGS = "droid_tv_setting_shared_prefs";
+
     /**
     * Non instantiable.
     */
