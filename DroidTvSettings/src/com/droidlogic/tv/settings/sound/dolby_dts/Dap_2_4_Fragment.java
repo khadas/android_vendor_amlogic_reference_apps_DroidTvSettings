@@ -383,14 +383,14 @@ public class Dap_2_4_Fragment extends SettingsPreferenceFragment implements Pref
     }
 
     private void updateSoundModeOnUser() {
-        mSoundMode = mDroidAudioEffect.getDapParam(DroidAudioEffect.DAP_CMD_2_4_PROFILE);
-        if (mSoundMode != DroidAudioEffect.DAP_2_4_PROFILE_USER_SELECTABLE) {
-            mDroidAudioEffect.setSoundMode(DroidAudioEffect.COMMON_SOUND_MODE_CUSTOM);
-            mIsNeedResetUserSettings = true;
-            Log.d(TAG, "Change sound mode to CUSTOM! because user adjust Customized UI");
-        } else {
-             mIsNeedResetUserSettings = false;
-        }
+        // mSoundMode = mDroidAudioEffect.getDapParam(DroidAudioEffect.DAP_CMD_2_4_PROFILE);
+        // if (mSoundMode != DroidAudioEffect.DAP_2_4_PROFILE_USER_SELECTABLE) {
+        //     mDroidAudioEffect.setSoundMode(DroidAudioEffect.COMMON_SOUND_MODE_CUSTOM);
+        //     mIsNeedResetUserSettings = true;
+        //     Log.d(TAG, "Change sound mode to CUSTOM! because user adjust Customized UI");
+        // } else {
+        //      mIsNeedResetUserSettings = false;
+        // }
     }
 
     private void refresh_params_on_mode_change()

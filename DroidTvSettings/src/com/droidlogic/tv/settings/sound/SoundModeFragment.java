@@ -121,10 +121,10 @@ public class SoundModeFragment extends SettingsPreferenceFragment implements Pre
             boolean isDualEffectOff = (mode == DroidAudioEffect.DUAL_EFFECT_MODE_OFF ? true : false);
             final ListPreference soundModePref = (ListPreference) findPreference(TV_SOUND_MODE_STYLE);
             int soundMode = mDroidAudioEffect.getSoundMode();
-            if (isBasicProcessingOff && isDualEffectOff && (soundMode != DroidAudioEffect.COMMON_SOUND_MODE_STANDARD)) {
-                mDroidAudioEffect.setSoundMode(DroidAudioEffect.COMMON_SOUND_MODE_STANDARD);
-                soundMode = DroidAudioEffect.COMMON_SOUND_MODE_STANDARD;
-            }
+            // if (isBasicProcessingOff && isDualEffectOff && (soundMode != DroidAudioEffect.COMMON_SOUND_MODE_STANDARD)) {
+            //     mDroidAudioEffect.setSoundMode(DroidAudioEffect.COMMON_SOUND_MODE_STANDARD);
+            //     soundMode = DroidAudioEffect.COMMON_SOUND_MODE_STANDARD;
+            // }
             soundModePref.setValue(soundMode + "");
 
             final Preference soundProcessingPref = (Preference)findPreference(TV_SOUND_MODE_PROCESSING);
