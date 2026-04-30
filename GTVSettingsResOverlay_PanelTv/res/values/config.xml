@@ -23,6 +23,4 @@
     <!-- Whether to check scroll state when creating preview panel fragment -->
     <bool name="config_check_scroll_state" translatable="false">true</bool>
 
-    <!-- Determines whether the device should optimise wifi scanning -->
-    <bool name="wifi_scan_optimisation_enabled" translatable="false">true</bool>
 </resources>

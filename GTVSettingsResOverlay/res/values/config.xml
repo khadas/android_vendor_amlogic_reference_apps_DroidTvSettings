@@ -27,9 +27,6 @@
     <!-- Delay before creating preview panel fragment -->
     <integer name="config_preview_panel_create_delay" translatable="false">100</integer>
 
-    <!-- Determines whether the device should optimise wifi scanning -->
-    <bool name="wifi_scan_optimisation_enabled" translatable="false">true</bool>
-
     <!-- The list of supported HDR formats. This list is overlaid by OEMs to specify
      the HDR formats supported by their device. -->
     <integer-array name="config_deviceSupportedHdrFormats">
