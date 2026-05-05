@@ -17,8 +17,6 @@
 package com.droidlogic.tv.settings.display.outputmode.displaymode;
 
 import android.os.Bundle;
-import android.text.TextUtils;
-import android.util.Log;
 import androidx.preference.Preference;
 import com.droidlogic.tv.settings.R;
 import com.droidlogic.tv.settings.SettingsPreferenceFragment;
@@ -27,22 +25,22 @@ import com.droidlogic.app.SystemControlManager;
 
 import static com.droidlogic.tv.settings.util.DroidUtils.logDebug;
 
-public class DisplayModeResolutionFragment extends SettingsPreferenceFragment implements
+public class DisplayModeFragment extends SettingsPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
-    private static final String TAG = "DisplayModeResolutionFragment";
+    private static final String TAG = "DisplayModeFragment";
     private static final String DISPLAY_MODE_0 = "display_mode_0";
     private static final String DISPLAY_MODE_1 = "display_mode_1";
 
     private Preference DISPLAY_MODE_0_Pref;
     private Preference DISPLAY_MODE_1_Pref;
 
-    public static DisplayModeResolutionFragment newInstance() {
-        return new DisplayModeResolutionFragment();
+    public static DisplayModeFragment newInstance() {
+        return new DisplayModeFragment();
     }
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
-        setPreferencesFromResource(R.xml.display_mode_resolution, null);
+        setPreferencesFromResource(R.xml.display_mode, null);
         DISPLAY_MODE_0_Pref = (Preference) findPreference(DISPLAY_MODE_0);
         DISPLAY_MODE_1_Pref = (Preference) findPreference(DISPLAY_MODE_1);
         updatePreference();

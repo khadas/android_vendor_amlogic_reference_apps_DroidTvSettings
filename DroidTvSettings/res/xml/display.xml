@@ -24,7 +24,7 @@
         <Preference android:key="display_mode"
             android:persistent="true"
             android:title="@string/device_displaymode"
-            android:fragment="com.droidlogic.tv.settings.display.outputmode.displaymode.DisplayModeResolutionFragment" />
+            android:fragment="com.droidlogic.tv.settings.display.outputmode.displaymode.DisplayModeFragment" />
         <Preference
             android:key="position"
             android:title="@string/device_position"

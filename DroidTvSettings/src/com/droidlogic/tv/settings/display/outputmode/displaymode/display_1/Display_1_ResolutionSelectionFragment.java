@@ -14,57 +14,43 @@
  * limitations under the License
  */
 
-package com.droidlogic.tv.settings.display.outputmode.displaymode;
+package com.droidlogic.tv.settings.display.outputmode.displaymode.display_1;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.content.SharedPreferences;
+import android.content.*;
 import android.os.Bundle;
 import android.os.Handler;
-import android.os.Message;
-import android.preference.PreferenceManager;
-import android.provider.Settings;
+import android.os.Looper;
 import android.util.Log;
 
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
+import androidx.annotation.Keep;
+
+import com.droidlogic.tv.settings.R;
+import com.droidlogic.tv.settings.RadioPreference;
+import com.droidlogic.tv.settings.SettingsPreferenceFragment;
+import com.droidlogic.tv.settings.dialog.ProgressingDialogUtil;
+import com.droidlogic.tv.settings.dialog.old.Action;
+import com.droidlogic.tv.settings.sliceprovider.manager.DisplayCapabilityManager;
+import com.droidlogic.tv.settings.sliceprovider.ueventobserver.SetModeUEventObserver;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import android.view.WindowManager;
-import androidx.appcompat.app.AlertDialog;
-import android.os.Bundle;
-import android.os.Looper;
-import java.util.concurrent.TimeUnit;
-import android.content.DialogInterface;
-import android.os.CountDownTimer;
-import android.widget.Button;
+@Keep
+public class Display_1_ResolutionSelectionFragment extends SettingsPreferenceFragment {
+    private static final String TAG = "Display_1_ResolutionSelectionFragment";
 
-import static com.android.tv.twopanelsettings.slices.SlicesConstants.EXTRA_PREFERENCE_KEY;
-import com.droidlogic.tv.settings.PreferenceControllerFragment;
-import com.droidlogic.tv.settings.sliceprovider.dialog.AdjustResolutionDialogActivity;
-import com.droidlogic.tv.settings.SettingsPreferenceFragment;
-import com.droidlogic.tv.settings.R;
-import com.droidlogic.tv.settings.dialog.old.Action;
-import com.droidlogic.tv.settings.RadioPreference;
-import com.droidlogic.app.OutputModeManager;
-import com.droidlogic.tv.settings.sliceprovider.manager.DisplayCapabilityManager;
-import com.droidlogic.tv.settings.sliceprovider.ueventobserver.SetModeUEventObserver;
-
-public class Display_1_OutputModeFragment extends SettingsPreferenceFragment {
-    private static final String TAG = "Display_1_OutputModeFragment";
     private DisplayCapabilityManager mDisplayCapabilityManager;
     private SetModeUEventObserver mSetModeUEventObserver;
+    private ProgressingDialogUtil mProgressingDialogUtil;
     private static String curMode;
+
     RadioPreference prePreference;
     RadioPreference curPreference;
+
     private IntentFilter mIntentFilter;
-    private static final int DEFAULT_COUNTDOWN_MILLISECONDS = 15000;
-    private boolean mWasDolbyVisionChanged;
+    private Context themedContext;
     private Handler mHandler = new Handler(Looper.getMainLooper());
     private Runnable mRestoreCallback = () -> {
     };
@@ -76,15 +62,18 @@ public class Display_1_OutputModeFragment extends SettingsPreferenceFragment {
         }
     };
 
-    public static Display_1_OutputModeFragment newInstance() {
-        return new Display_1_OutputModeFragment();
+    public static Display_1_ResolutionSelectionFragment newInstance() {
+        return new Display_1_ResolutionSelectionFragment();
     }
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
-        mDisplayCapabilityManager = DisplayCapabilityManager.getDisplayCapabilityManagerForMultiTiming(getActivity());
+        mDisplayCapabilityManager =
+                DisplayCapabilityManager.getDisplayCapabilityManagerForMultiTiming(getActivity());
+        mProgressingDialogUtil = new ProgressingDialogUtil();
         mIntentFilter = new IntentFilter("android.intent.action.HDMI_PLUGGED");
         updatePreferenceFragment();
+        themedContext = getPreferenceManager().getContext();
         getActivity().registerReceiver(mIntentReceiver, mIntentFilter);
     }
 
@@ -137,7 +126,7 @@ public class Display_1_OutputModeFragment extends SettingsPreferenceFragment {
                 String sysCurrentMode = mDisplayCapabilityManager.getCurrentModeById(1);
                 String UserPreferredDisplayMode = radioPreference.getKey();
                 curMode = UserPreferredDisplayMode; //update currentmode
-                String UserPreferredDisplayModeTitle = (String)radioPreference.getTitle();
+                String UserPreferredDisplayModeTitle = (String) radioPreference.getTitle();
                 curPreference = radioPreference;
 
                 Log.d(TAG, "currentMode:" + sysCurrentMode + "; NewMode:"
@@ -148,7 +137,20 @@ public class Display_1_OutputModeFragment extends SettingsPreferenceFragment {
                         () -> {
                             mDisplayCapabilityManager.setResolutionById(sysCurrentMode, 1);
                         };
-                new Handler().postDelayed(() -> showWarningDialogOnResolutionChange(UserPreferredDisplayMode), 1000);
+
+                radioPreference.setChecked(true);
+                String newHdrPolicyTitle = radioPreference.getTitle().toString();
+                mProgressingDialogUtil.showWarningDialogOnResolutionChange(themedContext, newHdrPolicyTitle,
+                        new ProgressingDialogUtil.DialogCallBackInterface() {
+                            @Override
+                            public void positiveCallBack() {
+                            }
+
+                            @Override
+                            public void negativeCallBack() {
+                                mRestoreCallback.run();
+                            }
+                        });
             } else {
                 radioPreference.setChecked(true);
             }
@@ -156,74 +158,11 @@ public class Display_1_OutputModeFragment extends SettingsPreferenceFragment {
         return super.onPreferenceTreeClick(preference);
     }
 
-    @Override
-    public int getMetricsCategory() {
-        return 0;
-    }
-
-    private void showWarningDialogOnResolutionChange(String UserPreferredDisplayMode) {
-        final CountDownTimer[] timerTask = {null};
-        AlertDialog.Builder builder = new AlertDialog.Builder(getContext(), R.style.CustomAlertDialogBackground);
-        builder.setCancelable(false);
-        builder.setPositiveButton(
-                R.string.adjust_resolution_dialog_ok_msg,
-                (dialog, which) -> {
-                    timerTask[0].cancel();
-                });
-        builder.setNegativeButton(
-                R.string.adjust_resolution_dialog_cancel_msg,
-                (dialog, which) -> {
-                    timerTask[0].cancel();
-                    mRestoreCallback.run();
-                });
-
-        builder.setTitle(getString(R.string.adjust_resolution_dialog_title));
-        builder.setMessage(createWarningMessage(UserPreferredDisplayMode));
-        AlertDialog dialog = builder.create();
-        dialog.getWindow().setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY);
-
-        dialog.setOnShowListener(new DialogInterface.OnShowListener() {
-            @Override
-            public void onShow(DialogInterface dialogInterface) {
-                final Button cancelButton = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
-                timerTask[0] = new CountDownTimer(DEFAULT_COUNTDOWN_MILLISECONDS, 1000) {
-                            @Override
-                            public void onTick(long millisUntilFinished) {
-                                cancelButton.setText(getString(R.string.adjust_resolution_dialog_cancel_msg)
-                                        .replace("COUNTDOWN_PLACEHOLDER",
-                                                String.valueOf(TimeUnit.MILLISECONDS.toSeconds(millisUntilFinished) + 1)
-                                        )
-                                );
-                            }
-                            @Override
-                            public void onFinish() {
-                                mRestoreCallback.run();
-                                dialog.dismiss();
-                            }
-                        };
-                timerTask[0].start();
-            }
-        });
-        dialog.show();
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).requestFocus();
-    }
-
-    private String createWarningMessage(String nextMode) {
-        String msg;
-        if (!mWasDolbyVisionChanged) {
-            msg = getString(R.string.adjust_resolution_dialog_desc);
-        } else {
-            msg = getString(R.string.adjust_resolution_and_disable_dv_dialog_desc);
-        }
-
-        return msg.replace("RESOLUTION_PLACEHOLDER", mDisplayCapabilityManager.getTitleByMode(nextMode));
-    }
-
     /**
      * Display Outputmode list based on RadioPreference style.
      */
     private void updatePreferenceFragment() {
-        Log.d(TAG, "update display 1 mode");
+        Log.d(TAG, "update display_1 mode resolution");
         final Context themedContext = getPreferenceManager().getContext();
         final PreferenceScreen screen = getPreferenceManager().createPreferenceScreen(
                 themedContext);
@@ -246,4 +185,10 @@ public class Display_1_OutputModeFragment extends SettingsPreferenceFragment {
             screen.addPreference(radioPreference);
         }
     }
+
+    @Override
+    public int getMetricsCategory() {
+        return 0;
+    }
+
 }

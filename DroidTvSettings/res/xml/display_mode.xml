@@ -21,9 +21,9 @@
     <Preference android:key="display_mode_0"
         android:persistent="true"
         android:title="@string/device_display_0_title"
-        android:fragment="com.droidlogic.tv.settings.display.outputmode.displaymode.Display_0_OutputModeFragment" />
+        android:fragment="com.droidlogic.tv.settings.display.outputmode.displaymode.display_0.Display_0_OutputModeFragment" />
     <Preference android:key="display_mode_1"
         android:persistent="true"
         android:title="@string/device_display_1_title"
-        android:fragment="com.droidlogic.tv.settings.display.outputmode.displaymode.Display_1_OutputModeFragment" />
+        android:fragment="com.droidlogic.tv.settings.display.outputmode.displaymode.display_1.Display_1_OutputModeFragment" />
 </PreferenceScreen>

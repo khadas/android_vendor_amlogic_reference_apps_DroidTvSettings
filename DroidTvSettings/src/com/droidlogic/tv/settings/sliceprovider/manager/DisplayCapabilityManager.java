@@ -508,6 +508,32 @@ public class DisplayCapabilityManager {
         setHdrStrategyInternal(isSource ? VAL_HDR_POLICY_SOURCE : VAL_HDR_POLICY_SINK);
     }
 
+    public boolean isHdrPolicySourceById(final int displayId) {
+        String hdrPolicyMode = mOutputModeManager.getDisplayAttribute(
+                        OutputModeManager.DISPLAY_MATCH_CONTENT, displayId);
+        return VAL_HDR_POLICY_SOURCE.equals(hdrPolicyMode);
+    }
+
+    public void setHdrPolicySourceById(final boolean isSource, final int displayId) {
+        mOutputModeManager.setDisplayAttribute(
+                OutputModeManager.DISPLAY_MATCH_CONTENT,
+                isSource ? VAL_HDR_POLICY_SOURCE : VAL_HDR_POLICY_SINK,
+                displayId);
+    }
+
+
+    public String getHdrPriorityById(final int displayId) {
+        return mOutputModeManager.getDisplayAttribute(
+                OutputModeManager.DISPLAY_SYSTEM_PREFER, displayId);
+    }
+
+    public void setHdrPriorityById(final String priority, final int displayId) {
+        mOutputModeManager.setDisplayAttribute(
+                OutputModeManager.DISPLAY_SYSTEM_PREFER,
+                priority,
+                displayId);
+    }
+
     public void setHdrStrategyInternal(String type){
         mSystemControlManager.setHdrStrategy(type);
     }
@@ -912,6 +938,38 @@ public class DisplayCapabilityManager {
                 throw new IllegalArgumentException(
                         "Only under HDR & SDR preference should we call get color formats");
         }
+    }
+
+    private ArrayList<String> getColorAttrList(String strColorList) {
+        logDebug(TAG, true, "ColorAttrList: " + strColorList);
+        ArrayList<String> colorList = new ArrayList<>();
+        if (strColorList == null
+                || strColorList.isEmpty()
+                || "null".equals(strColorList)) {
+            return colorList;
+        }
+
+        for (String hdmiColor : HDMI_COLOR_LIST) {
+            if (strColorList.contains(hdmiColor)) {
+                colorList.add(hdmiColor);
+            }
+        }
+        return colorList;
+    }
+
+    public List<String> getColorFormatListById(final int displayId) {
+        return getColorAttrList(
+                mOutputModeManager.getDisplayAttribute(
+                        OutputModeManager.DISPLAY_COLOR_SPACE_LIST, displayId));
+    }
+    public String getCurrentColorFormatById(final int displayId) {
+        return mOutputModeManager.getDisplayAttribute(
+                OutputModeManager.DISPLAY_COLOR_SPACE, displayId);
+    }
+
+    public void setColorFormatById(final String userSetMode, final int displayId) {
+        mOutputModeManager.setDisplayAttribute(
+                OutputModeManager.DISPLAY_COLOR_SPACE, userSetMode, displayId);
     }
 
     public void setModeSupportingDolbyVision() {

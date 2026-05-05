@@ -8,7 +8,7 @@
  *     AMLOGIC OutputmodeActivity
  */
 
-package com.droidlogic.tv.settings.display.outputmode.displaymode;
+package com.droidlogic.tv.settings.display.outputmode.displaymode.display_1;
 
 import androidx.fragment.app.Fragment;
 

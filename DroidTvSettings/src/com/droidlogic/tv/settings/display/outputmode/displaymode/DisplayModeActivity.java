@@ -18,18 +18,17 @@ package com.droidlogic.tv.settings.display.outputmode.displaymode;
 
 import androidx.fragment.app.Fragment;
 import com.droidlogic.tv.settings.TvSettingsActivity;
-import com.droidlogic.tv.settings.display.outputmode.ScreenResolutionFragment;
 import com.droidlogic.tv.settings.overlay.FlavorUtils;
 
 /**
  * Activity to control Screen resolution options settings.
  */
-public class DisplayModeResolutionActivity extends TvSettingsActivity {
+public class DisplayModeActivity extends TvSettingsActivity {
 
     @Override
     protected Fragment createSettingsFragment() {
         return FlavorUtils.getFeatureFactory(this).getSettingsFragmentProvider()
-            .newSettingsFragment(DisplayModeResolutionFragment.class.getName(), null);
+            .newSettingsFragment(DisplayModeFragment.class.getName(), null);
     }
 
 }

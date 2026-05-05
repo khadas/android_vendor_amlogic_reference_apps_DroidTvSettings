@@ -40,6 +40,8 @@ import com.droidlogic.tv.settings.sliceprovider.ueventobserver.SetModeUEventObse
 import com.droidlogic.tv.settings.SettingsConstant;
 import com.droidlogic.tv.settings.util.DroidUtils;
 
+import static com.droidlogic.tv.settings.SettingsConstant.supportedMultiTiming;
+
 public class ScreenResolutionFragment extends SettingsPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
     private static final String TAG = "ScreenResolutionFragment";
@@ -96,7 +98,8 @@ public class ScreenResolutionFragment extends SettingsPreferenceFragment impleme
         public void handleMessage(Message msg) {
             switch (msg.what) {
                 case MSG_FRESH_UI:
-                    Log.d(TAG, "CurrentOutputMode:" + mDisplayCapabilityManager.getCurrentMode() + " HdmiMode:" + isHdmiMode());
+                    Log.d(TAG, "CurrentOutputMode:" + mDisplayCapabilityManager.getCurrentMode()
+                            + " HdmiMode:" + isHdmiMode());
                     if (!(HDMI_OUTPUT_MODE.equals(mDisplayCapabilityManager.getCurrentMode())
                             && isHdmiMode())) {
                         updateScreenResolutionDisplay();
@@ -313,6 +316,14 @@ public class ScreenResolutionFragment extends SettingsPreferenceFragment impleme
             getPreferenceScreen().removePreference(mHdrPriorityPref);
             getPreferenceScreen().removePreference(mHdrPolicyPref);
         }
+
+        if (supportedMultiTiming()) {
+            getPreferenceScreen().removePreference(mBestResolutionPref);
+            getPreferenceScreen().removePreference(mColorFormat);
+            getPreferenceScreen().removePreference(mHdrPriorityPref);
+            getPreferenceScreen().removePreference(mHdrPolicyPref);
+        }
+
         mResetPref.setVisible(!DroidUtils.hasBdsUiMode());
     }
 
