@@ -45,6 +45,7 @@ public class PowerOnModeFragment extends SettingsPreferenceFragment {
     private static final String TAG = "PowerOnModeFragment";
     private static final String POWERONMODE_RADIO_GROUP = "PowerOnModeAction";
     private static final String POWER_ON_MODE_ENV = "ubootenv.var.powermode";
+    private static final String POWER_ON_MODE_INI_ENV = "ubootenv.var.powermode_ini";
     private static final String STRING_POWER_ON = "on";
     private static final String STRING_POWER_STANDBY = "standby";
     private static final String STRING_POWER_LAST = "last";
@@ -157,6 +158,7 @@ public class PowerOnModeFragment extends SettingsPreferenceFragment {
     }
 
     private void setPowerOnMode(int keyValue) {
+        mSystemControlManager.setBootenv(POWER_ON_MODE_INI_ENV, "0");
         if (keyValue == POWER_ON) {
             mSystemControlManager.setBootenv(POWER_ON_MODE_ENV, STRING_POWER_ON);
         } else if (keyValue == POWER_STANDBY) {
