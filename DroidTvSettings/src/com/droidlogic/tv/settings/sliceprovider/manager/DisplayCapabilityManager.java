@@ -942,19 +942,34 @@ public class DisplayCapabilityManager {
 
     private ArrayList<String> getColorAttrList(String strColorList) {
         logDebug(TAG, true, "ColorAttrList: " + strColorList);
-        ArrayList<String> colorList = new ArrayList<>();
         if (strColorList == null
                 || strColorList.isEmpty()
                 || "null".equals(strColorList)) {
-            return colorList;
+            return new ArrayList<>();
         }
 
-        for (String hdmiColor : HDMI_COLOR_LIST) {
+        HdrFormat hdrFormat = getPreferredFormat();
+        List<String> targetList;
+        switch (hdrFormat) {
+            case HDR:
+                targetList = HDMI_DEEP_COLOR_LIST;
+                break;
+            case SDR:
+                targetList = HDMI_COLOR_LIST;
+                break;
+            default:
+                throw new IllegalArgumentException(
+                        "Only under HDR & SDR preference should we call get color formats");
+        }
+
+        ArrayList<String> hdmiColorAttrList = new ArrayList<>();
+        for (String hdmiColor : targetList) {
             if (strColorList.contains(hdmiColor)) {
-                colorList.add(hdmiColor);
+                hdmiColorAttrList.add(hdmiColor);
             }
         }
-        return colorList;
+
+        return hdmiColorAttrList;
     }
 
     public List<String> getColorFormatListById(final int displayId) {

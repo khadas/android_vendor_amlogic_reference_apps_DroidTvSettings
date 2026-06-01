@@ -109,31 +109,47 @@ public class Display_1_ColorAttributeFragment extends SettingsPreferenceFragment
         List<Action> actions = new ArrayList<Action>();
         List<String> colorValueList = mDisplayCapabilityManager.getColorFormatListById(1);
         String  curColorSpaceValue = mDisplayCapabilityManager.getCurrentColorFormatById(1);
-        Log.i(LOG_TAG, "curColorSpaceValue: " + curColorSpaceValue + "; colorValueList: " + colorValueList);
-        if ("default".equals(curColorSpaceValue)) {
-            curColorSpaceValue = DEFAULT_VALUE;
-        }
+        boolean autoColorAttr = (mDisplayCapabilityManager.isHdrPreference()
+                && curColorSpaceValue.contains("8bit"));
 
-        for (int i = 0; i < OutputModeManager.HDMI_COLOR_LIST.length; i++) {
-            if (colorValueList ==null) {
-                break;
+        Log.i(LOG_TAG, "isHdrPreference: "
+                + mDisplayCapabilityManager.isHdrPreference()
+                + " autoColorAttr: " + autoColorAttr);
+        Log.i(LOG_TAG, "curColorSpaceValue: " + curColorSpaceValue + ";colorValueList: " + colorValueList);
+
+        if (autoColorAttr) {
+            actions.add(
+                    new Action.Builder().key(getActivity().getString(R.string.color_format_auto_title))
+                            .title(getActivity().getString(R.string.color_format_auto_title))
+                            .checked(true).build()
+            );
+        } else {
+
+            if ("default".equals(curColorSpaceValue)) {
+                curColorSpaceValue = DEFAULT_VALUE;
             }
-            if (colorValueList.contains(OutputModeManager.HDMI_COLOR_LIST[i])) {
-                if (curColorSpaceValue.contains(OutputModeManager.HDMI_COLOR_LIST[i])) {
-                    actions.add(new Action.Builder().key(OutputModeManager.HDMI_COLOR_LIST[i])
-                            .title(OutputModeManager.HDMI_COLOR_TITLE_LIST[i])
-                            .checked(true).build());
-                } else {
-                    actions.add(new Action.Builder().key(OutputModeManager.HDMI_COLOR_LIST[i])
-                            .title(OutputModeManager.HDMI_COLOR_TITLE_LIST[i])
-                            .description("").build());
+
+            for (int i = 0; i < OutputModeManager.HDMI_COLOR_LIST.length; i++) {
+                if (colorValueList ==null) {
+                    break;
+                }
+                if (colorValueList.contains(OutputModeManager.HDMI_COLOR_LIST[i])) {
+                    if (curColorSpaceValue.contains(OutputModeManager.HDMI_COLOR_LIST[i])) {
+                        actions.add(new Action.Builder().key(OutputModeManager.HDMI_COLOR_LIST[i])
+                                .title(OutputModeManager.HDMI_COLOR_TITLE_LIST[i])
+                                .checked(true).build());
+                    } else {
+                        actions.add(new Action.Builder().key(OutputModeManager.HDMI_COLOR_LIST[i])
+                                .title(OutputModeManager.HDMI_COLOR_TITLE_LIST[i])
+                                .description("").build());
+                    }
                 }
             }
-        }
-        if (actions.size() == 0) {
-            actions.add(new Action.Builder().key(DEFAULT_VALUE)
-                    .title(getString(R.string.color_format_auto_title))
-                    .checked(true).build());
+            if (actions.size() == 0) {
+                actions.add(new Action.Builder().key(DEFAULT_VALUE)
+                        .title(getString(R.string.color_format_auto_title))
+                        .checked(true).build());
+            }
         }
         return actions;
     }
@@ -198,6 +214,10 @@ public class Display_1_ColorAttributeFragment extends SettingsPreferenceFragment
 
     public boolean onClickHandle(String key) {
         curValue = key;
+        if ("Auto".equals(key)) {
+            Log.d(LOG_TAG, "color format: auto");
+            return false;
+        }
         saveValue= mDisplayCapabilityManager.getCurrentColorFormatById(1);
         if (saveValue.equals("default")) {
             saveValue = DEFAULT_VALUE;
