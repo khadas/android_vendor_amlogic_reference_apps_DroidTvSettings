@@ -85,10 +85,15 @@ public class TrebleBassSeekBarFragment extends SettingsPreferenceFragment implem
     private void initSeekBar(View view) {
         int status = -1;
         boolean hasfocused = false;
+        int levelMin = mDroidAudioEffect.getEffectLevelRangeMin(DroidAudioEffect.EFFECT_ID_TREBLEBASS);
+        int levelMax = mDroidAudioEffect.getEffectLevelRangeMax(DroidAudioEffect.EFFECT_ID_TREBLEBASS);
+
         seekbar_treble = (SeekBar) view.findViewById(R.id.seekbar_tv_treble);
         text_treble = (TextView) view.findViewById(R.id.text_tv_treble);
         if (true) {
             status = mDroidAudioEffect.getTreble();
+            seekbar_treble.setMax(levelMax);
+            seekbar_treble.setMin(levelMin);
             seekbar_treble.setOnSeekBarChangeListener(this);
             seekbar_treble.setProgress(status);
             setShow(R.id.seekbar_tv_treble, status);
@@ -102,6 +107,8 @@ public class TrebleBassSeekBarFragment extends SettingsPreferenceFragment implem
         text_bass = (TextView) view.findViewById(R.id.text_tv_bass);
         if (true) {
             status = mDroidAudioEffect.getBass();
+            seekbar_bass.setMax(levelMax);
+            seekbar_bass.setMin(levelMin);
             seekbar_bass.setOnSeekBarChangeListener(this);
             seekbar_bass.setProgress(status);
             setShow(R.id.seekbar_tv_bass, status);
