@@ -109,28 +109,21 @@ public class Display_0_ColorAttributeFragment extends SettingsPreferenceFragment
         List<Action> actions = new ArrayList<Action>();
         List<String> colorValueList = mDisplayCapabilityManager.getColorFormatListById(0);
         String  curColorSpaceValue = mDisplayCapabilityManager.getCurrentColorFormatById(0);
-        boolean autoColorAttr = (mDisplayCapabilityManager.isHdrPreference()
-                && curColorSpaceValue.contains("8bit"));
-
-        Log.i(LOG_TAG, "isHdrPreference: "
-                + mDisplayCapabilityManager.isHdrPreference()
-                + " autoColorAttr: " + autoColorAttr);
         Log.i(LOG_TAG, "curColorSpaceValue: " + curColorSpaceValue + ";colorValueList: " + colorValueList);
 
-        if (autoColorAttr) {
+        if (colorValueList == null || colorValueList.size() == 0) {
             actions.add(
                     new Action.Builder().key(getActivity().getString(R.string.color_format_auto_title))
                             .title(getActivity().getString(R.string.color_format_auto_title))
                             .checked(true).build()
             );
         } else {
-
             if ("default".equals(curColorSpaceValue)) {
                 curColorSpaceValue = DEFAULT_VALUE;
             }
 
             for (int i = 0; i < OutputModeManager.HDMI_COLOR_LIST.length; i++) {
-                if (colorValueList ==null) {
+                if (colorValueList == null) {
                     break;
                 }
                 if (colorValueList.contains(OutputModeManager.HDMI_COLOR_LIST[i])) {
@@ -144,11 +137,6 @@ public class Display_0_ColorAttributeFragment extends SettingsPreferenceFragment
                                 .description("").build());
                     }
                 }
-            }
-            if (actions.size() == 0) {
-                actions.add(new Action.Builder().key(DEFAULT_VALUE)
-                        .title(getString(R.string.color_format_auto_title))
-                        .checked(true).build());
             }
         }
         return actions;

@@ -109,15 +109,9 @@ public class Display_1_ColorAttributeFragment extends SettingsPreferenceFragment
         List<Action> actions = new ArrayList<Action>();
         List<String> colorValueList = mDisplayCapabilityManager.getColorFormatListById(1);
         String  curColorSpaceValue = mDisplayCapabilityManager.getCurrentColorFormatById(1);
-        boolean autoColorAttr = (mDisplayCapabilityManager.isHdrPreference()
-                && curColorSpaceValue.contains("8bit"));
-
-        Log.i(LOG_TAG, "isHdrPreference: "
-                + mDisplayCapabilityManager.isHdrPreference()
-                + " autoColorAttr: " + autoColorAttr);
         Log.i(LOG_TAG, "curColorSpaceValue: " + curColorSpaceValue + ";colorValueList: " + colorValueList);
 
-        if (autoColorAttr) {
+        if (colorValueList == null || colorValueList.size() == 0) {
             actions.add(
                     new Action.Builder().key(getActivity().getString(R.string.color_format_auto_title))
                             .title(getActivity().getString(R.string.color_format_auto_title))
@@ -144,11 +138,6 @@ public class Display_1_ColorAttributeFragment extends SettingsPreferenceFragment
                                 .description("").build());
                     }
                 }
-            }
-            if (actions.size() == 0) {
-                actions.add(new Action.Builder().key(DEFAULT_VALUE)
-                        .title(getString(R.string.color_format_auto_title))
-                        .checked(true).build());
             }
         }
         return actions;

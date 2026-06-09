@@ -940,7 +940,7 @@ public class DisplayCapabilityManager {
         }
     }
 
-    private ArrayList<String> getColorAttrList(String strColorList) {
+    private ArrayList<String> getColorAttrList(String strColorList, int displayId) {
         logDebug(TAG, true, "ColorAttrList: " + strColorList);
         if (strColorList == null
                 || strColorList.isEmpty()
@@ -948,19 +948,13 @@ public class DisplayCapabilityManager {
             return new ArrayList<>();
         }
 
-        HdrFormat hdrFormat = getPreferredFormat();
+        boolean isHdrPreference =  isHdrPreferenceById(displayId);
         List<String> targetList;
-        switch (hdrFormat) {
-            case HDR:
+            if (isHdrPreference) {
                 targetList = HDMI_DEEP_COLOR_LIST;
-                break;
-            case SDR:
+            } else {
                 targetList = HDMI_COLOR_LIST;
-                break;
-            default:
-                throw new IllegalArgumentException(
-                        "Only under HDR & SDR preference should we call get color formats");
-        }
+            }
 
         ArrayList<String> hdmiColorAttrList = new ArrayList<>();
         for (String hdmiColor : targetList) {
@@ -972,10 +966,17 @@ public class DisplayCapabilityManager {
         return hdmiColorAttrList;
     }
 
+    public boolean isHdrPreferenceById(int displayId) {
+        boolean isHdrPreference = mOutputModeManager.isHdrPreference(displayId);
+        logDebug(TAG, true, "displayId: " + displayId
+                + ";isHdrPreferenceById: " + isHdrPreference);
+        return isHdrPreference;
+    }
+
     public List<String> getColorFormatListById(final int displayId) {
         return getColorAttrList(
                 mOutputModeManager.getDisplayAttribute(
-                        OutputModeManager.DISPLAY_COLOR_SPACE_LIST, displayId));
+                        OutputModeManager.DISPLAY_COLOR_SPACE_LIST, displayId), displayId);
     }
     public String getCurrentColorFormatById(final int displayId) {
         return mOutputModeManager.getDisplayAttribute(
