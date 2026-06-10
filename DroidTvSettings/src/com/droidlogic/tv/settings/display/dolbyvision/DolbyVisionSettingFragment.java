@@ -83,7 +83,7 @@ public class DolbyVisionSettingFragment extends SettingsPreferenceFragment {
                     getPreferenceManager().getContext().stopService(serviceIntent);
                 }
             }*/
-            mUIHandler.sendEmptyMessage(MSG_PLUG_FRESH_UI);
+            mUIHandler.sendEmptyMessageDelayed(MSG_PLUG_FRESH_UI, 1500);
         }
     };
 
@@ -106,6 +106,9 @@ public class DolbyVisionSettingFragment extends SettingsPreferenceFragment {
         int type = mDolbyVisionSettingManager.getDolbyVisionType();
         String mode = mDolbyVisionSettingManager.isTvSupportDolbyVision();
         String curMode = mOutputModeManager.getCurrentOutputMode();
+        Log.d(TAG, "getActions: enable = " + enable + ", type = "
+                + type + ", mode = " + mode + ", curMode = " + curMode);
+
         ArrayList<Action> actions = new ArrayList<Action>();
         if (mode.equals("")) {
             actions.add(new Action.Builder()
@@ -172,6 +175,7 @@ public class DolbyVisionSettingFragment extends SettingsPreferenceFragment {
                                 mDVModeHandler.post(mSetDvRunnable);
                             }
                         });
+                radioPreference.setChecked(true);
             } else {
                 radioPreference.setChecked(true);
             }
