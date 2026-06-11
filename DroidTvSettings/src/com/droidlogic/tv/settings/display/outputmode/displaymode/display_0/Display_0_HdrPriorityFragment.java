@@ -10,11 +10,15 @@ package com.droidlogic.tv.settings.display.outputmode.displaymode.display_0;
 import android.content.Context;
 import android.os.Bundle;
 import android.util.Log;
+
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
+import androidx.annotation.Keep;
+
+import com.droidlogic.app.DolbyVisionSettingManager;
 import com.droidlogic.app.OutputModeManager;
 import com.droidlogic.tv.settings.R;
-import androidx.annotation.Keep;
+
 import com.droidlogic.tv.settings.RadioPreference;
 import com.droidlogic.tv.settings.SettingsPreferenceFragment;
 import com.droidlogic.tv.settings.dialog.ProgressingDialogUtil;
@@ -23,6 +27,8 @@ import com.droidlogic.tv.settings.sliceprovider.manager.DisplayCapabilityManager
 
 import java.util.ArrayList;
 import java.util.List;
+
+import static com.droidlogic.tv.settings.util.DroidUtils.logDebug;
 
 @Keep
 public class Display_0_HdrPriorityFragment extends SettingsPreferenceFragment {
@@ -38,6 +44,7 @@ public class Display_0_HdrPriorityFragment extends SettingsPreferenceFragment {
     public String curType                              = "0";
     private OutputModeManager mOutputModeManager;
     private DisplayCapabilityManager mDisplayCapabilityManager;
+    private DolbyVisionSettingManager mDolbyVisionSettingManager;
     private ProgressingDialogUtil mProgressingDialogUtil;
     private Context themedContext;
 
@@ -52,6 +59,7 @@ public class Display_0_HdrPriorityFragment extends SettingsPreferenceFragment {
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         mOutputModeManager = OutputModeManager.getInstance(getActivity());
         mDisplayCapabilityManager = DisplayCapabilityManager.getDisplayCapabilityManager(getActivity());
+        mDolbyVisionSettingManager = new DolbyVisionSettingManager((Context) getActivity());
         themedContext = getPreferenceManager().getContext();
         mProgressingDialogUtil = new ProgressingDialogUtil();
         updatePreferenceFragment(savedInstanceState);
@@ -84,14 +92,18 @@ public class Display_0_HdrPriorityFragment extends SettingsPreferenceFragment {
     }
 
     private ArrayList<Action> getActions() {
+        ArrayList<Action> actions = new ArrayList<Action>();
         String mode = mDisplayCapabilityManager.getHdrPriorityById(0);
-        boolean displaydebugConfig = mOutputModeManager.isSupportDisplayDebug();
+        boolean displaydebugConfig = true;//mOutputModeManager.isSupportDisplayDebug();
+        boolean platformSupportDv = mDolbyVisionSettingManager.isMboxSupportDolbyVision();
         Log.d(TAG,"Current Hdr Priority: " + mode);
         Log.d(TAG,"displaydebugConfig "+ displaydebugConfig);
+        logDebug(TAG, true, "platformSupportDv " + platformSupportDv);
 
-        ArrayList<Action> actions = new ArrayList<Action>();
-        actions.add(new Action.Builder().key(DOLBY_VISION).title(getString(R.string.dolby_vision))
-                .checked(DOLBY_VISION.equals(mode)).build());
+        if (platformSupportDv) {
+            actions.add(new Action.Builder().key(DOLBY_VISION).title(getString(R.string.dolby_vision))
+                    .checked(DOLBY_VISION.equals(mode)).build());
+        }
         actions.add(new Action.Builder().key(HDR10).title(getString(R.string.hdr10))
                 .checked(HDR10.equals(mode)).build());
         //netflix not display sdr

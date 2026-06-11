@@ -73,7 +73,7 @@ public class Display_1_OutputModeFragment extends SettingsPreferenceFragment {
 
         mDisplayMode_1_ColorFormatPref.setEnabled(!isOnDolbyVisionMode);
         mDisplayMode_1_HdrPolicyPref.setEnabled(isSocSupportDv);
-        mDisplayMode_1_HdrPriorityPref.setEnabled(platformSupportDv);
+        mDisplayMode_1_HdrPriorityPref.setEnabled(true);
     }
 
     @Override
