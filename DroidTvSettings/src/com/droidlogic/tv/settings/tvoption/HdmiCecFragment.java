@@ -421,11 +421,9 @@ public class HdmiCecFragment extends SettingsPreferenceFragment implements Prefe
         boolean arcEnabled = mHdmiCecManager.isArcEnabled();
         boolean earcEnabled = mHdmiCecManager.isEarcEnabled();
 
-        if (arcEnabled) {
-            Log.d(TAG, "arcEnabled:" + arcEnabled + ",earcEnabled:" + earcEnabled);
-            mArcEarcModeAutoPref.setChecked(earcEnabled);
-            mArcEarcModeARCPref.setChecked(!earcEnabled);
-        }
+        Log.d(TAG, "arcEnabled:" + arcEnabled + ",earcEnabled:" + earcEnabled);
+        mArcEarcModeAutoPref.setChecked(earcEnabled);
+        mArcEarcModeARCPref.setChecked(!earcEnabled);
         mSoundbarModePref.setChecked(mDroidAudioManager.isSoundBarModeEnabled());
     }
 
@@ -459,9 +457,6 @@ public class HdmiCecFragment extends SettingsPreferenceFragment implements Prefe
                     mArcEarcModeAutoPref.setVisible(SUPPORT_EARC && mArcNEarcSwitchPref.isChecked());
                     mArcEarcModeARCPref.setVisible(SUPPORT_EARC && mArcNEarcSwitchPref.isChecked());
                     mHdmiCecManager.enableArc(mArcNEarcSwitchPref.isChecked());
-                    if (mArcNEarcSwitchPref.isChecked()) {
-                        mHdmiCecManager.enableEarc(mArcEarcModeAutoPref.isChecked());
-                    }
                     mLastObserveredArcEarcTime = System.currentTimeMillis();
                     if (mProgress != null && mProgress.isShowing()) {
                         mProgress.dismiss();
@@ -540,11 +535,6 @@ public class HdmiCecFragment extends SettingsPreferenceFragment implements Prefe
                             //turn on ARC
                             mArcEarcModeAutoPref.setVisible(SUPPORT_EARC && mArcNEarcSwitchPref.isChecked());
                             mArcEarcModeARCPref.setVisible(SUPPORT_EARC && mArcNEarcSwitchPref.isChecked());
-                            if (mArcEarcModeAutoPref.isChecked()) {
-                                mHdmiCecManager.enableEarc(true);
-                            } else {
-                                mHdmiCecManager.enableEarc(false);
-                            }
                         }
                     }
                 });
