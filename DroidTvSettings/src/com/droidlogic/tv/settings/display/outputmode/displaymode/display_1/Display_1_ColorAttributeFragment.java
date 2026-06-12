@@ -74,7 +74,6 @@ public class Display_1_ColorAttributeFragment extends SettingsPreferenceFragment
         mDisplayCapabilityManager = DisplayCapabilityManager.getDisplayCapabilityManager(getActivity());
         themedContext = getPreferenceManager().getContext();
         mIntentFilter = new IntentFilter("android.intent.action.HDMI_PLUGGED");
-        mIntentFilter.addAction(Intent.ACTION_TIME_TICK);
         mProgressingDialogUtil = new ProgressingDialogUtil();
         updatePreferenceFragment();
         getActivity().registerReceiver(mIntentReceiver, mIntentFilter);
