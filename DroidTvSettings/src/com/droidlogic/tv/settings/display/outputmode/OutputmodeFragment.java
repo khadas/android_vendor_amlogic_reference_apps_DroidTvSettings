@@ -35,7 +35,10 @@ import androidx.preference.PreferenceScreen;
 import java.util.ArrayList;
 import java.util.List;
 
+import android.view.View;
+import android.view.ViewTreeObserver;
 import android.view.WindowManager;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.appcompat.app.AlertDialog;
 import android.os.Bundle;
 import android.os.Looper;
@@ -134,6 +137,21 @@ public class OutputmodeFragment extends SettingsPreferenceFragment {
         }
         mHandler.removeCallbacksAndMessages(null);
         super.onDestroy();
+    }
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        final RecyclerView listView = getListView();
+        if (listView != null) {
+            listView.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+                @Override
+                public void onGlobalLayout() {
+                    listView.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                    forceFocusToCurrentItem();
+                }
+            });
+        }
     }
 
     @Override
@@ -259,6 +277,35 @@ public class OutputmodeFragment extends SettingsPreferenceFragment {
                 prePreference = curPreference = radioPreference;
             }
             screen.addPreference(radioPreference);
+        }
+        forceFocusToCurrentItem();
+    }
+
+    private void forceFocusToCurrentItem() {
+        if (curPreference == null || getListView() == null) {
+            return;
+        }
+        PreferenceScreen screen = getPreferenceScreen();
+        if (screen == null) {
+            return;
+        }
+        for (int i = 0; i < screen.getPreferenceCount(); i++) {
+            if (screen.getPreference(i) == curPreference) {
+                final int index = i;
+                getListView().scrollToPosition(index);
+                getListView().post(() -> {
+                    RecyclerView recyclerView = getListView();
+                    if (recyclerView == null) {
+                        return;
+                    }
+                    RecyclerView.ViewHolder vh =
+                            recyclerView.findViewHolderForAdapterPosition(index);
+                    if (vh != null && vh.itemView != null) {
+                        vh.itemView.requestFocus();
+                    }
+                });
+                break;
+            }
         }
     }
 }
