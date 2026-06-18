@@ -122,7 +122,13 @@ public class OutputmodeFragment extends SettingsPreferenceFragment {
 
     @Override
     public void onDestroy() {
-        getActivity().unregisterReceiver(mIntentReceiver);
+        if (getActivity() != null && mIntentReceiver != null) {
+            try {
+                getActivity().unregisterReceiver(mIntentReceiver);
+            } catch (IllegalArgumentException e) {
+                Log.w(TAG, "Receiver not registered", e);
+            }
+        }
         if (mSetModeUEventObserver != null) {
             mSetModeUEventObserver.stopObserving();
         }

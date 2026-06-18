@@ -142,7 +142,13 @@ public class WifiTetherEnablePreferenceController extends BasePreferenceControll
 
     public void onStop() {
         Log.d(TAG, "onStop");
-        mContext.unregisterReceiver(mReceiver);
+        if (mReceiver != null) {
+            try {
+                mContext.unregisterReceiver(mReceiver);
+            } catch (IllegalArgumentException e) {
+                Log.w(TAG, "Receiver not registered", e);
+            }
+        }
     }
 
     @Override

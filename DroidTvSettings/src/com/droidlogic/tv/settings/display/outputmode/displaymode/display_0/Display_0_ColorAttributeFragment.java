@@ -150,13 +150,21 @@ public class Display_0_ColorAttributeFragment extends SettingsPreferenceFragment
 
     @Override
     public void onPause() {
-        mSetModeUEventObserver.stopObserving();
+        if (mSetModeUEventObserver != null) {
+            mSetModeUEventObserver.stopObserving();
+        }
         super.onPause();
     }
 
     @Override
     public void onDestroy() {
-        getActivity().unregisterReceiver(mIntentReceiver);
+        if (getActivity() != null && mIntentReceiver != null) {
+            try {
+                getActivity().unregisterReceiver(mIntentReceiver);
+            } catch (IllegalArgumentException e) {
+                Log.w(LOG_TAG, "Receiver not registered", e);
+            }
+        }
         mHandler.removeMessages(MSG_FRESH_UI);
         super.onDestroy();
     }

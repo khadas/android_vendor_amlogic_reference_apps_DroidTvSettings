@@ -163,13 +163,21 @@ public class ScreenResolutionFragment extends SettingsPreferenceFragment impleme
 
     @Override
     public void onPause() {
-        mSetModeUEventObserver.stopObserving();
+        if (mSetModeUEventObserver != null) {
+            mSetModeUEventObserver.stopObserving();
+        }
         super.onPause();
     }
 
     @Override
     public void onDestroy() {
-        getActivity().unregisterReceiver(mIntentReceiver);
+        if (getActivity() != null && mIntentReceiver != null) {
+            try {
+                getActivity().unregisterReceiver(mIntentReceiver);
+            } catch (IllegalArgumentException e) {
+                Log.w(TAG, "Receiver not registered", e);
+            }
+        }
         super.onDestroy();
     }
 

@@ -20,6 +20,7 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.os.CountDownTimer;
+import android.util.Log;
 import android.widget.Button;
 import com.droidlogic.tv.settings.R;
 import java.util.concurrent.TimeUnit;
@@ -62,16 +63,24 @@ public class ProgressingDialogUtil {
                 timerTask[0] = new CountDownTimer(DIALOG_TIMEOUT_MILLIS, 1000) {
                     @Override
                     public void onTick(long millisUntilFinished) {
-                        cancelButton.setText(String.format("%s (%d)", negativeButtonText,
-                                //add one to timeout so it never displays zero
-                                TimeUnit.MILLISECONDS.toSeconds(millisUntilFinished) + 1
-                        ));
+                        try {
+                            cancelButton.setText(String.format("%s (%d)", negativeButtonText,
+                                    //add one to timeout so it never displays zero
+                                    TimeUnit.MILLISECONDS.toSeconds(millisUntilFinished) + 1
+                            ));
+                        } catch (Exception e) {
+                            Log.w("ProgressingDialogUtil", "onTick failed", e);
+                        }
                     }
                     @Override
                     public void onFinish() {
-                        if (((AlertDialog) dialog).isShowing()) {
-                            callBack.negativeCallBack();
-                            dialog.dismiss();
+                        try {
+                            if (((AlertDialog) dialog).isShowing()) {
+                                callBack.negativeCallBack();
+                                dialog.dismiss();
+                            }
+                        } catch (Exception e) {
+                            Log.w("ProgressingDialogUtil", "onFinish failed", e);
                         }
                     }
                 };

@@ -105,13 +105,21 @@ public class Display_0_ResolutionSelectionFragment extends SettingsPreferenceFra
 
     @Override
     public void onPause() {
+        if (mSetModeUEventObserver != null) {
+            mSetModeUEventObserver.stopObserving();
+        }
         super.onPause();
     }
 
     @Override
     public void onDestroy() {
-        getActivity().unregisterReceiver(mIntentReceiver);
-        mSetModeUEventObserver.stopObserving();
+        if (getActivity() != null && mIntentReceiver != null) {
+            try {
+                getActivity().unregisterReceiver(mIntentReceiver);
+            } catch (IllegalArgumentException e) {
+                Log.w(TAG, "Receiver not registered", e);
+            }
+        }
         mHandler.removeCallbacksAndMessages(null);
         super.onDestroy();
     }

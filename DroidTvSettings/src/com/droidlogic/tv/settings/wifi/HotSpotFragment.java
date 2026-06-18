@@ -210,8 +210,12 @@ public class HotSpotFragment extends HotSpotBaseFragment implements
         Log.d(TAG, "onStop");
         super.onStop();
         final Context context = getContext();
-        if (context != null) {
-            context.unregisterReceiver(mTetherChangeReceiver);
+        if (context != null && mTetherChangeReceiver != null) {
+            try {
+                context.unregisterReceiver(mTetherChangeReceiver);
+            } catch (IllegalArgumentException e) {
+                Log.w(TAG, "Receiver not registered", e);
+            }
         }
         mSwitchBarController.onStop();
     }
