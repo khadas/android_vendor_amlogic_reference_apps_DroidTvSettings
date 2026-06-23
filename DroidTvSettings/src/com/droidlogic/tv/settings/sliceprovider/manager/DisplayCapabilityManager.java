@@ -544,8 +544,20 @@ public class DisplayCapabilityManager {
     }
 
     public List<String> getDisplayModeListById(final int displayId) {
-        return mOutputModeManager.getConnectorModeList(displayId);
+        List<String> modeList = mOutputModeManager.getConnectorModeList(displayId);
+        if (!DroidUtils.hasBdsUiMode()) {
+            return modeList;
+        }
+
+        List<String> filteredList = new ArrayList<>();
+        for (String mode : modeList) {
+            if (!mode.contains("i")) {
+                filteredList.add(mode);
+            }
+        }
+        return filteredList;
     }
+
     public String getCurrentModeById(final int displayId) {
         return mOutputModeManager.getConnectorMode(displayId);
     }
