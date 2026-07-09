@@ -84,11 +84,11 @@ public class Display_0_ResolutionSelectionFragment extends SettingsPreferenceFra
         for (String outputMode : outputModeValueList) {
             if (outputMode.equals(currentMode)) {
                 actions.add(new Action.Builder().key(outputMode)
-                        .title(mDisplayCapabilityManager.getTitleByMode(outputMode))
+                        .title(outputMode)
                         .checked(true).build());
             } else {
                 actions.add(new Action.Builder().key(outputMode)
-                        .title(mDisplayCapabilityManager.getTitleByMode(outputMode))
+                        .title(outputMode)
                         .description("").build());
             }
         }
