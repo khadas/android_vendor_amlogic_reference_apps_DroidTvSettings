@@ -96,6 +96,7 @@ public class KaraMicManagerFragment extends SettingsPreferenceFragment implement
     private int         mSelectedSourcePre = 0;
     private int         mHalMicDeviceType = 0;
     private boolean     mUsbInputAvailable;
+    private boolean     mVocalIsolateEnable = false;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -183,7 +184,13 @@ public class KaraMicManagerFragment extends SettingsPreferenceFragment implement
 
         mVocalIsolatePref = (TwoStatePreference) findPreference(KEY_VOCAL_ISOLATE);
         mVocalIsolatePref.setChecked(mDroidAudioManager.isVocalIsolateEnabled());
-        mVocalIsolatePref.setVisible(isMicEnabled);
+        mVocalIsolateEnable = mDroidAudioEffect.getEffectFunctionConfig(DroidAudioEffect.EFFECT_CONFIG_AI_VOCAL_ISOLATE) == 1 ? true:false;
+        // vocal isolate visible depends on mic enable state and Effect_Ai_Vocal_Isolate_Config on audio json
+        if (mVocalIsolateEnable && isMicEnabled) {
+            mVocalIsolatePref.setVisible(true);
+        } else {
+            mVocalIsolatePref.setVisible(false);
+        }
 
         mVocalRatioPref = (SeekBarPreference) findPreference(KEY_VOCAL_RATIO);
         mVocalRatioPref.setValue(mDroidAudioManager.getVocalRatio());
@@ -366,7 +373,11 @@ public class KaraMicManagerFragment extends SettingsPreferenceFragment implement
             mMicReverbLevelPref.setVisible(isReverb);
 
             mVocalIsolatePref.setChecked(mDroidAudioManager.isVocalIsolateEnabled());
-            mVocalIsolatePref.setVisible(true);
+            if (mVocalIsolateEnable) {
+                mVocalIsolatePref.setVisible(true);
+            } else {
+                mVocalIsolatePref.setVisible(false);
+            }
             if (mDroidAudioManager.isVocalIsolateEnabled()) {
                 int ratio = mDroidAudioManager.getVocalRatio();
                 mVocalRatioPref.setValue(ratio);
