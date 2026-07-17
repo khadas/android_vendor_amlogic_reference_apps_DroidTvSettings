@@ -192,11 +192,12 @@ public class ScreenResolutionFragment extends SettingsPreferenceFragment impleme
         if (SettingsConstant.supportedMultiTiming()) {
             mDisplayModePref.setVisible(false);
         } else {
-            mDisplayModePref.setVisible(true);
             // output mode.
             mDisplayCapabilityManager.refresh();
             String currentMode = mDisplayCapabilityManager.getTitleByMode(mDisplayCapabilityManager.getCurrentMode());
             mDisplayModePref.setSummary(currentMode);
+            mDisplayModePref.setVisible(!SettingsConstant.isTvFeature());
+            mBestResolutionPref.setVisible(!SettingsConstant.isTvFeature());
         }
 
         //socSupportDv: if the chip is G12A/G12B/SM1 and T962E/E2 etc, it will be true
@@ -219,9 +220,6 @@ public class ScreenResolutionFragment extends SettingsPreferenceFragment impleme
         Log.i(TAG, "isOnDolbyVisionMode  " + isOnDolbyVisionMode);
 
         if (isHdmiMode()) {
-
-            mBestResolutionPref.setVisible(true);
-            mBestResolutionPref.setEnabled(true);
             ((SwitchPreference) mBestResolutionPref).setChecked(isBestResolution());
             if (isBestResolution()) {
                 mBestResolutionPref.setSummary(R.string.captions_display_on);
