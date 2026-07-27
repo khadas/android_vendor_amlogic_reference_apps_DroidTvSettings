@@ -96,7 +96,7 @@ public class Display_1_HdrPolicyFragment extends SettingsPreferenceFragment {
                             @Override
                             public void negativeCallBack() {
                                 onClickHandle(mOldHdrPolicy);
-                                mUIHandler.sendEmptyMessage(MSG_PLUG_FRESH_UI);
+                                mUIHandler.sendEmptyMessageDelayed(MSG_PLUG_FRESH_UI, 500);
                             }
                         });
 

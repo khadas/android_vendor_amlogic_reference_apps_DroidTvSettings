@@ -191,7 +191,7 @@ public class Display_0_ColorAttributeFragment extends SettingsPreferenceFragment
                             @Override
                             public void negativeCallBack() {
                                 onClickHandle(mOldColorSpace);
-                                mHandler.sendEmptyMessage(MSG_FRESH_UI);
+                                mHandler.sendEmptyMessageDelayed(MSG_FRESH_UI, 500);
                             }
                         });
             } else {

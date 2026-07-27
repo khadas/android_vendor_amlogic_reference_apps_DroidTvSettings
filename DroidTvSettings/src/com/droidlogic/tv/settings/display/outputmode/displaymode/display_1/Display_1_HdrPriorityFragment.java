@@ -9,6 +9,8 @@ package com.droidlogic.tv.settings.display.outputmode.displaymode.display_1;
 
 import android.content.Context;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 
 import androidx.annotation.Keep;
@@ -132,7 +134,9 @@ public class Display_1_HdrPriorityFragment extends SettingsPreferenceFragment {
                             @Override
                             public void negativeCallBack() {
                                 mDisplayCapabilityManager.setHdrPriorityById(preType, 1);
-                                updatePreferenceFragment(null);
+                                new Handler(Looper.getMainLooper()).postDelayed(
+                                        () -> updatePreferenceFragment(null),
+                                        500);
                             }
                         });
                 curPreference.setChecked(true);
