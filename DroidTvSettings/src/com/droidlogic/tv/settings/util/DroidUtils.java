@@ -16,6 +16,7 @@
 
 package com.droidlogic.tv.settings.util;
 
+import android.media.AudioManager;
 import android.os.SystemProperties;
 import androidx.preference.Preference;
 import android.text.TextUtils;
@@ -54,6 +55,21 @@ public final class DroidUtils {
     }
     public static boolean hasGtvsUiMode() {
         return !TextUtils.isEmpty(SystemProperties.get("ro.com.google.gmsversion", ""));
+    }
+
+
+    public static boolean isMpegHVisible(Context context) {
+        try {
+            AudioManager audioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
+            if (audioManager != null) {
+                String result = audioManager.getParameters("mpegh_setting_ui_enable");
+                Log.d(TAG, "getParameters mpegh_setting_ui_enable str=" + result);
+                return result != null && result.contains("mpegh_setting_ui_enable=1");
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to read mpegh_setting_ui_enable", e);
+        }
+        return false;
     }
 
     public static void invisiblePreference(Preference preference, boolean tvUiMode) {

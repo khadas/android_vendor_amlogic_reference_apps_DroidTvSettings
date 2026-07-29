@@ -59,6 +59,8 @@ public class QuickSettingFragment extends SettingsPreferenceFragment implements 
     private static final String KEY_MORE_SETTINGS = "key_quick_setting_more_settings";
     private static final String KEY_AI_PQ = "key_quick_setting_ai_pq";
     public static final String KEY_ENABLE_OSD_SHARPNESS = "pq_osd_sharpness_enabled";
+    public static final String KEY_MPEG_SYSTEM = "key_mpeg_system";
+
     private static final String PICTURE_MODE_ACTIVITY = "com.droidlogic.tv.settings.pqsettings.PictureModeActivity";
 
     private DroidAudioEffect mDroidAudioEffect;
@@ -96,6 +98,9 @@ public class QuickSettingFragment extends SettingsPreferenceFragment implements 
         }
         TwoStatePreference enableOsdSharpnessPref = (TwoStatePreference) findPreference(KEY_ENABLE_OSD_SHARPNESS);
         enableOsdSharpnessPref.setVisible(false);
+
+        final Preference mpegSystemPref = findPreference(KEY_MPEG_SYSTEM);
+        mpegSystemPref.setVisible(DroidUtils.isMpegHVisible(getActivity()));
     }
 
     private String getShowString(int resid) {

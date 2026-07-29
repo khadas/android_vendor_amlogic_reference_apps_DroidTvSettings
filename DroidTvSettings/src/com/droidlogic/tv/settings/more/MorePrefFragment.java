@@ -31,6 +31,7 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.res.Resources;
 import android.graphics.drawable.Drawable;
+import android.media.AudioManager;
 import android.media.tv.TvInputInfo;
 import android.media.tv.TvInputManager;
 import android.os.Bundle;
@@ -79,7 +80,7 @@ public class MorePrefFragment extends SettingsPreferenceFragment implements Pref
     private static final String KEY_DEVELOP_OPTION = "amlogic_developer_options";
     private static final String KEY_FRAME_RATE = "frame_rate";
     private static final String KEY_TV_EXTRAS = "tv_extras";
-
+    private static final String KEY_MPEG_SYSTEM = "key_mpeg_system";
 
     private static final String HAILSTORM_VERSION_PROP = "ro.vendor.hailstorm.version";
     private static final String FRAME_RATE_PROP = "persist.vendor.sys.framerate.feature";
@@ -219,6 +220,9 @@ public class MorePrefFragment extends SettingsPreferenceFragment implements Pref
             Log.i(TAG, "hide powerkey_action");
             powerKeyPref.setVisible(false);
         }
+
+        final Preference mpegSystemPref = findPreference(KEY_MPEG_SYSTEM);
+        mpegSystemPref.setVisible(DroidUtils.isMpegHVisible(getActivity()));
     }
 
     @Override
