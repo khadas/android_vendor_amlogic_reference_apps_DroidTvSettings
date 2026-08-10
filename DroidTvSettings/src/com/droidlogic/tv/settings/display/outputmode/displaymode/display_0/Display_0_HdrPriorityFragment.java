@@ -102,10 +102,10 @@ public class Display_0_HdrPriorityFragment extends SettingsPreferenceFragment {
         Log.d(TAG,"displaydebugConfig "+ displaydebugConfig);
         logDebug(TAG, true, "platformSupportDv " + platformSupportDv);
 
-        if (platformSupportDv) {
-            actions.add(new Action.Builder().key(DOLBY_VISION).title(getString(R.string.dolby_vision))
-                    .checked(DOLBY_VISION.equals(mode)).build());
-        }
+        /*
+        actions.add(new Action.Builder().key(DOLBY_VISION).title(getString(R.string.dolby_vision))
+                .checked(DOLBY_VISION.equals(mode)).build());
+         */
         actions.add(new Action.Builder().key(HDR10).title(getString(R.string.hdr10))
                 .checked(HDR10.equals(mode)).build());
         //netflix not display sdr
