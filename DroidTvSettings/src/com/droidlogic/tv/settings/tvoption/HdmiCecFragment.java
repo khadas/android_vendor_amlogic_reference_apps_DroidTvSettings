@@ -30,6 +30,7 @@ import androidx.preference.PreferenceGroup;
 import androidx.preference.SeekBarPreference;
 import androidx.preference.TwoStatePreference;
 import android.text.TextUtils;
+import android.widget.TextView;
 import android.widget.Toast;
 import android.util.Log;
 import android.view.WindowManager;
@@ -73,8 +74,26 @@ public class HdmiCecFragment extends SettingsPreferenceFragment implements Prefe
     private static final String KEY_ARC_EARC_MODE_AUTO          = "arc_earc_mode_auto";
     private static final String KEY_ARC_EARC_MODE_ARC           = "arc_earc_mode_arc";
 
+    private static final String PROPERTY_PORT_EXTENSION_ENABLE = "vendor.tv.hdmi.port.extension.en";
+    private static final String PROPERTY_PORT_EXTENSION_PLUGIN = "vendor.tv.hdmi.port.extension.plugin";
+    private static final String PROPERTY_PORT_EXTENSION_EARC   = "vendor.tv.hdmi.port.extension.earc";
+
+    private static final boolean mSwitchEnabled =
+            SystemProperties.getBoolean(PROPERTY_PORT_EXTENSION_ENABLE, false);
+    private static final boolean mSwitchEarcSupported =
+            SystemProperties.getBoolean(PROPERTY_PORT_EXTENSION_EARC, false);
+
     private static final boolean SUPPORT_EARC =
             SystemControlManager.getInstance().getPropertyBoolean("ro.vendor.media.support_earc", false);
+
+    private boolean isEarcSupported() {
+        boolean isSwitchConnected = mSwitchEnabled
+                && SystemProperties.getBoolean(PROPERTY_PORT_EXTENSION_PLUGIN, false);
+        if (isSwitchConnected) {
+            return mSwitchEarcSupported;
+        }
+        return SUPPORT_EARC;
+    }
 
     private static final int TIPS_TYPE_CEC = 0;
     private static final int TIPS_TYPE_ARC = 1;
@@ -145,7 +164,11 @@ public class HdmiCecFragment extends SettingsPreferenceFragment implements Prefe
     @Override
     public void onResume() {
         super.onResume();
-        refresh();
+        // Update preference visibilities based on switch connection status (e.g., returning from Device List).
+        boolean tvFlag = mHdmiCecManager.isTv();
+        boolean soundbarFlag = mHdmiCecManager.getClient(HdmiDeviceInfo.DEVICE_AUDIO_SYSTEM) != null
+                                && mHdmiCecManager.isSoundbarModeEnabled();
+        setVisibleForPref(tvFlag, soundbarFlag);
     }
 
     @Override
@@ -223,11 +246,6 @@ public class HdmiCecFragment extends SettingsPreferenceFragment implements Prefe
         }
         mDigitalSoundPref.setOnPreferenceChangeListener(this);
 
-        if (tvFlag && !SUPPORT_EARC) {
-            getPreferenceScreen().setTitle(R.string.cec_control);
-            mArcNEarcSwitchPref.setTitle(R.string.title_arc_and_earc_mode_arc);
-            mArcNEarcSwitchPref.setSummary(R.string.cec_arc_switch_description);
-        }
         if (!tvFlag) {
             getPreferenceScreen().setTitle(R.string.cec_control);
         }
@@ -251,8 +269,32 @@ public class HdmiCecFragment extends SettingsPreferenceFragment implements Prefe
         mArcNEarcSwitchPref.setChecked(isChecked);
         //mHdmiCecManager.enableArc(mArcNEarcSwitchPref.isChecked());
         mArcNEarcSwitchPref.setVisible(tvFlag);
-        mArcEarcModeAutoPref.setVisible(tvFlag && SUPPORT_EARC && mArcNEarcSwitchPref.isChecked());
-        mArcEarcModeARCPref.setVisible(tvFlag && SUPPORT_EARC && mArcNEarcSwitchPref.isChecked());
+
+        boolean earcSupported = isEarcSupported();
+        if (tvFlag && !earcSupported) {
+            getPreferenceScreen().setTitle(R.string.cec_control);
+            mArcNEarcSwitchPref.setTitle(R.string.title_arc_and_earc_mode_arc);
+            mArcNEarcSwitchPref.setSummary(R.string.cec_arc_switch_description);
+            if (getView() != null) {
+                TextView titleView = getView().findViewById(R.id.decor_title);
+                if (titleView != null) {
+                    titleView.setText(R.string.cec_control);
+                }
+            }
+        } else if (tvFlag) {
+            getPreferenceScreen().setTitle(R.string.cec_and_earc_control);
+            mArcNEarcSwitchPref.setTitle(R.string.title_arc_and_earc_switch);
+            mArcNEarcSwitchPref.setSummary(R.string.cec_arc_switch_description);
+            if (getView() != null) {
+                TextView titleView = getView().findViewById(R.id.decor_title);
+                if (titleView != null) {
+                    titleView.setText(R.string.cec_and_earc_control);
+                }
+            }
+        }
+
+        mArcEarcModeAutoPref.setVisible(tvFlag && earcSupported && mArcNEarcSwitchPref.isChecked());
+        mArcEarcModeARCPref.setVisible(tvFlag && earcSupported && mArcNEarcSwitchPref.isChecked());
         refresh();
     }
 
@@ -263,7 +305,7 @@ public class HdmiCecFragment extends SettingsPreferenceFragment implements Prefe
                 mCecSwitchPref.setEnabled(false);
                 if (mHdmiCecManager.isTv() && mArcNEarcSwitchPref.isChecked() && !mCecSwitchPref.isChecked()) {
                     showTipsDialog(TIPS_TYPE_CEC, getContext().getString(
-                        SUPPORT_EARC ? R.string.tips_turn_off_cec : R.string.tips_turn_off_cec_arc_device));
+                        isEarcSupported() ? R.string.tips_turn_off_cec : R.string.tips_turn_off_cec_arc_device));
                 } else {
                     sendMsgEnableCECSwitch();
                     enablePreferences(false);
@@ -296,7 +338,7 @@ public class HdmiCecFragment extends SettingsPreferenceFragment implements Prefe
                 //mHdmiCecManager.enableArc(mArcNEarcSwitchPref.isChecked());
                 if (!mCecSwitchPref.isChecked() && mArcNEarcSwitchPref.isChecked()) {
                     showTipsDialog(TIPS_TYPE_ARC, getContext().getString(
-                        SUPPORT_EARC ? R.string.tips_turn_on_arc_earc : R.string.tips_turn_on_arc));
+                        isEarcSupported() ? R.string.tips_turn_on_arc_earc : R.string.tips_turn_on_arc));
                 } else {
                     sendMsgEnableArcEarcSwitch();
                     mArcNEarcSwitchPref.setEnabled(false);
@@ -419,7 +461,7 @@ public class HdmiCecFragment extends SettingsPreferenceFragment implements Prefe
         mCecVolumeControlPref.setChecked(mHdmiCecManager.isVolumeControlEnabled());
         mCecVolumeControlPref.setEnabled(hdmiControlEnabled);
         boolean arcEnabled = mHdmiCecManager.isArcEnabled();
-        boolean earcEnabled = mHdmiCecManager.isEarcEnabled();
+        boolean earcEnabled = isEarcSupported() && mHdmiCecManager.isEarcEnabled();
 
         Log.d(TAG, "arcEnabled:" + arcEnabled + ",earcEnabled:" + earcEnabled);
         mArcEarcModeAutoPref.setChecked(earcEnabled);
@@ -454,9 +496,8 @@ public class HdmiCecFragment extends SettingsPreferenceFragment implements Prefe
                     mArcNEarcSwitchPref.setEnabled(true);
                     mArcEarcModeAutoPref.setEnabled(true);
                     mArcEarcModeARCPref.setEnabled(true);
-                    mArcEarcModeAutoPref.setVisible(SUPPORT_EARC && mArcNEarcSwitchPref.isChecked());
-                    mArcEarcModeARCPref.setVisible(SUPPORT_EARC && mArcNEarcSwitchPref.isChecked());
                     mHdmiCecManager.enableArc(mArcNEarcSwitchPref.isChecked());
+                    setVisibleForPref(mHdmiCecManager.isTv(), mSoundbarModePref.isChecked());
                     mLastObserveredArcEarcTime = System.currentTimeMillis();
                     if (mProgress != null && mProgress.isShowing()) {
                         mProgress.dismiss();
@@ -523,9 +564,10 @@ public class HdmiCecFragment extends SettingsPreferenceFragment implements Prefe
                             sendMsgEnableCECSwitch();
                             enablePreferences(false);
                             //TODO:turn off ARC\eARC
+                            boolean supportEarc = isEarcSupported();
                             mArcNEarcSwitchPref.setChecked(false);
-                            mArcEarcModeAutoPref.setVisible(SUPPORT_EARC && mArcNEarcSwitchPref.isChecked());
-                            mArcEarcModeARCPref.setVisible(SUPPORT_EARC && mArcNEarcSwitchPref.isChecked());
+                            mArcEarcModeAutoPref.setVisible(supportEarc && mArcNEarcSwitchPref.isChecked());
+                            mArcEarcModeARCPref.setVisible(supportEarc && mArcNEarcSwitchPref.isChecked());
                         } else if (tipsType == TIPS_TYPE_ARC) {
                             //TODO:turn on cec ui ref
                             Log.d(TAG, "onClick yes, Type ARC/eARC, turn on arc and cec");
@@ -533,8 +575,9 @@ public class HdmiCecFragment extends SettingsPreferenceFragment implements Prefe
                             sendMsgEnableCECSwitch(true);
                             enablePreferences(false);
                             //turn on ARC
-                            mArcEarcModeAutoPref.setVisible(SUPPORT_EARC && mArcNEarcSwitchPref.isChecked());
-                            mArcEarcModeARCPref.setVisible(SUPPORT_EARC && mArcNEarcSwitchPref.isChecked());
+                            boolean supportEarc = isEarcSupported();
+                            mArcEarcModeAutoPref.setVisible(supportEarc && mArcNEarcSwitchPref.isChecked());
+                            mArcEarcModeARCPref.setVisible(supportEarc && mArcNEarcSwitchPref.isChecked());
                         }
                     }
                 });
@@ -549,8 +592,9 @@ public class HdmiCecFragment extends SettingsPreferenceFragment implements Prefe
                         } else if (tipsType == TIPS_TYPE_ARC) {
                             mArcNEarcSwitchPref.setChecked(false);
                             mHdmiCecManager.enableArc(mArcNEarcSwitchPref.isChecked());
-                            mArcEarcModeAutoPref.setVisible(SUPPORT_EARC && mArcNEarcSwitchPref.isChecked());
-                            mArcEarcModeARCPref.setVisible(SUPPORT_EARC && mArcNEarcSwitchPref.isChecked());
+                            boolean supportEarc = isEarcSupported();
+                            mArcEarcModeAutoPref.setVisible(supportEarc && mArcNEarcSwitchPref.isChecked());
+                            mArcEarcModeARCPref.setVisible(supportEarc && mArcNEarcSwitchPref.isChecked());
                             Log.d(TAG, "[current value] enableARC: " + mHdmiCecManager.isArcEnabled()
                                     + ", enableEARC: " + mHdmiCecManager.isEarcEnabled());
                         }
