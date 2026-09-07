@@ -67,19 +67,15 @@ public class MorePrefFragment extends SettingsPreferenceFragment implements Pref
     private static final String KEY_MAIN_MENU = "moresettings";
     private static final String KEY_DISPLAY = "display";
     private static final String KEY_WIFI_HOSTSPOT = "wifi_hotspot";
-    private static final String KEY_POWERKEY = "powerkey_action";
-    private static final String KEY_POWERONMODE = "poweronmode_action";
     private static final String KEY_UPGRADE_BLUETOOTH_REMOTE = "upgrade_bluetooth_remote";
     private static final String KEY_PLAYBACK_SETTINGS = "playback_settings";
     private static final String KEY_SOUNDS = "key_sound_effects";
-    private static final String KEY_KEYSTONE = "keyStone";
     private static final String KEY_NETFLIX_ESN = "netflix_esn";
     private static final String KEY_VERSION = "hailstorm_ver";
     private static final String KEY_HDMI_CEC_CONTROL = "hdmicec";
     private static final String KEY_ADVANCE_SOUND = "advanced_sound_settings";
     private static final String KEY_DEVELOP_OPTION = "amlogic_developer_options";
     private static final String KEY_FRAME_RATE = "frame_rate";
-    private static final String KEY_TV_EXTRAS = "tv_extras";
     private static final String KEY_MPEG_SYSTEM = "key_mpeg_system";
 
     private static final String HAILSTORM_VERSION_PROP = "ro.vendor.hailstorm.version";
@@ -90,8 +86,6 @@ public class MorePrefFragment extends SettingsPreferenceFragment implements Pref
     public static final String TV_FEATURE = "android.hardware.type.television";
     public static final String AUTOMOTIVE_FEATURE = "android.hardware.type.automotive";
     public static final String FEATURE_SOFTWARE_NETFLIX = "droidlogic.software.netflix";
-    private static final String KEY_PICTURE = "picture_mode";
-    public static final String KEY_ENABLE_OSD_SHARPNESS = "pq_osd_sharpness_enabled";
     public static final String FEATURE_HDMI_CEC = "android.hardware.hdmi.cec";
 
     private Preference mSoundsPref;
@@ -143,17 +137,12 @@ public class MorePrefFragment extends SettingsPreferenceFragment implements Pref
         mSoundsPref.setIcon(SoundParameterSettingManager.getSoundEffectsEnabled(getContext().getContentResolver())
                 ? R.drawable.ic_volume_up : R.drawable.ic_volume_off);
 
-        final Preference powerKeyPref = findPreference(KEY_POWERKEY);
-        final Preference powerKeyOnModePref = findPreference(KEY_POWERONMODE);
-        final Preference keyStone = findPreference(KEY_KEYSTONE);
         //BluetoothRemote/HDMI cec/Playback Settings display only in Mbox
         final Preference mUpgradeBluetoothRemote = findPreference(KEY_UPGRADE_BLUETOOTH_REMOTE);
         final Preference netflixesnPref = findPreference(KEY_NETFLIX_ESN);
         final Preference versionPref = findPreference(KEY_VERSION);
-        final Preference picturePref = findPreference(KEY_PICTURE);
         final Preference advanced_sound_settings_pref = findPreference(KEY_ADVANCE_SOUND);
         final Preference frameRatePref = findPreference(KEY_FRAME_RATE);
-        final Preference tvExtrasPref = findPreference(KEY_TV_EXTRAS);
 
         Log.d(TAG, "isShowFrameRate: " + isShowFrameRate);
         frameRatePref.setVisible(isShowFrameRate);
@@ -176,8 +165,6 @@ public class MorePrefFragment extends SettingsPreferenceFragment implements Pref
                 netflixesnPref.setSummary(mEsnText);
                 versionPref.setVisible(true);
                 versionPref.setSummary(mSystemControlManager.getPropertyString(HAILSTORM_VERSION_PROP, "no"));
-                powerKeyPref.setVisible(false);
-                keyStone.setVisible(false);
 
             } else {
                 netflixesnPref.setVisible(false);
@@ -197,28 +184,9 @@ public class MorePrefFragment extends SettingsPreferenceFragment implements Pref
             morePref.setTitle(R.string.settings_menu);
             displayPref.setVisible(false);
             wifiHotspotPref.setVisible(false);
-            powerKeyPref.setVisible(false);
-            powerKeyOnModePref.setVisible(false);
-            keyStone.setVisible(false);
         } else {
             wifiHotspotPref.setVisible(!isHandheld() && !DroidUtils.hasBdsUiMode());  //Tablet devices do not display.
-            if (!DroidLogicUtils.isTv()) {
-                powerKeyOnModePref.setVisible(false);
-            }
             DroidUtils.store(getActivity(), DroidUtils.KEY_HIDE_STARTUP, DroidUtils.VALUE_HIDE_STARTUP);
-        }
-        if (!SettingsConstant.isTvFeature()) {
-            tvExtrasPref.setVisible(false);
-        } else {
-            picturePref.setVisible(false);
-        }
-
-        TwoStatePreference enableOsdSharpnessPref = (TwoStatePreference) findPreference(KEY_ENABLE_OSD_SHARPNESS);
-        enableOsdSharpnessPref.setVisible(false);
-
-        if (DroidUtils.hasGtvsUiMode()) {
-            Log.i(TAG, "hide powerkey_action");
-            powerKeyPref.setVisible(false);
         }
 
         final Preference mpegSystemPref = findPreference(KEY_MPEG_SYSTEM);
@@ -228,21 +196,14 @@ public class MorePrefFragment extends SettingsPreferenceFragment implements Pref
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         Log.d(TAG, "[onPreferenceChange] preference.getKey() = " + preference.getKey() + ", newValue = " + newValue);
-        if (TextUtils.equals(preference.getKey(), KEY_ENABLE_OSD_SHARPNESS)) {
-            mPQSettingsManager.setOsdSharpnessEnabled((boolean) newValue);
-        }
         return true;
     }
 
     @Override
     public boolean onPreferenceTreeClick(Preference preference) {
         super.onPreferenceTreeClick(preference);
-        if (TextUtils.equals(preference.getKey(), KEY_KEYSTONE)) {
-            startExportedActivity(SettingsConstant.PACKAGE_NAME_KEYSTONE, SettingsConstant.ACTIVITY_NAME_KEYSTONE);
-        } else if (TextUtils.equals(preference.getKey(), KEY_ADVANCE_SOUND)) {
+        if (TextUtils.equals(preference.getKey(), KEY_ADVANCE_SOUND)) {
             startExportedActivity(SettingsConstant.PACKAGE_NAME_SOUNDEFFECT, SettingsConstant.ACTIVITY_NAME_SOUNDEFFECT);
-        } else if (TextUtils.equals(preference.getKey(), KEY_TV_EXTRAS)) {
-            startExportedActivity(SettingsConstant.PACKAGE_NAME_TV_EXTRAS, SettingsConstant.ACTIVITY_NAME_TV_EXTRAS);
         }
         return false;
     }
@@ -255,9 +216,6 @@ public class MorePrefFragment extends SettingsPreferenceFragment implements Pref
     private void startExportedActivity(String packageName, String activityName) {
         try {
             Intent intent = new Intent();
-            if (TextUtils.equals(activityName, SettingsConstant.ACTIVITY_NAME_TV_EXTRAS)) {
-                intent= getActivity().getIntent();
-            }
             intent.setClassName(packageName, activityName);
             getActivity().startActivity(intent);
         } catch (ActivityNotFoundException e) {

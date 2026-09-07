@@ -50,16 +50,6 @@
         android:key="wifi_hotspot"
         android:title="@string/tether_settings_title_wifi" />
     <Preference
-        android:fragment="com.droidlogic.tv.settings.PowerKeyActionDefinitionFragment"
-        android:icon="@drawable/ic_settings_power"
-        android:key="powerkey_action"
-        android:title="@string/system_powerkeyaction" />
-    <Preference
-        android:fragment="com.droidlogic.tv.settings.PowerOnModeFragment"
-        android:icon="@drawable/ic_settings_power"
-        android:key="poweronmode_action"
-        android:title="@string/power_on_mode" />
-    <Preference
         android:icon="@drawable/ic_bluetooth"
         android:key="upgrade_bluetooth_remote"
         android:title="@string/upgrade_bluetooth_remote" >
@@ -76,15 +66,6 @@
         android:key="hailstorm_ver"
         android:title="@string/hailstorm_ver"/>
     <Preference
-        android:icon="@drawable/ic_settings_display"
-        android:key="keyStone"
-        android:title="@string/keystone" />
-    <Preference
-        android:fragment="com.droidlogic.tv.settings.pqsettings.PictureModeFragment"
-        android:icon="@drawable/ic_settings_display"
-        android:key="picture_mode"
-        android:title="@string/pq_picture" />
-    <Preference
         android:key="advanced_sound_settings"
         android:icon="@drawable/ic_volume_up"
         android:title="@string/advanced_sound_settings_title" />
@@ -98,17 +79,4 @@
         android:key="frame_rate"
         android:title="@string/frame_rate"
         android:fragment="com.droidlogic.tv.settings.FrameRateFragment"/>
-    <Preference
-        android:icon="@drawable/ic_settings_tv"
-        android:key="tv_extras"
-        android:title="@string/tv_extras" />
-    <SwitchPreference
-        android:key="pq_osd_sharpness_enabled"
-        android:persistent="true"
-        android:title="@string/pq_osd_sharpness"/>
-    <Preference
-        android:icon="@drawable/ic_settings_more"
-        android:key="frame_rate"
-        android:title="@string/setting_advanced"
-        android:fragment="com.droidlogic.tv.settings.SettingAdvancedFragment"/>
 </PreferenceScreen>
