@@ -80,7 +80,6 @@ public class Display_0_ColorAttributeFragment extends SettingsPreferenceFragment
     }
 
     private void updatePreferenceFragment() {
-        mDisplayCapabilityManager.refresh();
         final PreferenceScreen screen = getPreferenceManager().createPreferenceScreen(
                 themedContext);
         screen.setTitle(R.string.device_outputmode_color_space);

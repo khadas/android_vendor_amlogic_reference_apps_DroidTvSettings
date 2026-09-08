@@ -5,6 +5,7 @@ import android.content.Context;
 import com.droidlogic.app.DolbyVisionSettingManager;
 import com.droidlogic.app.OutputModeManager;
 import com.droidlogic.app.SystemControlManager;
+import com.droidlogic.tv.settings.SettingsConstant;
 import com.droidlogic.tv.settings.sliceprovider.MediaSliceConstants;
 import com.droidlogic.tv.settings.sliceprovider.ueventobserver.SetModeUEventObserver;
 import com.droidlogic.tv.settings.sliceprovider.utils.MediaSliceUtil;
@@ -236,7 +237,9 @@ public class DisplayCapabilityManager {
         mSetModeUEventObserver = SetModeUEventObserver.getInstance();
         mSetModeUEventObserver.setOnUEventRunnable(() -> notifyModeChange(mContentResolver));
         mSetModeUEventObserver.startObserving();
-        refresh();
+        if (!SettingsConstant.supportedMultiTiming()) {
+            refresh();
+        }
     }
 
     public static DisplayCapabilityManager getDisplayCapabilityManagerForMultiTiming(
