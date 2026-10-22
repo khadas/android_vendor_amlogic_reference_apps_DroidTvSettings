@@ -81,7 +81,15 @@ public abstract class TvSettingsActivity extends FragmentActivity {
     private boolean mReceiverRegistered = false;
 
     public Fragment getVisibleFragment() {
-        FragmentManager fragmentManager = getSupportFragmentManager();
+        return findVisibleFragment(getSupportFragmentManager());
+    }
+
+    /** Returns the visible fragment of the given FragmentManager, or null if there is none. */
+    @Nullable
+    private Fragment findVisibleFragment(@Nullable FragmentManager fragmentManager) {
+        if (fragmentManager == null) {
+            return null;
+        }
         List<Fragment> fragments = fragmentManager.getFragments();
         if (fragments != null) {
             for (Fragment fragment : fragments) {
@@ -93,34 +101,76 @@ public abstract class TvSettingsActivity extends FragmentActivity {
         return null;
     }
 
+    /**
+     * Handles the back key / back gesture.
+     *
+     * <p>Each settings page is displayed as a fragment pushed onto the back stack of the child
+     * FragmentManager owned by the container fragment (see
+     * LeanbackSettingsFragmentCompat#startPreferenceFragment), so the innermost back stack has to
+     * be popped in order to return to the previous menu. Only when there is nothing left to pop
+     * the activity itself is finished.
+     */
+    private void handleBackPressed() {
+        final FragmentManager fragmentManager = getSupportFragmentManager();
+        final Fragment current = getVisibleFragment();
+        Log.d(TAG, "handleBackPressed current=" + current
+                + ", activityBackStack=" + fragmentManager.getBackStackEntryCount()
+                + ", childBackStack=" + (current == null ? -1
+                        : current.getChildFragmentManager().getBackStackEntryCount()));
+
+        if (popInnermostBackStack()) {
+            Log.i(TAG, "handleBackPressed: popped the innermost back stack");
+            return;
+        }
+        Log.i(TAG, "handleBackPressed: no back stack left, finish");
+        finish();
+    }
+
+    /**
+     * Pops the innermost non-empty back stack, walking down through the nested FragmentManagers
+     * of the visible fragments.
+     *
+     * @return true if a back stack entry has been popped
+     */
+    private boolean popInnermostBackStack() {
+        final FragmentManager target = findInnermostBackStackManager(getSupportFragmentManager());
+        if (target == null || target.isStateSaved()) {
+            return false;
+        }
+        return target.popBackStackImmediate();
+    }
+
+    @Nullable
+    private FragmentManager findInnermostBackStackManager(
+            @Nullable FragmentManager fragmentManager) {
+        if (fragmentManager == null) {
+            return null;
+        }
+        final Fragment visible = findVisibleFragment(fragmentManager);
+        if (visible != null) {
+            final FragmentManager deeper =
+                    findInnermostBackStackManager(visible.getChildFragmentManager());
+            if (deeper != null) {
+                return deeper;
+            }
+        }
+        return fragmentManager.getBackStackEntryCount() > 0 ? fragmentManager : null;
+    }
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         getWindow().addSystemFlags(SYSTEM_FLAG_HIDE_NON_SYSTEM_OVERLAY_WINDOWS);
 
+        // The back key / back gesture has to be handled here: the back stacks of the container
+        // fragment are not popped by the framework on Android 16 (the container fragment is not
+        // the primary navigation fragment of this activity, see
+        // FragmentManager#updateOnBackPressedCallbackEnabled() in androidx.fragment), and the
+        // leanback back key trap only works with key events, which are no longer delivered once
+        // back is dispatched through the OnBackInvokedDispatcher.
         getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
-                OnBackInvokedDispatcher.PRIORITY_DEFAULT, () -> {
-                    FragmentManager fm = getSupportFragmentManager();
-                    Fragment current = getVisibleFragment();
-
-                    int activityBackStack = fm.getBackStackEntryCount();
-                    int childBackStack = (current != null) ? current.getChildFragmentManager().getBackStackEntryCount() : -1;
-
-                    Log.d(TAG, "registerOnBackInvokedCallback current=" + current
-                            + ", activityBackStack=" + activityBackStack
-                            + ", childBackStack=" + childBackStack);
-
-                    if (fm.getBackStackEntryCount() > 0) {
-                        fm.popBackStackImmediate();
-                        Log.i(TAG, "registerOnBackInvokedCallback pop activity backstack");
-                    } else if (current == null || (current.getChildFragmentManager().getBackStackEntryCount() == 0)) {
-                        Log.i(TAG, "registerOnBackInvokedCallback finish");
-                        finish();
-                    } else {
-                        Log.i(TAG, "registerOnBackInvokedCallback skip (child back handled by fragment)");
-                    }
-                });
+                OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::handleBackPressed);
 
         if ((FlavorUtils.getFlavor(this) & getAvailableFlavors()) == 0) {
             Log.w(TAG, "Activity is not supported in current flavor");
